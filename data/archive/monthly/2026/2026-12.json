@@ -10,5 +10,540 @@
     "published_ts": 1796313600,
     "smart_groups": [],
     "curated": false
+  },
+  {
+    "title": "About",
+    "summary": "I lead the APAC Security Operations team at Bugcrowd , overseeing security triage and validation. I stay hands-on with the technical work, including zero-day response, and lead projects across the wider team in internal tooling, automation, and AI. I also work directly with customers and collaborate with Product and Engineering on the platform. Previously, I was a Senior Security Engineer at Postman , where I led security engineering teams and the bug bounty program. I researched new vulnerability classes, found and fixed critical issues, and helped address SSRF at its root cause. I also mentored engineers and developed security tooling and training resources.",
+    "link": "https://amalmurali.me/about/",
+    "source": "https://amalmurali.me/index.xml",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": null,
+    "published_ts": 1796158970.582143,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Chris Hadnagy vs. DEF CON Lawsuit update",
+    "summary": "",
+    "link": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.329575/gov.uscourts.wawd.329575.84.0.pdf",
+    "source": "https://defcon.org/defconrss.xml",
+    "type": "osint",
+    "type_label": "OSINT, Communities & Subreddits",
+    "published": null,
+    "published_ts": 1796158970.582141,
+    "smart_groups": [
+      "Cloud / SaaS"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Talleres Palomares Suffers Alleged Breach According to Dark Web Reports | UpGuard",
+    "summary": "A data breach involving Talleres Palomares was reported on February 2, 2026. Learn about the incident details, impact on customers, and recommended security measures.",
+    "link": "https://www.upguard.com/news/talleres-palomares-data-breach-2026-04-02",
+    "source": "UpGuard – News",
+    "type": "vendors",
+    "type_label": "Vendors & Product Blogs",
+    "published": null,
+    "published_ts": 1796158970.582135,
+    "smart_groups": [
+      "Data Breaches / Leaks"
+    ],
+    "curated": false
+  },
+  {
+    "title": "When a \"significant\" cryptographic weakness is not a critical cyber security issue, (Tue, Dec 1st)",
+    "summary": "Over the past couple of months, we've seen quite a few examples of AI-assisted research yielding results, which had previously eluded human researchers â€“ whether in the form of identification of vulnerabilities in the Linux kernel[ 1 ], discovery of new exploitation vectors for vulnerabilities in PHP[ 2 ], or â€“ somewhat outside of the realm of cyber security, though not entirely unrelated to it â€“ the recent proof of the Riemann hypothesis[ 3 , 4 ] and the reported proof of the VP â‰ VNP conjecture[ 5 ].",
+    "link": "https://isc.sans.edu/diary/rss/33562",
+    "source": "SANS Internet Storm Center",
+    "type": "government",
+    "type_label": "Government, CERT & Advisories",
+    "published": "2026-12-01T08:46:04+00:00",
+    "published_ts": 1796114764,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs",
+      "Exploit / PoC",
+      "Linux / Unix"
+    ],
+    "curated": true
+  },
+  {
+    "title": "2027 Cybersecurity Predictions By Dmitry Volkov, CEO of Group-IB",
+    "summary": "Group-IB CEO Dmitry Volkov’s 11 cybersecurity predictions for 2027, from AI attacks on legacy banks to hijacked agents, and how to prepare for each.",
+    "link": "https://www.group-ib.com/blog/cybersecurity-predictions-2027/",
+    "source": "Group-IB Blog",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T08:38:19+00:00",
+    "published_ts": 1796114299,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Implementing a Levenshtein Distance Function in KQL",
+    "summary": "The Levenshtein Distance , was introduced by Russian mathematician Vladimir Levenshtein in 1965 to measure the difference between two sequences of characters. Specifically, it calculates the minimum number of single-character operations needed to transform one string into another. Those operations can be: Insertion : Adding a character ( cat → catt ) Deletion : Removing a character ( cat → ca ) Substitution : Changing one character to another ( cat → bat ) The distance metric effectively represents how similar two strings are. A distance of 0 means the strings are identical, while a larger distance indicates greater differences between the strings. The Levenshtein Distance has a wide range of applications, including spell checking, autocorrection, and fuzzy search. The Algorithm To calculate the Levenshtein Distance, we need to build a matrix that keeps track of the minimum number of operations required to transform one string into another. We’ll go through the algorithm using an example. Suppose that we want to calculate the distance between the words plane and lines. The process goes as follows: Step 1. Matrix Initialization First, we create a matrix with dimensions (m+1) * (n+1) , where m and n are the lengths of the two strings being compared. We place the characters of the first string along the rows and the characters of the second string along the columns. We also add an extra first row and first column to represent the empty string (“”). \"\" l i n e s +------------------- \"\" | . . . . . . p | . . . . . . l | . . . . . . a | . . . . . . n | . . . . . . e | . . . . . . Next, initialize the first row and first column incrementally, starting from 0. \"\" l i n e s +------------------- \"\" | 0 1 2 3 4 5 p | 1 . . . . . l | 2 . . . . . a | 3 . . . . . n | 4 . . . . . e | 5 . . . . . Step 2. Fill in the matrix We process the matrix one cell at a time, from left to right and top to bottom. For each cell, we calculate the minimum cost of the three possible operations: Deletion: The value of the cell above plus 1. Insertion: The value of the cell to the left plus 1. Substitution: The value of the diagonally upper-left cell plus 0 if the two characters match, or plus 1 if they differ. In mathematical terms, each cell is calculated using the following conditions: Levenshtein Distance cost calculation For the substitution operation c=0 if the characters being compared are identical, and c=1 otherwise. Let’s look at the first cell, where we compare p and l. For this cell: Deletion costs 1 + 1 = 2 Insertion costs 1 + 1 = 2 Substitution costs 0 + 1 = 1 (because p and l are different) The minimum value is 1 , so we place 1 in the cell. \"\" l i n e s +------------------- \"\" | 0 1 2 3 4 5 p | 1 1 . . . . l | 2 . . . . . a | 3 . . . . . n | 4 . . . . . e | 5 . . . . . After filling in the remaining cells in the first row we move on to the second row, comparing this time l with l. For this cell: Deletion costs 1 + 1 = 2 Insertion costs 2 + 1 = 3 Substitution costs 1 + 0 = 1 (because l and l are identical) The minimum value is 1 , so we place 1 in the cell \"\" l i n e s +------------------- \"\" | 0 1 2 3 4 5 p | 1 1 2 3 4 5 l | 2 1 . . . . a | 3 . . . . . n | 4 . . . . . e | 5 . . . . . We proceed in a similar manner filling in all the remaining cells and rows. \"\" l i n e s +------------------- \"\" | 0 1 2 3 4 5 p | 1 1 2 3 4 5 l | 2 1 2 3 4 5 a | 3 2 2 3 4 5 n | 4 3 3 2 3 4 e | 5 4 4 3 2 3 Step 3. Calculate the distance and operations required Once the matrix is completely filled, the Levenshtein Distance is given by the value of the bottom-right cell. In this case the distance is 3 . To identify which operations are required, we need to backtrack through the completed matrix, starting from the bottom-right cell and moving towards the top-left cell. At each step, we check which neighboring cell could have produced the current value using the minimum cost operation. Deletion: Move up if the cell above + 1 equals the current value. Insertion: Move left if the cell to the left + 1 equals the current value. Substitution: Move diagonally up-left if the diagonal cell + 1 equals the current value. Match: If the characters are identical and the diagonal cell has the same value, move diagonally up-left without adding an operation. Let’s see how these steps can be applied in our example: Compare e and s . The current value is 3. The cell to the left contains 2 . Since 2+1=3 , we move left . This represents an insertion of s . Compare e and e. The diagonal cell contains 2, which is equal to the current value and the characters match, so we move diagonally without adding an operation. Compare n and n . Again, the diagonal cell has the same value as the current cell and the characters match. We move diagonally without adding an operation. Compare a and i. The diagonal cell contains 1. Since 1+1=2, we move diagonally . This represents the substitution of a with i . Compare l and l . The characters match, so we move diagonally without adding an operation. Compare p and the empty string . We move up , r epresenting the deletion of p . \"\" l i n e s +------------------- \"\" | 0 1 2 3 4 5 p | 1 1 2 3 4 5 l | 2 1 2 3 4 5 a | 3 2 2 3 4 5 n | 4 3 3 2 3 4 e | 5 4 4 3 2 3 Reading the operations in the opposite direction gives us: Delete p : plane → lane Substitute a with i : lane → line Insert s : line → lines With a total cost (distance) of 3 operations. Visualization of Levenshtein Distance operations for plane → lines The KQL Function Now that we understand how the Levenshtein Distance is calculated, let’s look at how we can implement the algorithm in KQL since there is no native built-in KQL function. We are introducing a function that accepts 3 parameters: tbl : The input table containing the data to be processed. ColumnA : The name of the column containing the first string. ColumnB : The name of the column containing the second string. The function will calculate the Levenshtein Distance between all unique combinations of values from ColumnA and ColumnB . let LevenshteinDistance = (tbl:(*), ColumnA:string, ColumnB:string) { let T = materialize( tbl | extend WordA = tostring(column_ifexists(ColumnA, \"\")), WordB = tostring(column_ifexists(ColumnB, \"\")) | summarize by WordA, WordB ); T | serialize | extend _id = row_number() | extend LengthA = strlen(WordA) | extend LengthB = strlen(WordB) | mv-expand i = range(0, LengthA) to typeof(long) | mv-expand j = range(0, LengthB) to typeof(long) | sort by _id asc, i asc, j asc | scan declare ( lev_matrix:dynamic = dynamic({}) ) with ( step s: true => lev_matrix = bag_set_key( iff(i == 0 and j == 0, dynamic({}), s.lev_matrix), strcat(i, \"_\", j), case( i == 0, j, j == 0, i, min_of( tolong(s.lev_matrix[strcat(i - 1, \"_\", j)]) + 1, tolong(s.lev_matrix[strcat(i, \"_\", j - 1)]) + 1, tolong(s.lev_matrix[strcat(i - 1, \"_\", j - 1)]) + iff( substring(WordA, i - 1, 1) == substring(WordB, j - 1, 1), 0, 1 ) ) ) ); ) | where i == LengthA and j == LengthB | extend Distance = tolong(lev_matrix[strcat(LengthA, \"_\", LengthB)]) | project WordA, WordB, Distance }; We’ll break down the KQL function into smaller sections and explain what each part does. First, we prepare the input table before performing the distance calculation. The materialize() function stores the result of the tabular expression for reuse during query execution. We then use extend to add the input strings WordA and WordB as columns, retrieving their values dynamically using column_ifexists(). This function takes the column names provided through the ColumnA and ColumnB parameters and returns their values. If either specified column does not exist, it returns an empty string. Finally, summarize by WordA, WordB removes duplicate combinations, ensuring that each unique combination of strings is processed only once. The resulting table is stored in T and used in the subsequent calculations. let T = materialize( tbl | extend WordA = tostring(column_ifexists(ColumnA, \"\")), WordB = tostring(column_ifexists(ColumnB, \"\")) | summarize by WordA, WordB ); The serialize operator marks the rows as serialized, allowing us to assign a unique identifier to each row using row_number(). This identifier, stored in _id, will help us track the matrix calculations for the different string pairs. T | serialize | extend _id = row_number() Next, we use strlen() to calculate the lengths of WordA and WordB, storing them in LengthA and LengthB, respectively. These values are important for simulating the matrix calculation described above. let LengthA = strlen(WordA); let LengthB = strlen(WordB); To better understand the transformation we have done so far, the following screenshot shows the intermediate state of comparing the stringplane against a dataset of other strings. Table transformation for a list of test words against the string plane Now comes the interesting part of generating the coordinates required to build the matrix for each pair of strings. The range() function generates a sequence of numbers starting at 0 and ending at the length of the corresponding string. We use mv-expand to expand these sequences into individual rows, first for the row indexes (i) and then for the column indexes (j). This creates every possible combination of row and column indexes needed to represent the matrix, including the initial row and column used for empty strings. Finally, the sort operator sorts the coordinates by _id, i, and j, ensuring that each matrix is processed sequentially, from left to right and top to bottom as the algorithm requires. This ordering is very important because each cell depends on values calculated in the preceding cells. | mv-expand i = range(0, LengthA) to typeof(long) | mv-expand j = range(0, LengthB) to typeof(long) | sort by _id asc, i asc, j asc The expanded dataset contains all possible combinations of row (i) and column (j) indexes for each pair of strings being compared. Each row represents a cell in the Levenshtein Distance matrix, ready to be populated with its corresponding edit distance. The _id column represents a unique string pair. Intermediate results after expanding the row and column indexes. Before moving to the core of the algorithm, the matrix calculation, let’s first understand the scan operator . The scan operator in KQL allows us to process a sequence of rows while maintaining state between consecutive rows. Unlike operators that process each row independently, scan can remember values calculated in previous steps and use them when processing the next row. A simple way to understand the scan operator is to use it to calculate a running total. In this example, we process a sequence of numbers and keep track of the cumulative sum as we move from one row to the next. datatable(Number:long) [ 1, 2, 3, 4, 5 ] | serialize | scan declare ( RunningTotal:long = 0 ) with ( step s: true => RunningTotal = s.RunningTotal + Number; ) First, we declare a variable called RunningTotal, initialized to 0. The scan operator then processes each row sequentially. For every row, it adds the current value of Number to the previous value of RunningTotal and stores the result. For example, when processing the fourth row, the previous running total is 6 . We add the current number 4 , resulting in a new running total of 10 . Results of running total calculation Now back to the core of the implementation, where we use the scan operator to build the Levenshtein Distance matrix and calculate the value of each cell. As discussed earlier, scan processes the rows sequentially while maintaining state between iterations. In our case, this state is stored in a dynamic variable called lev_matrix, which holds the values calculated for the matrix cells. Each cell is identified by a key constructed from its row and column indexes using strcat(i, \"_\", j). For example, the cell at row 1 and column 2 is stored under the key 1_2. The bag_set_key() function is then used to add the calculated value to the matrix under the corresponding key. The case() expression handles the initialization of the first row and column, as demonstrated in the algorithm explanation above, assigning the column index when i == 0 and the row index when j == 0. For all other cells, the min_of() function calculates the minimum cost of the three possible operations: deletion, insertion, or substitution. To do so, it retrieves the values of the previously calculated cells directly above, to the left, and diagonally above-left. To calculate the cost of the substitution operation as we saw in the algorithm above, the substring() function extracts the characters at the current positions from both strings and compares them. The iff() function then assigns a cost of 0 if the characters match (no substitution is needed) or 1 if they differ (one substitution is required). This cost is added to the value of the diagonally upper-left cell. Finally, the iff(i == 0 and j == 0, dynamic({}), s.lev_matrix) condition is very important to the implementation as it checks whether the current cell is the first cell of a matrix (i == 0 and j == 0). If it is, it returns an empty dynamic object using dynamic({}), effectively resetting the matrix before starting a comparison for a new pair of strings. Otherwise, it returns s.lev_matrix, preserving the values calculated in previous iterations. | scan declare ( lev_matrix:dynamic = dynamic({}) ) with ( step s: true => lev_matrix = bag_set_key( iff(i == 0 and j == 0, dynamic({}), s.lev_matrix), strcat(i, \"_\", j), case( i == 0, j, j == 0, i, min_of( tolong(s.lev_matrix[strcat(i - 1, \"_\", j)]) + 1, tolong(s.lev_matrix[strcat(i, \"_\", j - 1)]) + 1, tolong(s.lev_matrix[strcat(i - 1, \"_\", j - 1)]) + iff( substring(WordA, i - 1, 1) == substring(WordB, j - 1, 1), 0, 1 ) ) ) ); ) Levenshtein matrix gradually being filled with each iteration Levenshtein matrix being reset for a new pair of words calculation After the scan operator has populated the entire distance matrix, we retrieve the final Levenshtein Distance from its bottom-right cell. The where operator filters the results to the row where i == LengthA and j == LengthB. Then, extend extracts the value stored at that position in lev_matrix and assigns it to the Distance column. Finally, project selects the output columns: WordA, WordB, and Distance. | where i == LengthA and j == LengthB | extend Distance = tolong(lev_matrix[strcat(LengthA, \"_\", LengthB)]) | project WordA, WordB, Distance Sanity Checks For sanity checking and to validate the results of our KQL function, we can compare its output against an independent implementation of the Levenshtein distance algorithm provided by the Python RapidFuzz package, using the following script. \"\"\" Install: pip install rapidfuzz \"\"\" from rapidfuzz.distance import Levenshtein WORD_A = \"plane\" VARIATIONS = [ \"plane\", \"plans\", \"plan\", \"planes\", \"place\", \"lanes\", \"lines\", \"plate\", \"planet\", \"panel\", \"apple\", ] def main() -> None: rows = [] for WORD_B in VARIATIONS: rows.append(( WORD_A, WORD_B, Levenshtein.distance(WORD_A, WORD_B) )) rows.sort(key=lambda r: (r[2], r[1].strip(\" \").lower(), r[1])) print(f\"{'WordA': 9}\") for word, val, dist in rows: print(f\"{word: 9}\") if __name__ == \"__main__\": main() Levenshtein Distance calculation for a test dataset from our python script Indeed, the distance calculations match those produced by our KQL function for the test dataset. let TestWords = datatable(Variation:string) [ \"plane\", \"plans\", \"plan\", \"planes\", \"place\", \"lanes\", \"lines\", \"plate\", \"planet\", \"panel\", \"apple\" ]; TestWords | extend Original = \"plane\" | invoke LevenshteinDistance(ColumnA=\"Original\", ColumnB=\"Variation\") Levenshtein Distance calculation for a test dataset from our KQL function Limitations and Considerations A few limitations and considerations worth taking into account when using this function: Performance considerations: For sufficiently large datasets or long input strings, the function may eventually time out. To reduce this risk, limit the input dataset and string lengths as much as possible before invoking the function. Filtering out irrelevant records early can also help improve performance. Case sensitivity and normalization: The function performs a direct comparison of the input strings without applying any normalization. As a result, comparisons are case-sensitive, and differences in leading, trailing, or internal whitespace, contribute to the calculated distance. If you need to treat strings the same regardless of case (e.g. Plane = plane) then normalization should take place before invoking the function. Computational complexity: The algorithm’s complexity relies on the lengths of the two strings being compared. As string lengths increase, the number of calculations and the distance matrix grow accordingly, making the function more expensive to execute. Although deduplication of the string pairs takes place early in the function logic, for a large enough dataset it is possible that the function will timeout. Closing Thoughts In this post, we explored the Levenshtein Distance algorithm, understood how it works through a practical example, and implemented it in KQL using the scan operator to build and populate the distance matrix. We also validated our implementation against a Python implementation to verify that it produces the expected results. This is all very nice, but you may be wondering, what use I could possibly have for it? In the context of cybersecurity, string similarity can be particularly useful for identifying typosquatting and masquerading attacks. But before exploring this application in more detail, we’ll first look at an improved version of the Levenshtein distance algorithm, known as the Damerau-Levenshtein distance , which extends the original algorithm by accounting for character transpositions. Implementing a Levenshtein Distance Function in KQL was originally published in Detect FYI on Medium, where people are continuing the conversation by highlighting and responding to this story.",
+    "link": "https://detect.fyi/implementing-a-levenshtein-distance-function-in-kql-6d289a706d66?source=rss----d5fd8f494f6a---4",
+    "source": "Detect.fyi",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T08:13:29+00:00",
+    "published_ts": 1796112809,
+    "smart_groups": [
+      "Ransomware",
+      "Crypto / Web3"
+    ],
+    "curated": false
+  },
+  {
+    "title": "CISA Says Hackers Used AI Tools Like ARTEX, PentAGI, HexStrike Targeting Federal Agencies",
+    "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) says hackers are using AI tools such as ARTEX, PentAGI, and HexStrike to run cyberattacks faster and at greater scale. In a November 30 alert, CISA said it had observed and responded to numerous incidents involving these tools across federal civilian agencies, state, local, tribal, and territorial […] The post CISA Says Hackers Used AI Tools Like ARTEX, PentAGI, HexStrike Targeting Federal Agencies appeared first on Cyber Security News .",
+    "link": "https://cybersecuritynews.com/cisa-says-hackers-used-ai-tools/",
+    "source": "Cyber Security News (FeedBurner)",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T07:44:38+00:00",
+    "published_ts": 1796111078,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
+    "summary": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as",
+    "link": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T07:38:25+00:00",
+    "published_ts": 1796110705,
+    "smart_groups": [
+      "Linux / Unix"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Xerox replacing UK printer QR labels after old domain serves porn",
+    "summary": "Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out. [...]",
+    "link": "https://www.bleepingcomputer.com/news/security/xerox-replacing-uk-printer-qr-labels-after-old-domain-serves-porn/",
+    "source": "BleepingComputer",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T07:00:00+00:00",
+    "published_ts": 1796108400,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic Delays the Training of Its Latest AI Model Over Safety Concerns",
+    "summary": "Anthropic is delaying the training of its latest artificial intelligence model by at least six weeks to make sure it meets safety standards. The post Anthropic Delays the Training of Its Latest AI Model Over Safety Concerns appeared first on SecurityWeek .",
+    "link": "https://www.securityweek.com/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/",
+    "source": "SecurityWeek",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:56:20+00:00",
+    "published_ts": 1796108180,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Fake GTA VI Streaming Client Delivers Rust Infostealer Targeting Passwords and Crypto Wallets",
+    "summary": "A fake GTA VI streaming site is pushing a previously undocumented Rust-based infostealer to Windows users. It uses ClickFix social engineering, DLL side-loading, and process injection. Bitdefender Labs published its analysis on November 20, 2026. The stealer targets browser credentials, session cookies, cryptocurrency wallets, and AI/developer-service keys. Rockstar Games has released Grand Theft Auto VI […] The post Fake GTA VI Streaming Client Delivers Rust Infostealer Targeting Passwords and Crypto Wallets appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/fake-gta-vi-streaming/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:45:01+00:00",
+    "published_ts": 1796107501,
+    "smart_groups": [
+      "Windows / Microsoft",
+      "Malware / Payloads",
+      "Phishing / Social Engineering",
+      "Crypto / Web3"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
+    "summary": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister",
+    "link": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:26:48+00:00",
+    "published_ts": 1796106408,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "FBI Unveils Countershift Initiative to Defend Against AI-Powered Cyber Threats",
+    "summary": "The FBI has launched Countershift, a national campaign focused on cyber defense and resilience. This initiative helps organizations respond to increasingly rapid intrusions, AI-assisted impersonation, and attacks on trusted software. Countershift builds on the foundation established by Operation Winter SHIELD and outlines six significant changes in the threat landscape, along with defensive actions to minimize […] The post FBI Unveils Countershift Initiative to Defend Against AI-Powered Cyber Threats appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/fbi-unveils-countershift-initiative/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:22:21+00:00",
+    "published_ts": 1796106141,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+    "summary": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026. According to WP Rocket's website, the premium caching plugin is used by more",
+    "link": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:20:22+00:00",
+    "published_ts": 1796106022,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs",
+      "Exploit / PoC"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Google Authenticator Bug Locks iPhone Users Out of Their Online Accounts",
+    "summary": "Google Authenticator version 5.2.2 crashes on launch on some iPhones running iOS 27, preventing users from accessing the two-factor authentication codes needed to sign in. This update became available on the App Store on November 30, 2026. Affected users report that the app briefly shows its logo before closing and returning them to the Home […] The post Google Authenticator Bug Locks iPhone Users Out of Their Online Accounts appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/google-authenticator-bug-locks-iphone-users/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:04:17+00:00",
+    "published_ts": 1796105057,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Iran-Linked CyberAv3ngers Manipulate Safety Controls at U.S. Water and U.K. Energy Systems",
+    "summary": "A sustained 18-month campaign against internet-exposed industrial control systems to TGR-STA-1128, which is also tracked as CyberAv3ngers and Storm-0784. The group moved from defacing screens to rewriting safety logic on internet-exposed industrial control systems. The research came from Unit 42’s OT Threat Research Lab, in partnership with Siemens ProductCERT. CISA first documented the persona’s late-2023 […] The post Iran-Linked CyberAv3ngers Manipulate Safety Controls at U.S. Water and U.K. Energy Systems appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/iran-linked-cyberattack-2/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T06:02:35+00:00",
+    "published_ts": 1796104955,
+    "smart_groups": [
+      "Network / OT / ICS"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph.com News",
+    "type": "crypto",
+    "type_label": "Crypto & Blockchain Security",
+    "published": "2026-12-01T06:00:00+00:00",
+    "published_ts": 1796104800,
+    "smart_groups": [
+      "Crypto / Web3"
+    ],
+    "curated": false
+  },
+  {
+    "title": "UltraMob Spyware Infiltrates Apple App Store to Spy on iPhone Users",
+    "summary": "Apple removed an iPhone app called MySupport from the App Store after researchers identified it as part of UltraMob, a spyware campaign targeting users in Italy. Osservatorio Nessuno said the app posed as a tool for testing mobile network coverage. Apple pulled it on October 7 after investigating the disclosure. The researchers did not report […] The post UltraMob Spyware Infiltrates Apple App Store to Spy on iPhone Users appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/ultramob-spyware-infiltrates-apple-app-store/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T05:40:18+00:00",
+    "published_ts": 1796103618,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Google to Let Users Stop AI Training on Their Data Without Losing Search History",
+    "summary": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search",
+    "link": "https://thehackernews.com/2026/12/google-to-let-users-stop-ai-training-on.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T05:27:31+00:00",
+    "published_ts": 1796102851,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic’s Claude AI Discovers New Quantum Attack Against Post-Quantum Cryptography",
+    "summary": "An internal Anthropic Claude research model discovered a quantum algorithm that changes how cryptographers assess the long-term security of certain structured lattices. The finding does not provide a practical way to break today’s post-quantum standards. The Cryptography Incident Review Group said the algorithm would require vastly more computation than existing attacks against current NIST parameters, […] The post Anthropic’s Claude AI Discovers New Quantum Attack Against Post-Quantum Cryptography appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/claude-ai-discovers-new-quantum-attack/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T05:16:29+00:00",
+    "published_ts": 1796102189,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
+    "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator",
+    "link": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T05:10:24+00:00",
+    "published_ts": 1796101824,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs",
+      "Exploit / PoC",
+      "Cloud / SaaS"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Hackers Target Cloud Management APIs to Steal Access Keys That Could Unlock Business Systems",
+    "summary": "Attackers are going after the management plane of cloud services instead of the traffic those services inspect. Two incidents on November 19, 2026 show the pattern. One was an exploited flaw in Azure API Management (APIM) Classic. The other was an unauthorized intrusion into a security vendor’s internal Cloud WAF management API. Both exposed credentials […] The post Hackers Target Cloud Management APIs to Steal Access Keys That Could Unlock Business Systems appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/cloud-management-apis/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T04:58:19+00:00",
+    "published_ts": 1796101099,
+    "smart_groups": [
+      "Curated",
+      "Exploit / PoC",
+      "Cloud / SaaS"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Claude Code Security Plugin Now Scans GitHub Pull Requests and Blocks Vulnerable Code",
+    "summary": "Anthropic has brought the Claude Security plugin for Claude Code to GitHub Actions, where it can review pull requests for vulnerabilities and suggest fixes that developers can commit. The integration can also block a merge, letting maintainers stop flagged changes before they land in a protected branch. The ClaudeDevs announcement outlines three additional capabilities for […] The post Claude Code Security Plugin Now Scans GitHub Pull Requests and Blocks Vulnerable Code appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+    "link": "https://gbhackers.com/claude-code-security-plugin-scans-github-pull-requests/",
+    "source": "GBHackers News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T04:57:46+00:00",
+    "published_ts": 1796101066,
+    "smart_groups": [
+      "Vulnerabilities / CVEs"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Crypto exchanges hold $13.9B in Bitcoin outside of cold storage: CryptoQuant",
+    "summary": "Crypto exchanges have been moving an increasing portion of their digital assets to cold storage since 2020, but there are still billions in crypto exposed in hot wallets today.",
+    "link": "https://cointelegraph.com/news/crypto-exchanges-hold-139b-in-bitcoin-outside-of-cold-storage?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph.com News",
+    "type": "crypto",
+    "type_label": "Crypto & Blockchain Security",
+    "published": "2026-12-01T04:30:35+00:00",
+    "published_ts": 1796099435,
+    "smart_groups": [
+      "Crypto / Web3"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Google Authenticator Update Crashes on iPhones, Then Locks Users Out of Accounts",
+    "summary": "A Google Authenticator update released on November 30, 2026, is crashing on some iPhones running iOS 27, leaving users unable to sign in to accounts that require a one-time code. People who installed version 5.2.2 say the app shows its logo and closes before displaying any codes. The first complaints appeared in the Google Account […] The post Google Authenticator Update Crashes on iPhones, Then Locks Users Out of Accounts appeared first on Cyber Security News .",
+    "link": "https://cybersecuritynews.com/google-authenticator-5-2-2-crashes-at-launch/",
+    "source": "Cyber Security News (FeedBurner)",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T04:23:27+00:00",
+    "published_ts": 1796099007,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Phew! AI hasn’t broken encryption and thrown the world into chaos",
+    "summary": "After feverish speculation, Anthropic reveals slower, more expensive way to attack NIST’s post-quantum standards",
+    "link": "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+    "source": "The Register - Security",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T04:19:46+00:00",
+    "published_ts": 1796098786,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic’s Claude Discovers Theoretical Attack on NIST Post-Quantum Cryptography Standards",
+    "summary": "Anthropic has published research from an unreleased Claude model that identifies a theoretical quantum attack on some of the mathematics behind two NIST post-quantum cryptography standards. The research does not show how to break either standard at the settings used today. The new method is faster than previously known approaches only for mathematical problems far […] The post Anthropic’s Claude Discovers Theoretical Attack on NIST Post-Quantum Cryptography Standards appeared first on Cyber Security News .",
+    "link": "https://cybersecuritynews.com/claude-post-quantum-cryptography-attack/",
+    "source": "Cyber Security News (FeedBurner)",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T04:03:42+00:00",
+    "published_ts": 1796097822,
+    "smart_groups": [
+      "Network / OT / ICS"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents",
+    "summary": "Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like Google's Agent Development Kit (ADK) and connected to cloud data warehouses like BigQuery, these agents inspect schemas, validate queries, and synthesize answers from live data. While ADK makes it straightforward to build an NL2SQL data agent, you need metrics that are tailored to SQL semantics to prove that the agent is accurate, reliable, and ready for production. Built-in ADK criteria, such as the tool_trajectory_avg_score (which checks for an exact match on tool arguments, including the raw SQL string) and the response_match_score (which measures word overlap by using ROUGE-1) often fall short because they penalize valid, helpful variations in LLM-generated SQL queries. When you design a custom evaluation metric in ADK , you can replace brittle string or table checks with deterministic, domain-aware evaluation. In this post, we'll walk through the five SQL evaluation traps that break standard benchmarks and show you how to build and run a custom semantic SQL evaluator in ADK. The evaluator's dilemma The evaluator's dilemma stems from a fundamental mismatch between rigid test assertions and flexible SQL semantics. A generated query can return the exact business answer that a user needs while still failing Exact String Match , comparing raw SQL text, or Naive Table Diff ,comparing result tables cell-by-cell by column header and row position. Standard evaluation tools assume that there's only one valid way to write a SQL query or structure a result set. This rigidity penalizes capable agents for cosmetic or user-friendly improvements, such as aliasing cryptic column headers or returning helpful context columns. To accurately evaluate modern data agents, you can combine built-in and custom metrics in ADK across three layers: Trajectory evaluation (built-in ADK metric): Verify that the agent calls the right database tools in sequence by using the tool_trajectory_avg_score criterion that's configured with the match_type field set to IN_ORDER and the ignore_args field set to true , so the criterion doesn't flag valid SQL syntax variations as tool-argument failures. Deterministic semantic equivalence (custom ADK metric): Normalize both the gold-standard result set and the agent's predicted result set into a standard form to verify data equivalence at zero LLM token cost. Rubric-Based evaluation (LLM-as-a-Judge metric): Use the rubric_based_final_response_quality_v1 criterion to confirm that any extra context columns are genuinely helpful and that the agent's natural-language summary matches the returned data. Before you design your custom deterministic metric in ADK, examine the five SQL scenarios where standard metrics fail. The five hidden complexities of SQL evaluation When you rely solely on Exact String Match or Naive Table Diff, your evaluation pipeline will flag false negatives across five common scenarios. 1. The alias problem: different column names An LLM-powered agent often improves output readability by aliasing column names with the AS keyword. Your database schema might store a cryptic identifier like the prod_sale_rev_fy25 column , whereas the agent presents it as \"Revenue FY2025\" . Gold Standard Query: code_block )])]> Gold Result Set: prod_name prod_sale_rev_fy25 Photon Blaster 150000 Gravity Boots 220000 LLM Predicted Query: code_block )])]> LLM Result Set: Product Name Revenue FY2025 Photon Blaster 150000 Gravity Boots 220000 Although the agent's query is more readable for a business user, both Exact String Match and Naive Table Diff fail because the output column headers differ. 2. The permutation problem: different column order The sequence of columns in a SELECT clause doesn't change the semantic meaning of the returned data. An agent might select the required columns in a different order than the gold-standard query. Gold Standard Query: code_block )])]> Gold Result Set: user_id email last_login 101 abc@example.com 2026-08-17 102 xyz@example.com 2026-08-18 LLM Predicted Query: code_block )])]> LLM Result Set: email last_login user_id abc@example.com 2026-08-17 101 xyz@example.com 2026-08-18 102 Naive Table Diff marks this query as a failure even though every record contains the exact requested attributes. 3. The sorting problem: different row order Unless a prompt explicitly requires a sorted ranking with an ORDER BY clause, the SQL standard doesn't guarantee row order. Two identical queries can return rows in different sequences depending on parallel execution plans in distributed warehouses like BigQuery. Gold Standard Query: code_block )])]> Gold Result Set: ticket_id priority A-101 P1 A-103 P2 A-102 P1 LLM Predicted Query: code_block )])]> LLM Result Set: ticket_id priority A-103 P2 A-101 P1 A-102 P1 Naive Table Diff fails when it enforces an arbitrary row order on unordered queries. Conversely, if a prompt explicitly asks for a ranked or sorted list, such as \"top 5 customers\", then your evaluator should enforce row order for that test case. 4. The data type and precision problem An agent's query might return values in a different but mathematically equivalent data type or numeric precision. For example, a gold-standard query might explicitly cast a column to the DECIMAL(10, 2) data type , while the agent selects the raw numeric column. Gold Standard Query: code_block )])]> Gold Result Set: item price Quantum Widget 99.50 Flux Capacitor 1200.00 LLM Predicted Query: code_block )])]> LLM Result Set: item price Quantum Widget 99.5 Flux Capacitor 1200 Mathematically, 99.50 and 99.5 are equal, but unnormalized string or type comparisons in a Naive Table Diff flag this result as an error. 5. The superset problem: extra, helpful columns Capable data agents often anticipate follow-up questions by including relevant context columns. When a user asks, \"Show me the names of our active projects,\" a minimal query returns only the project_name column , whereas a helpful agent also includes the project_lead and due_date columns. Gold Standard Query: code_block )])]> Gold Result Set: project_name Project Phoenix Project Chimera LLM Predicted Query: code_block )])]> LLM Result Set: project_name project_lead due_date Project Phoenix abc 2027-01-31 Project Chimera xyz 2027-03-15 Naive Table Diff rejects the predicted table because it contains three columns instead of one, penalizing the agent for providing useful context. Blueprint for a custom semantic metric in ADK When built-in ADK criteria can't express a domain-specific rule like SQL result-set equivalence, ADK lets you author a custom Python metric and register it through the custom_metrics field in your evaluation config. To prevent a flawed query from passing by coincidence, pair this evaluator with realistic, multi-row test fixtures. Our custom metric normalizes gold-standard and predicted result sets through a methodical six-step pipeline: Standard value normalization: Cast numbers ( int , float , Decimal , and numeric strings) to floats that are rounded to a fixed precision, convert dates and timestamps to ISO-8601 strings, and strip whitespace from text. Column alignment by value counts: Represent each column as an unordered frequency counter ( collections.Counter ) of its normalized values. Match each gold column only against predicted columns that share identical value counts, neutralizing column aliases ( AS ). Superset column filtering: When the allow_superset parameter is True , require at least as many predicted columns as gold columns ( m >= k), match only the required gold columns, and ignore extra context columns. One-to-One column mapping: Identify a valid one-to-one mapping between every gold column and a distinct candidate predicted column. Order-invariant row hashing: Project the predicted rows through the candidate column mapping and count the row tuples with the collections.Counter class so the comparison is invariant to row order. Equality verdict: Return a boolean match verdict with the matched column mapping for debugging. The ADK metric wrapper converts the verdict into a pass/fail EvaluationResult object. Step-by-step implementation The following sections provide a step by step implementation to build the evaluator in a single Python module ( nl2sql_custom_metric.py ) and how to wire the evaluator into ADK. 1. Imports and standard value normalization Import the required Python standard library modules alongside ADK's evaluation types. The SemanticSQLEvaluator evaluates the semantic values between the gold result set and the predicted LLM result set. The evaluator uses the _norm helper to resolve complexity 4, the data types and precision problem, by converting integers, floats, Decimal objects, and numeric strings (such as \"99.50\" returned by database drivers) into rounded floats, formatting dates as ISO strings, and trimming text whitespace. If your schema stores leading-zero codes (like \"02134\" zip codes) or 64-bit integer IDs as strings, you should keep those columns as strings so they are not converted to floats. The following code shows a sample implementation to configure imports and a class to normalize standard value in nl2sql_custom_metric.py : code_block Any:\\r\\n if val is None or isinstance(val, bool):\\r\\n return val\\r\\n if isinstance(val, (float, Decimal, int)):\\r\\n return round(float(val), self.precision)\\r\\n if isinstance(val, (datetime, date)):\\r\\n return val.isoformat()\\r\\n if isinstance(val, str):\\r\\n try:\\r\\n return round(float(val.strip()), self.precision)\\r\\n except ValueError:\\r\\n return val.strip()\\r\\n return str(val).strip()'), ('language', 'lang-py'), ('caption', )])]> 2. Shape validation and column alignment by value counts To implement the evaluate method, perform the following actions: Verify that the row counts and column counts are compatible. Normalize both tables ( g_mat and p_mat ) into 2D matrices. Compute a collections.Counter object of value counts( g_cnts and p_cnts ) for every column. Compare each predicted column to a gold column. If both columns contain the exact same value, it is considered a match. When you compute a collections.Counter object, this action helps you solve complexity 1, the column aliases problem, and complexity 5, the superset columns problem . This action also reduces combinatorial explosion on wide tables., The following code shows a sample implementation to shape validation and column alignment in nl2sql_custom_metric.py : code_block tuple[bool, str]:\\r\\n if not gold and not pred:\\r\\n return True, \"Both result sets are empty.\"\\r\\n if not gold or not pred or len(gold) != len(pred):\\r\\n return False, f\"Row count mismatch: expected {len(gold)}, got {len(pred)}.\"\\r\\n\\r\\n gold_cols, pred_cols = list(gold[0].keys()), list(pred[0].keys())\\r\\n k, m = len(gold_cols), len(pred_cols)\\r\\n if (not allow_superset and m != k) or (allow_superset and m )])]> 3. One-to-one column mapping and row hashing Matching individual column value counts is necessary but not sufficient, because values across columns must also stay aligned in each row. To resolve complexity 2, the column permutations problem, and complexity 3, arbitrary row sorting , iterate over valid one-to-one column mappings ( len(set(mapping)) == k ) from your pre-filtered candidates and compare the projected rows as unordered tuple counters ( collections.Counter ): The following code shows a sample implementation to configure one-to-one column mapping and row hashing in nl2sql_custom_metric.py : code_block )])]> 4. Wrap the evaluator as an ADK custom metric To prepare the SemanticSQLEvaluator class into ADK, use the _extract_rows function and the semantic_sql_result_match function . The _extract_rows function helps to ensure the final_response field is free of natural-language prose by performing the following actions: Use ADK's get_all_tool_responses(inv.intermediate_data) helper function to retrieve tool responses from intermediate data. To grade the final SQL execute, iterate across the tool responses in reverse. Return each \"rows\" list that is returned by the agent's execute_sql_query tool. This result helps to ensure the final_response field is free of natural-language prose. The semantic_sql_result_match function checks the score and sets EvalStatus . If score == 1.0 , then EvalStatus is set to PASSED. ADK sets the eval_metric.threshold = None before it invokes a custom metric and uses the returned EvalStatus . The following code shows a sample implementation to wrap the evaluator as an ADK custom metric in nl2sql_custom_metric.py : code_block list[dict[str, Any]]:\\r\\n for resp in reversed(get_all_tool_responses(inv.intermediate_data)):\\r\\n if resp.name == \"execute_sql_query\" and resp.response:\\r\\n return resp.response.get(\"rows\", [])\\r\\n return []\\r\\n\\r\\ndef semantic_sql_result_match(\\r\\n eval_metric: EvalMetric,\\r\\n actual_invocations: list[Invocation],\\r\\n expected_invocations: list[Invocation] | None = None,\\r\\n conversation_scenario: ConversationScenario | None = None,\\r\\n) -> EvaluationResult:\\r\\n \"\"\"ADK custom metric entry point registered via custom_metrics in eval_config.json.\"\"\"\\r\\n del eval_metric, conversation_scenario\\r\\n evaluator = SemanticSQLEvaluator(precision=4)\\r\\n results = []\\r\\n for actual, expected in zip(actual_invocations, expected_invocations or []):\\r\\n matched, _ = evaluator.evaluate(_extract_rows(expected), _extract_rows(actual))\\r\\n score = 1.0 if matched else 0.0\\r\\n status = EvalStatus.PASSED if score == 1.0 else EvalStatus.FAILED\\r\\n results.append(PerInvocationResult(actual_invocation=actual, expected_invocation=expected, score=score, eval_status=status))\\r\\n if not results:\\r\\n return EvaluationResult()\\r\\n overall = sum(r.score for r in results) / len(results)\\r\\n return EvaluationResult(overall_score=overall, overall_eval_status=EvalStatus.PASSED if overall == 1.0 else EvalStatus.FAILED, per_invocation_results=results)'), ('language', 'lang-py'), ('caption', )])]> 5. Register the custom metric To register the semantic_sql_result_match metric inside your eval_config.json file, include the tool_trajectory_avg_score criteria and rubric_based_final_response_quality_v1 rubric. The tool_trajectory_avg_score criteria includes the \"ignore_args\": true to help ensure ADK verifies that execute_sql_query is called without requiring identical SQL text. The rubric_based_final_response_quality_v1 includes the judge AI model and rubric id and content: The following code shows a sample implementation to register the custom metric in eval_config.json : code_block )])]> In your evaluation set file ( nl2sql.evalset.json ), each test case records the user prompt, the expected execute_sql_query tool call and its gold-standard tool_responses rows, and the reference natural-language answer. The following code shows a sample implementation to define your evaluation set in nl2sql.evalset.json : code_block )])]> 6. Run the custom metric in ADK Assuming that your ADK agent module ( my_nl2sql_agent ) exposes an execute_sql_query(sql: str) -> dict tool that returns a {\"rows\": [...]} , you can run the complete three-layer evaluation suite from your terminal by using the adk eval CLI command. code_block )])]> Next steps Ready to test your own data agent? Install Agent Development Kit (ADK) , register the semantic_sql_result_match custom metric in your eval_config.json file . Explore the ADK Custom Metrics documentation and evaluation samples on GitHub to start running evaluations today.",
+    "link": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/",
+    "source": "Google Cloud Blog",
+    "type": "vendors",
+    "type_label": "Vendors & Product Blogs",
+    "published": "2026-12-01T03:44:00+00:00",
+    "published_ts": 1796096640,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs",
+      "Network / OT / ICS",
+      "Crypto / Web3"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Spyware in Apple’s App Store for Six Months Could Steal WhatsApp Chats and Record Conversations",
+    "summary": "An iPhone app that claimed to check mobile signal and call quality spent about six months on Apple’s App Store before researchers exposed it as spyware. The app, called MySupport, could turn on the microphone to record nearby sounds, track the phone’s location, and access contacts, photos, and videos. A later version could also read […] The post Spyware in Apple’s App Store for Six Months Could Steal WhatsApp Chats and Record Conversations appeared first on Cyber Security News .",
+    "link": "https://cybersecuritynews.com/spyware-hid-in-apples-app-store/",
+    "source": "Cyber Security News (FeedBurner)",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T03:22:31+00:00",
+    "published_ts": 1796095351,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Canada warns some public websites may go offline after detecting AI enabled cyber attack",
+    "summary": "Intrusion into the country’s digital networks was found over the past several weeks and comes amid a surge in AI-driven hacking disclosures The Canadian government has said it has detected unauthorised activity in its digital networks, apparently involving AI tools, and warned that some public websites and services may temporarily go offline. The Office of the Chief Information Officer said the activity was detected over the past several weeks, adding that any shutdowns would be precautionary while security patches are installed, it said. Continue reading...",
+    "link": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack",
+    "source": "The Guardian Cybercrime",
+    "type": "cybercrime",
+    "type_label": "Cybercrime, Darknet & Leaks",
+    "published": "2026-12-01T03:19:08+00:00",
+    "published_ts": 1796095148,
+    "smart_groups": [
+      "Ransomware"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Trojanized AI coding skills steal credentials and propagate malware",
+    "summary": "A security firm is reporting a massive malicious AI coding skills campaign that delivers a Windows trojan to steal sensitive data and credentials and distribute copies of the malware to its victims. Dubbed TrojanPony by the AIR Research team who discovered it, the campaign, ongoing since July, published “improved” copies of popular coding-agent skills and plugins, such as ponytail and andrej-karpathy-skills, that, as well as working as expected, contain embedded malware, the security firm said . When the fake skill was installed or run, a renamed, signed copy of the Notepad++ updater launched and sideloaded the malicious libcurl.dll , which added Windows Defender exclusions and dropped a trojan known as MopsStealer. The trojan pulled additional malware, including a stealer, from its command and control server. “The campaign now spans over 480 marketplaces and repositories, with public skill scanners marking it safe,” the post said. “The original account is gone, but 413 copies remain. In November, the kit moved on to AI-app lures, a fake [Grand Theft Auto VI (GTA)] port, and real trusted repos pushed with a stolen token.” Notepad++ code itself was not breached in this attack. Abuses trust in a signed binary Frank Dickson , principal analyst at Dickson Research, said the TrojanPony attack is significant because of the way it combines multiple attack vectors into one campaign. “The TrojanPony campaign is a big deal. One install of a TrojanPony skill hands the attacker a developer’s Windows machine, the secrets stored on it, and the tokens needed to push malware into everyone else’s code. The victim is never just one laptop,” Dickson said. “Notepad++ was not compromised, and Notepad++ users are not at risk from this,” he added. “The attacker borrows Notepad++’s genuine, signed updater, renames it, and parks it in the same folder as a malicious libcurl.dll . When the updater runs, Windows hands it the poisoned library sitting right beside it. It is essentially DLL side-loading. The signature is real. The trust it buys is the weapon.” Philip Harris , an IDC research director, echoed Dickson’s concerns, especially because the attack also disabled Windows Defender protections. TrojanPony “abuses trust in a well-known, widely distributed, signed binary to slip past defenses, the same fundamental technique behind incidents like the xz Utils backdoor ,” Harris said, stressing that the nature of the small teams that typically handle open source components can make the bad impact even more severe. “Marketplaces with effectively no vetting at all are exactly the soft targets patient, sophisticated attackers go after,” he said. “What makes this campaign arguably more concerning is that it’s targeting the newest, least-governed layer of the software supply chain: AI agent skills and plugins, where there’s essentially no equivalent yet to the scrutiny applied to traditional package registries, and where public scanners are demonstrably missing it.” One stolen token, 20 compromised repositories Analysts and consultants said the best defense against this kind of attack is to refocus defenses on current endpoints rather than only using tools that look at the network. “This isn’t a normal infostealer, because a developer’s laptop isn’t a normal endpoint,” Noah Kenney , principal consultant at Digital 520, pointed out. “It can publish code. AIR found the attacker used one stolen GitHub token to push the same malware into 20 real repositories. Once that happens, the attacker gets to use the reputation of those projects and the people who maintain them.” Aman Mahapatra , chief strategy officer for New York City-based technology consulting firm Tribeca Softech, added that this attack takes advantage of the fact that security teams are struggling to keep up with changes in attacks fueled by AI. “This campaign is significant because it shows that agent skills have become executable dependencies with none of the controls enterprises spent a decade building around npm and PyPI,” he said. “There’s usually no lockfile and no provenance, and nobody reviews a skill before it’s installed. A skill looks like a README. It also comes a month after JFrog’s testmetest report , in which opening a folder in an AI coding assistant was enough to trigger malware. Attackers have now gone after both the settings and the add-ons that coding agents load.” Detections inadequate Mahapatra also noted how inadequate current enterprise malware detections have proven to be. “Skill scanners looked in the wrong place. They analyzed a skill’s instructions, and this payload sat in a binary,” Mahapatra said. “Three independent audits on skills.sh marked the malicious skill PASS and none of the skills’ DLL builds had ever been submitted to VirusTotal. A PASS badge on a malicious skill is worse than no badge, because it ends the review.” The attackers also tried some clever marketing tricks in which they tried to create the illusion of popularity, to give developers more confidence in using the tainted tools. “The repos had likely bought stars and showed up in trending digests, and an automated AI news channel promoted the skill within a day,” Mahapatra said. “The GTA VI lure drew 50 bot forks in seven minutes. Stars and forks were never security signals, and now they’re attack infrastructure.” To help CISOs defend their enterprises against such attacks, analysts focused on adopting an even stricter zero-trust mentality. In addition, Dickson offered some hints to assist in the attack’s detection and remediation. “For this attack, look for Notepad++’s updater anywhere outside a Notepad++ install, especially inside an agent’s skills or plugins folder with a libcurl.dll beside it. Look for a signed updater quietly adding Defender exclusions,” he advised. “If it ran, reimage the machine, rotate every credential it held from a clean device, GitHub tokens first, and review the GitHub security log for commits and workflows nobody on the team made.”",
+    "link": "https://www.csoonline.com/article/4254936/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware.html",
+    "source": "CSO Online",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T02:52:02+00:00",
+    "published_ts": 1796093522,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs",
+      "Windows / Microsoft",
+      "Malware / Payloads",
+      "Supply Chain / Software"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical",
+    "summary": "A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no",
+    "link": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
+    "source": "The Hacker News",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T02:29:47+00:00",
+    "published_ts": 1796092187,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic Used Claude to Discover a New Cryptographic Attack Method",
+    "summary": "Anthropic, the company behind Claude, just revealed that its AI helped researchers discover something new about online security. But to understand what they discovered, you first need to understand how online security works at the most basic level. Much of online security depends on hard math problems. These math problems are essentially digital “locks” that […] The post Anthropic Used Claude to Discover a New Cryptographic Attack Method appeared first on VICE .",
+    "link": "https://www.vice.com/en/article/anthropic-used-claude-to-discover-a-new-cryptographic-attack-method/",
+    "source": "Motherboard – Tech",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T02:11:16+00:00",
+    "published_ts": 1796091076,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "ISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198, (Tue, Dec 1st)",
+    "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+    "link": "https://isc.sans.edu/diary/rss/33560",
+    "source": "SANS Internet Storm Center",
+    "type": "government",
+    "type_label": "Government, CERT & Advisories",
+    "published": "2026-12-01T02:00:02+00:00",
+    "published_ts": 1796090402,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic Brings Claude Security Scans to GitHub Pull Requests",
+    "summary": "Anthropic has expanded its Claude Security plugin for Claude Code to scan GitHub pull requests for vulnerabilities before they merge. The GitHub Actions integration reviews proposed code changes, posts findings with fixes developers can commit, and can block a merge when findings meet a configured severity threshold. The update, from Anthropic’s developer team on November […] The post Anthropic Brings Claude Security Scans to GitHub Pull Requests appeared first on Cyber Security News .",
+    "link": "https://cybersecuritynews.com/claude-security-scans-to-github/",
+    "source": "Cyber Security News (FeedBurner)",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T01:57:54+00:00",
+    "published_ts": 1796090274,
+    "smart_groups": [
+      "Vulnerabilities / CVEs"
+    ],
+    "curated": false
+  },
+  {
+    "title": "Post-quantum cryptography is still safe",
+    "summary": "Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are still safe. Here's what the research shows.",
+    "link": "https://blog.cloudflare.com/pq-is-still-safe/",
+    "source": "The Cloudflare Blog",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T01:04:14+00:00",
+    "published_ts": 1796087054,
+    "smart_groups": [],
+    "curated": false
+  },
+  {
+    "title": "Anthropic tests 14-day ‘speed limit’ on AI models building successors",
+    "summary": "Anthropic CEO Dario Amodei also said it was pausing pretraining for its latest model by six weeks to improve safety and security.",
+    "link": "https://cointelegraph.com/news/anthropic-tests-14-day-speed-limit-on-ai-models-building-successors?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph.com News",
+    "type": "crypto",
+    "type_label": "Crypto & Blockchain Security",
+    "published": "2026-12-01T00:37:27+00:00",
+    "published_ts": 1796085447,
+    "smart_groups": [
+      "Identity / Access"
+    ],
+    "curated": false
+  },
+  {
+    "title": "SAP Investigates Security Incident After Reports of GitHub Code Tampering",
+    "summary": "SAP investigates reports of source code tampering on GitHub and says it has found no evidence that hackers accessed any of its customer business data.",
+    "link": "https://hackread.com/sap-security-incident-github-code-tampering/",
+    "source": "HackRead",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T00:03:17+00:00",
+    "published_ts": 1796083397,
+    "smart_groups": [
+      "Curated",
+      "Vulnerabilities / CVEs"
+    ],
+    "curated": true
+  },
+  {
+    "title": "Anthropic says it has cracked form of advanced data protection encryption",
+    "summary": "AI fears grow as maker of Claude chatbot also delays next model to reduce safety threat What is Anthropic’s encryption breakthrough and how will it affect data security? Anthropic has said it has discovered a way to break a powerful form of encryption designed to be secure against future quantum computers. The revelation came as the $1.3tn (£1tn) company behind the Claude AI chatbot revealed it was delaying development of its next model by at least six weeks in order to reduce the safety threat, as concerns mount over the risk posed by the escalating pace of AI breakthroughs. Continue reading...",
+    "link": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+    "source": "Data and computer security | The Guardian",
+    "type": "general",
+    "type_label": "General Security & Blogs",
+    "published": "2026-12-01T00:00:21+00:00",
+    "published_ts": 1796083221,
+    "smart_groups": [
+      "Ransomware"
+    ],
+    "curated": false
   }
 ]
