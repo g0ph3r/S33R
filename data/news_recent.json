@@ -1,8 +1,297 @@
 {
-  "generated_at": "2026-12-18T18:53:12.597103+00:00",
+  "generated_at": "2026-12-18T22:04:35.089118+00:00",
   "days_back": 30,
-  "total_items": 5437,
+  "total_items": 5400,
   "items": [
+    {
+      "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+      "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren\u2019t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code graphs of your repositories on Spanner, providing agents with precise code navigation and impact analysis through deterministic search and graph traversals. It connects natively via Model Context Protocol (MCP) to tools like Claude Code, Google Antigravity, and OpenAI Codex, keeping your source files entirely in your environment while storing graph metadata in your private Spanner instance. Setting up your code graphs only once provides token savings to every developer on your team, creating a significant compounding effect on token usage efficiency. Why enterprise AI coding rollouts hit a token wall Engineering leaders across the industry are equipping their teams with AI coding agents like Claude Code, Google Antigravity, and OpenAI Codex to accelerate software delivery. While results can look magical in small prototype repositories, when pointed at production enterprise codebases with hundreds of thousands of lines across microservices, organizations often hit their quota limits. To make a single safe change, an agent must first understand how the code is wired together. Using traditional file-search tools like grep, find , and full-file reads , agents often spend 40% to 60% of their conversation turns and token budgets just searching for code. This creates critical operational and financial bottlenecks: Premature token exhaustion and stalled workflows: Agents burn through tens of thousands of tokens just finding the right code, causing developers to hit usage caps, rate limits, or context ceilings mid-task, often before writing any working code. Compounding multi-turn token costs: LLM coding sessions are stateful. When an agent loads 50,000 tokens of raw files during early exploration, those tokens don't just cost you once, they are re-sent and re-billed on every subsequent conversational turn for the rest of the task (cached token cost). For an organization of hundreds of developers and thousands of agents, exploratory file scans can turn into massive, runaway token bills. Context dilution and blind edits: Flooding the context window with irrelevant files degrades model reasoning accuracy while still leaving the agent unable to see the true downstream \"blast radius\" or affected test suites across microservices before modifying code. From file scans to graph queries SpannerCG indexes repository syntax structures, symbol definitions, call paths, and cross-repo dependencies, and builds a queryable graph within Spanner. This provides AI coding agents with an interactive map of codebases. When tracing execution flow, coding agents execute targeted queries against SpannerCG to retrieve precise code slices, caller chains, and impact paths, eliminating redundant file reads and reducing token consumption, tool calls, and non-deterministic responses. Adopting SpannerCG provides six core advantages: Lower token consumption : By replacing multi-turn file scanning with targeted, graph-driven context retrieval, SpannerCG reduces input token volume across multi-turn sessions. In internal A/B tests comparing standard agent file search against SpannerCG across open-source repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. (Savings varied based on codebase structure, language, model reasoning effort, and agent harness output limits.) Team-wide compounding savings : Once enabled for your repositories, every developer and all their agents benefit from the shared, indexed code graph, allowing organizations to scale development output within existing quota limits. Safer changes via blast-radius analysis : Identifies call chains, references, and test suites across multiple hops using compiler-verified bindings, providing clear visibility into change impact prior to modification. Zero-checkout cross-repository navigation : Scales across multi-repository architectures, allowing agents to analyze cross-microservice relationships without requiring local checkouts of large codebases. Enterprise code privacy and data sovereignty : Source code remains strictly within your perimeter. Parsing occurs locally or in your CI/CD pipelines, storing structural graph metadata inside customer-managed Spanner instances governed by existing security policies, encryption keys (CMEK), and regional residency configurations. Incremental indexing and centralized governance : Platform teams index repositories once in CI/CD. Incremental syncs ensure all agents consistently query the up-to-date repository state. How it works Getting your organization started takes just two steps: indexing your repositories in CI/CD, and connecting your developers' AI coding tools. 1. For DevOps and platform teams: Index and sync in CI/CD Install the open-source CLI and point it to your Spanner instance as below. In this step, you can optionally pass SCIP files as well to benefit from compiler verified accuracy for graph construction. code_block )])]> To keep the code graph up to date automatically as pull requests merge, run spannercg sync in your CI/CD pipeline: code_block )])]> You can also configure these directly using the Terraform template . 2. For developers: Connect your AI coding agent Once indexed, developers install the plugin in their coding agents: code_block )])]> Then open your agent and ask it to \"Set up SpannerCG\" to connect to your team's instance. Developers using other MCP-compatible coding agents can install the CLI via npm install -g @google-cloud/spannercg and run spannercg connect . Get started today Using SpannerCG you can help reduce your token costs, improve coding efficiency, and improve developer productivity while keeping complete sovereignty over your code. You can get started by installing the CLI/ plugin for your harness or trying out the codelab . Or you can explore the code by checking out the architecture, documentation, and contributing on GitHub . For individual developers, you can explore SpannerCG locally using the SpannerOmni Developer edition for 90 days.",
+      "link": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+      "source": "Google Cloud Blog",
+      "type": "vendors",
+      "type_label": "Vendors & Product Blogs",
+      "published": "2026-12-18T21:30:00+00:00",
+      "published_ts": 1797629400,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Crypto / Web3",
+        "Supply Chain / Software"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Christmas Smart Lights Could Have Exposed 14.7 Million Govee Users to Hackers",
+      "summary": "Govee fixes a flaw that could let hackers control Christmas lights, smart home devices and access users\u2019 home addresses. Christmas is the time when many people decorate their homes with colorful lights, including smart lights from Govee. But a security flaw in the company\u2019s app could have put millions of connected devices at risk. A [\u2026]",
+      "link": "https://securityaffairs.com/205905/hacking/christmas-smart-lights-could-have-exposed-14-7-million-govee-users-to-hackers.html",
+      "source": "Security Affairs",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T21:17:31+00:00",
+      "published_ts": 1797628651,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "The Citizen Lab at 25: Impact Report",
+      "summary": "This report highlights key milestones that have defined the Citizen Lab\u2019s journey since 2001. It tells the story of a rapidly changing digital world and how rigorous, evidence-based research can help bring hidden forces into public view. The post The Citizen Lab at 25: Impact Report appeared first on The Citizen Lab .",
+      "link": "https://citizenlab.ca/cl-25-impact-report/",
+      "source": "https://citizenlab.ca/feed/",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T21:14:37+00:00",
+      "published_ts": 1797628477,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Crypto / Web3"
+      ],
+      "curated": true
+    },
+    {
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "summary": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T21:11:31+00:00",
+      "published_ts": 1797628291,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "State Department takes systems offline amid cybersecurity investigation",
+      "summary": "The shutdown comes amid active exploitation of a critical Windows flaw.",
+      "link": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/",
+      "source": "Security \u2013 Ars Technica",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T20:48:59+00:00",
+      "published_ts": 1797626939,
+      "smart_groups": [
+        "Curated",
+        "Exploit / PoC",
+        "Windows / Microsoft"
+      ],
+      "curated": true
+    },
+    {
+      "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+      "summary": "The decision marks the second instance of regulatory relief involving tokenized securities this week, following a similar move involving asset manager WisdomTree.",
+      "link": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph.com News",
+      "type": "crypto",
+      "type_label": "Crypto & Blockchain Security",
+      "published": "2026-12-18T20:42:03+00:00",
+      "published_ts": 1797626523,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Mitel security advisory (AV26-1227) \u2013 Update 2",
+      "summary": "",
+      "link": "https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
+      "source": "Alerts and advisories",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T20:34:47+00:00",
+      "published_ts": 1797626087,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Acronis security advisory (AV26-1281) - Update 1",
+      "summary": "",
+      "link": "https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281",
+      "source": "Alerts and advisories",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T20:29:38+00:00",
+      "published_ts": 1797625778,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "How our field engineers fixed production issues faster with real-time agent evaluation",
+      "summary": "Deploying a conversational agent is only part of preparing it for production. Once real users interact with a multi-step system, models can drift from brand guidelines, pass incorrect parameters to external tools or return answers that conflict with retrieved facts. Without continuous evaluation, teams might not discover those errors until customers report them. To identify those issues as they occur, our Google Cloud Consulting team built a real-time evaluation pipeline that records each conversation turn and scores it using an LLM-as-a-judge service on the Gemini platform. In this blog, we\u2019ll share the workflow our team built, what worked, what didn\u2019t, and what we learned. Our end-to-end evaluation workflow One thing was clear from the start: we didn\u2019t want to make users wait while a second model graded each answer. So after each turn finishes, our app hands off a copy of the conversation to a messaging layer and moves on. The grading runs in the background, out of the user\u2019s way. Each payload has the basics: the user prompt, the agent\u2019s internal logic, the tools it called, and the final response. From there, a separate worker picks up the payload and sends it to the Gen AI evaluation service . That service grades each turn on safety, grounding, and tool-use quality, and then writes the scores to BigQuery where we can actually query them. Seeing scores for every single turn made debugging a lot less painful during testing and rollout. If a user asked a multi-step question that needed a few tool lookups and the agent still returned an answer that conflicted with the data it pulled back, we caught the low grounding score right away. We didn\u2019t have to guess what went wrong. We opened the exact payload, fixed the prompt or tool schema, and tested it again against real conversations. Where our initial pipeline broke down On small test batches, the evaluation worked well. Then we ran load tests simulating one million daily interactions and the pipeline ran into three problems that fed into each other: Overloaded servers and timeouts: When too many requests showed up at once, our servers ran out of compute. Connections timed out, even though the background code kept running. Automatic retries: Every time a connection timed out, our messaging system assumed the job failed and sent the request again. That just added more work to servers that were already behind. Duplicate data and preview bugs: Because the original job and the retry often finished around the same time, both wrote the same result to our database. Pushing that much volume through preview evaluation features also surfaced bugs in our custom grading rules, which needed a fix in the underlying service. Sorting all of that out took a few late nights, some weekend debugging, and a lot of staring at traces, logs, and concurrency settings. Rather than changing three things at once and hoping for the best, we ran each load test to isolate one problem at a time. How we rewired the workflow for scale To avoid throwing more expensive machines at traffic spikes, we fixed four parts of the workflow: compute sizing, concurrency, traffic shaping, and data integrity. Figure 1: Interaction data is asynchronously buffered via Pub/Sub, evaluated concurrently by Cloud Run and the Gemini platform, and stored in BigQuery to power real-time Looker dashboards. Re-profiling serverless compute: We tuned our Cloud Run workers for network-bound LLM evaluation by giving them four vCPUs and 4 GB of memory, with CPU allocated for the full request lifecycle. Memory stayed steady under load, and we stopped running out of resources mid-request. Evaluating metrics in parallel: Instead of checking metrics one by one inside each worker, we expanded the thread pool to match container concurrency and ran the metric calls in parallel. Per-turn processing latency dropped right away, so we got feedback much sooner. Shaping traffic and pacing retries: We widened the exponential backoff on Pub/Sub push delivery and lined up request and acknowledgement timeouts. We also added client-side retries and regional failover for temporary errors. Incoming bursts then turned into a steady queue that our downstream endpoints could keep up with. Preventing duplicate writes: We added a double-checked locking pattern against BigQuery. Each worker checks whether an invocation ID has already been processed before starting an evaluation, then checks one more time right before writing. That stopped race conditions from saving the same record twice. What we learned, and how we keep evolving By our final round of load testing, the Cloud Run setup handled production-level traffic without timeout loops, kept processing latency low, and stopped writing duplicate rows to BigQuery. It also used serverless resources much more efficiently than our first baseline. Ultimately, evaluation pipelines need the same fault tolerance as the apps they monitor. If you skip traffic shaping and duplicate protection, one traffic spike can make your team stop trusting its own metrics. Alongside custom streaming pipelines, our Google Cloud Consulting team also uses newer built-in options in the Gemini platform: Managed online monitors: If your agents send OpenTelemetry traces to Cloud Trace, you can schedule continuous, sampled evaluations with built-in volume caps and native dashboards. That cuts down on custom worker code you have to maintain. Automated loss clustering and optimization: Pairing generate_loss_clusters with Agent Optimizer helps surface repeat failure patterns and draft better system instructions and tool schemas faster. IDE-native evaluation skills: Installing the Agent Evaluation AI Coding Assistant Skills in tools like Gemini Code Assist lets developers build datasets from traces, set up custom client.evals.evaluate() rubrics, and test prompt edits without leaving their editor. What we recommend If you\u2019re building real-time AgentOps on Google Cloud, start with the Gen AI evaluation service for LLM-as-a-judge scoring and load-test your pipeline at realistic concurrency before launch. From there, you can combine Cloud Run, Pub/Sub, BigQuery, and Looker with the Gemini platform\u2019s built-in monitors and skills based on what your team wants to maintain. To learn more, check out these resources: Evaluate your agents Continuous evaluation with online monitors Evaluate with AI coding assistants",
+      "link": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
+      "source": "Google Cloud Blog",
+      "type": "vendors",
+      "type_label": "Vendors & Product Blogs",
+      "published": "2026-12-18T20:00:00+00:00",
+      "published_ts": 1797624000,
+      "smart_groups": [
+        "Curated",
+        "Ransomware",
+        "Vulnerabilities / CVEs",
+        "Cloud / SaaS",
+        "Network / OT / ICS"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Critical VMware vulnerabilities allow code execution on the host",
+      "summary": "Broadcom on Thursday published advisories about four critical vulnerabilities in VMware, but the good news is that there are no reports, yet, of active exploitation, and Broadcom has issued patches for three of the four. The first advisory featured 13 fixes, including those for three critical issues: CVE-2026-149556 , severity 9.3: VMware ESX, Workstation, and Fusion contain a heap out-of-bounds memory access vulnerability in the SVGA device. A malicious actor with local administrative privileges on a virtual machine with 3D graphics acceleration enabled may exploit this issue to execute code on the host. CVE-2026-149557 , severity 9.3: VMware Workstation and Fusion contain a heap-overflow vulnerability in the shared folders feature supporting 9PFS. \u201cA malicious actor with local administrative privileges on a virtual machine that has shared folders enabled may exploit this issue to execute code on the host. The 9PFS feature is disabled by default.\u201d CVE-2026-149558 , severity 9.3: Workstation and Fusion contain an out-of-bounds write vulnerability in the VMXNET3 virtual network adapter that could allow a malicious actor with administrative privileges to execute code on the host. Of the remaining flaws, eight were rated Important in severity, and the remainder were considered Moderate. There are no workarounds for any of the issues; patching must be performed. The second advisory issued Thursday focused on CVE-2026-126533 , with a CVSS score of 9.9. It describes a server side request forgery (SSRF) vulnerability in Kubernetes\u2019s kube-controller-manager and k8s.io/client-go. Broadcom said it has workarounds for the bug, but no patch yet. In the advisory, Broadcom said, \u201cKubernetes\u2019 kube-controller-manager and k8s.io/client-go expose the garbage collector\u2019s privileged service account, granting cluster-wide access across every namespace of the affected cluster and of any Kubernetes clusters it manages. A malicious actor with the ability to create/modify objects on an affected Kubernetes cluster in the impacted Broadcom products may exploit this issue to gain cluster-wide access.\u201d These advisories follow two sets of critical fixes in November, each of which featured an authentication bypass in vCenter . One arrived just before US Thanksgiving . Concerns differ Krishnavamsi Gujju , a software development engineer at Amazon, said he was not especially concerned about the first three bugs (CVE-2026-149556, CVE-2026-149557 and CVE-2026-149558) because \u201can attacker would need administrative access inside a virtual machine to exploit them. Only one affects ESX, and it requires 3D acceleration to be enabled. The other two affect VMware Workstation and Fusion.\u201d But the fourth vulnerability involving Kubernetes is more problematic, he said. That one \u201cis particularly concerning, because someone with permission to create or modify objects in an affected cluster could potentially gain access across the cluster through a privileged service account,\u201d he noted. \u201cThe bigger takeaway is that virtualization infrastructure needs the same level of security attention as the applications running on it. A vulnerability at the hypervisor or cluster level can potentially put multiple workloads at risk.\u201d Frank Dickson , principal analyst at Dickson Research, on the other hand, pointed out that the escape flaws are very problematic because an attacker who controls one virtual machine can break out and run code on the host that runs all the others. \u201cThe three escape bugs sit in the virtual hardware VMware hands each machine: the 3D graphics device, the shared-folder feature, and the network adapter,\u201d he said. \u201cAn administrator inside a guest feeds that virtual device bad data and ends up running code on the host underneath.\u201d He noted, \u201cthe exposure is sharpest where outsiders already have administrator rights inside a virtual machine: hosting providers, virtual desktop farms, and training labs. For them, the attacker does not need to break in first. The customer already holds the access the attack requires.\u201d",
+      "link": "https://www.csoonline.com/article/4263252/broadcom-issues-advisories-about-four-critical-vmware-vulnerabilities.html",
+      "source": "CSO Online",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:55:35+00:00",
+      "published_ts": 1797623735,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC",
+        "Cloud / SaaS",
+        "Network / OT / ICS"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "source": "BleepingComputer",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:54:51+00:00",
+      "published_ts": 1797623691,
+      "smart_groups": [
+        "Vulnerabilities / CVEs"
+      ],
+      "curated": false
+    },
+    {
+      "title": "1Password Says Fake Job Interview Led to November Data Breach",
+      "summary": "1Password says a fake job interview led to its November data breach. The attacker stole customer account records, but encrypted vaults were left untouched.",
+      "link": "https://hackread.com/1password-fake-job-interview-november-data-breach/",
+      "source": "HackRead",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:51:54+00:00",
+      "published_ts": 1797623514,
+      "smart_groups": [
+        "Data Breaches / Leaks"
+      ],
+      "curated": false
+    },
+    {
+      "title": "How to plan for the day an AI agent goes rogue",
+      "summary": "Here\u2019s how to set the boundaries for safer AI.",
+      "link": "https://www.scworld.com/perspective/how-to-plan-for-the-day-an-ai-agent-goes-rogue",
+      "source": "SCM feed for Latest",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:31:28+00:00",
+      "published_ts": 1797622288,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Samsung Wallet is giving away $20 gift cards if you tap twice \u2013 see if you qualify",
+      "summary": "Select Samsung Wallet users can get a free Samsung Cash card for using tap-to-pay this holiday season.",
+      "link": "https://www.zdnet.com/tech/samsung-wallet-free-cash-20-tap-to-pay/",
+      "source": "ZDNet \u2013 Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:29:17+00:00",
+      "published_ts": 1797622157,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "SonicWall security advisory (AV26-1289)",
+      "summary": "",
+      "link": "https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289",
+      "source": "Alerts and advisories",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T19:01:14+00:00",
+      "published_ts": 1797620474,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Spring security advisory (AV26-1288)",
+      "summary": "",
+      "link": "https://cyber.gc.ca/en/alerts-advisories/spring-security-advisory-av26-1288",
+      "source": "Alerts and advisories",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:53:07+00:00",
+      "published_ts": 1797619987,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Google security advisory (AV26-1287)",
+      "summary": "",
+      "link": "https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1287",
+      "source": "Alerts and advisories",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:43:28+00:00",
+      "published_ts": 1797619408,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+      "summary": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+      "link": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+      "source": "darkreading",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:38:26+00:00",
+      "published_ts": 1797619106,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC",
+        "Cloud / SaaS"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Italy passes social media bill for young teens, joining wave of countries banning access",
+      "summary": "Italy's proposed law for social media use by children sets the bar at 13 years or younger. It would join Turkey, Australia, Indonesia and Malaysia in enacting a ban.",
+      "link": "https://therecord.media/italy-social-media-ban-children",
+      "source": "The Record",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:32:00+00:00",
+      "published_ts": 1797618720,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Hostelworld admits breach after guests are hit by WhatsApp booking scam",
+      "summary": "Hostelworld has confirmed that hackers accessed guests' names, phone numbers and booking details. Scammers are now using that data to send convincing WhatsApp messages that ask travellers to pay for their bookings again. Read more in my article on the Hot for Security blog.",
+      "link": "https://www.bitdefender.com/en-us/blog/hotforsecurity/hostelworld-breach-whatsapp-booking-scam",
+      "source": "Graham Cluley",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:30:02+00:00",
+      "published_ts": 1797618602,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Help, I've been hacked! When to call a ransomware negotiator",
+      "summary": "A ransomware negotiator can help your organization make the right decisions in tough circumstances.",
+      "link": "https://www.scworld.com/resource/help-ive-been-hacked-when-to-call-a-ransomware-negotiator",
+      "source": "SCM feed for Latest",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T18:29:38+00:00",
+      "published_ts": 1797618578,
+      "smart_groups": [
+        "Curated",
+        "Ransomware"
+      ],
+      "curated": true
+    },
     {
       "title": "The Good, the Bad and the Ugly in Cybersecurity - Week 51 (2026)",
       "summary": "Police disrupt Akira's infrastructure, TA393 builds rapport with Gulf targets before phishing, and AI-assisted attackers breach the DoJ via NemesIIS.",
@@ -85,6 +374,18 @@
         "Cloud / SaaS"
       ],
       "curated": true
+    },
+    {
+      "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+      "summary": "Bitcoin recovered above $45,000 as Japan raised interest rates to their highest level since 1995.",
+      "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph.com News",
+      "type": "crypto",
+      "type_label": "Crypto & Blockchain Security",
+      "published": "2026-12-18T17:40:44+00:00",
+      "published_ts": 1797615644,
+      "smart_groups": [],
+      "curated": false
     },
     {
       "title": "Navigating quantum security: Insights from Michael Cubeddu.",
@@ -231,6 +532,18 @@
       "curated": true
     },
     {
+      "title": "Road to Alexandria: The SANS CTI Summit 2027 Chairs on Where CTI Is Headed",
+      "summary": "The SANS Cyber Threat Intelligence Summit 2027 lands in Alexandria, Virginia, February 1 to 2. In this special STAR episode, host Sean O\u2019Connor sits down with the Summit Chairs, the people who built this year\u2019s agenda. AI runs through the program, from hunting adversary tradecraft across AI agent skills to attribution when the operator is an AI agent. So does classic tradecraft: legal guardrails for collection in criminal forums, turning recovered attacker artifacts into defensive action, and separating what you know from what you assume. The question underneath all of it: as the tools get faster, what still has to come from the analyst? Expect the chairs\u2019 read on where CTI is headed, the sessions practitioners shouldn\u2019t miss, and what you can take back to your team on Monday, whether or not you make it to Alexandria.",
+      "link": "https://www.youtube.com/watch?v=wo88z44i1Is",
+      "source": "SANS DFIR (YouTube)",
+      "type": "dfir",
+      "type_label": "DFIR & Forensics",
+      "published": "2026-12-18T17:07:14+00:00",
+      "published_ts": 1797613634,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
       "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a &#8216;security concern&#8217;",
       "summary": "The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.",
       "link": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
@@ -240,6 +553,20 @@
       "published": "2026-12-18T17:04:15+00:00",
       "published_ts": 1797613455,
       "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Strengthening security through modernization",
+      "summary": "Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog .",
+      "link": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
+      "source": "Security | Microsoft Azure Blog | Microsoft Azure",
+      "type": "vendors",
+      "type_label": "Vendors & Product Blogs",
+      "published": "2026-12-18T17:00:25+00:00",
+      "published_ts": 1797613225,
+      "smart_groups": [
+        "Cloud / SaaS"
+      ],
       "curated": false
     },
     {
@@ -956,18 +1283,6 @@
       "curated": false
     },
     {
-      "title": "Mitel security advisory (AV26-1227) \u2013 Update 1",
-      "summary": "",
-      "link": "https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227",
-      "source": "Alerts and advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-12-18T13:51:19+00:00",
-      "published_ts": 1797601879,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
       "title": "Best Threat Intelligence Platforms in 2027: Top 10 Compared for Enterprise Security Teams",
       "summary": "",
       "link": "https://www.group-ib.com/blog/best-threat-intelligence-platforms-in-2027/",
@@ -1092,6 +1407,22 @@
       "published_ts": 1797599263,
       "smart_groups": [],
       "curated": false
+    },
+    {
+      "title": "Attackers exploit Barracuda ESG flaw to gain root access, delete log entries (CVE-2026-151754)",
+      "summary": "A flaw (CVE-2026-151754) that lets unauthenticated attackers run commands on Barracuda Email Security Gateway (ESG) appliances through the devices\u2019 own log files has been exploited in the wild, Barracuda confirmed in a security advisory. The fix for the flaw, which has a CVSS score of 9.2, arrived on Wednesday. The company has \u201cidentified exploitation activity affecting a limited number of ESG appliances,\u201d but did not say how many customers were compromised or who might be \u2026 More \u2192 The post Attackers exploit Barracuda ESG flaw to gain root access, delete log entries (CVE-2026-151754) appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T13:02:58+00:00",
+      "published_ts": 1797598978,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC"
+      ],
+      "curated": true
     },
     {
       "title": "TOAD Attacks: How Callback Phishing Weaponizes The Phone Number",
@@ -1330,6 +1661,25 @@
       "curated": false
     },
     {
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-155112 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-155117 Mitel MiCollab Improper Input Validation Privilege Escalation Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities . CISA will continue to add vulnerabilities to the catalog that meet the specified criteria . Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s KEV Nomination Form . Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "All CISA Advisories",
+      "type": "government",
+      "type_label": "Government, CERT & Advisories",
+      "published": "2026-12-18T12:00:00+00:00",
+      "published_ts": 1797595200,
+      "smart_groups": [
+        "Curated",
+        "Ransomware",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC",
+        "Web / API Security",
+        "Data Breaches / Leaks"
+      ],
+      "curated": true
+    },
+    {
       "title": "Three UK councils suffer disruption amid suspected NemesIIS fallout",
       "summary": "South Cambridgeshire restores services while Cambridge and Huntingdonshire work through remaining outages",
       "link": "https://www.theregister.com/security/2026/12/18/three-uk-councils-suffer-disruption-amid-suspected-nemesiis-fallout/5317639",
@@ -1488,6 +1838,21 @@
       "curated": false
     },
     {
+      "title": "Persona introduces spoken authorization to defend against phishing and injection attacks",
+      "summary": "Persona has introduced automated Voice Attestation, a new capability built on its existing identity verification and liveness detection. In a short video selfie, users read randomized digits aloud and say what they\u2019re authorizing, such as opening an account or approving a transfer. This helps businesses confirm that the person they verified is present and explicitly approves the action while giving users a chance to spot a scam before proceeding. \u201cBusinesses need to know whether the \u2026 More \u2192 The post Persona introduces spoken authorization to defend against phishing and injection attacks appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/persona-voice-attestation/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T11:05:52+00:00",
+      "published_ts": 1797591952,
+      "smart_groups": [
+        "Web / API Security",
+        "Phishing / Social Engineering"
+      ],
+      "curated": false
+    },
+    {
       "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
       "summary": "CVE-2026-154269 lets unauthenticated attackers read restricted data through Drupal\u2019s JSON:API module and is being exploited. The post Second Anthropic-Found Drupal Flaw Comes Under Attack appeared first on SecurityWeek .",
       "link": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
@@ -1532,6 +1897,36 @@
       "curated": false
     },
     {
+      "title": "Red Hat offers free readiness review to kick-start post-quantum migration",
+      "summary": "Red Hat has announced the global availability of the Post-Quantum Cryptography (PQC) Readiness Review from Red Hat Consulting. This no-cost, expert-led engagement is designed to help organizations evaluate current Red Hat infrastructure and establish a practical path to quantum readiness. While fault-tolerant quantum computers are still emerging, the risk to enterprise data is already active with \u201charvest now, decrypt later\u201d activities. Through this attack vector, adversaries can intercept and store encrypted traffic today to decrypt \u2026 More \u2192 The post Red Hat offers free readiness review to kick-start post-quantum migration appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/red-hat-pqc-readiness-review/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:56:09+00:00",
+      "published_ts": 1797591369,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Linux / Unix"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Russian cybercriminal who funded SCADA attacks on oil and gas sites gets 100 months behind bars",
+      "summary": "A Russian cybercriminal who paid a state-backed hacking group to break into the control systems of oil and gas facilities, and then tried to sell one of its attacks to buyers that included the Russian government, will spend 100 months in a US federal prison. Artem Vladimirovich Revenskii, 31, of Moscow, also known as \u201cDigit\u201d and \u201cDigits,\u201d has been in US custody since November 2025 and pleaded guilty in May to conspiracy to commit wire \u2026 More \u2192 The post Russian cybercriminal who funded SCADA attacks on oil and gas sites gets 100 months behind bars appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/russian-cybercriminal-scada-attacks/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:55:29+00:00",
+      "published_ts": 1797591329,
+      "smart_groups": [
+        "Network / OT / ICS"
+      ],
+      "curated": false
+    },
+    {
       "title": "Critical SonicWall Vulnerability Lets Attackers Gain Unauthorized Access to Appliances",
       "summary": "SonicWall disclosed a critical authentication bypass in the management console of its SMA 1000 Series appliances on December 17, 2026. Tracked as CVE-2026-152654, the flaw carries a CVSS v3 score of 9.8. A remote attacker who can reach the management interface can read the appliance configuration and change security settings without signing in. Critical SonicWall [\u2026] The post Critical SonicWall Vulnerability Lets Attackers Gain Unauthorized Access to Appliances appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
       "link": "https://gbhackers.com/critical-sonicwall-vulnerability/",
@@ -1543,6 +1938,21 @@
       "smart_groups": [
         "Curated",
         "Vulnerabilities / CVEs"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Fiorano AI Shield detects malicious requests before they reach critical business systems",
+      "summary": "Fiorano Software has announced Fiorano AI Shield, an on-premise AI cybersecurity threat protection product that can sit beside API gateways, AI agents and applications. Enterprises are adopting agentic digital transformation faster than they can secure it. Prompt injection, jailbreaks, data leakage and suspicious logins now sit alongside traditional application risks that most existing cybersecurity products are not built to address. Fiorano AI Shield covers: Application and API attacks: the full OWASP Top 10, including injection, \u2026 More \u2192 The post Fiorano AI Shield detects malicious requests before they reach critical business systems appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/fiorano-ai-shield/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:49:58+00:00",
+      "published_ts": 1797590998,
+      "smart_groups": [
+        "Curated",
+        "Data Breaches / Leaks"
       ],
       "curated": true
     },
@@ -1574,6 +1984,18 @@
         "Vulnerabilities / CVEs",
         "Cloud / SaaS"
       ],
+      "curated": false
+    },
+    {
+      "title": "GitLab 19.7 adds safeguards for agent-driven software development",
+      "summary": "GitLab has announced GitLab 19.7, which delivers more than 270 new capabilities that improve how teams build, secure, and release software at agent scale. New capabilities let teams govern the skills coding agents follow, catch breaking changes before they merge, find more leaked secrets with a new detection engine, and control daily agent spend. Agents write a growing share of enterprise code, and that speed only lasts when review, security checks, and spend limits keep \u2026 More \u2192 The post GitLab 19.7 adds safeguards for agent-driven software development appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/gitlab-19-7-new-capabilities/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:40:22+00:00",
+      "published_ts": 1797590422,
+      "smart_groups": [],
       "curated": false
     },
     {
@@ -1620,6 +2042,36 @@
       "curated": false
     },
     {
+      "title": "Cloaked phishing kit built for live vishing calls targets customers of some 40 banks",
+      "summary": "Customers of some 40 US and UK banks are being targeted by a phishing kit that serves its pages only when a human operator approves the visitor. The kit has been spotted impersonating Chase, Wells Fargo, Bank of America, USAA, Navy Federal Credit Union, Charles Schwab, TD Bank, Barclays, Santander and others, the urlscan Threat Research Team has found. The researchers assess with high confidence that it is designed to be used during live voice \u2026 More \u2192 The post Cloaked phishing kit built for live vishing calls targets customers of some 40 banks appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:12:36+00:00",
+      "published_ts": 1797588756,
+      "smart_groups": [
+        "Phishing / Social Engineering"
+      ],
+      "curated": false
+    },
+    {
+      "title": "NIST wants forensic labs\u2019 deepfake findings to stand up in court",
+      "summary": "The U.S. National Institute of Standards and Technology (NIST) has announced a new effort to strengthen deepfake detection in digital forensics, addressing growing concerns over the authenticity of digital evidence. Through its Guardians of Forensic Evidence initiative, the agency aims to develop an evaluation framework and best practices for identifying manipulated images, videos and audio recordings. Addressing deepfake detection challenges The project aims to help forensic examiners and law enforcement agencies improve the reliability of \u2026 More \u2192 The post NIST wants forensic labs\u2019 deepfake findings to stand up in court appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/nist-deepfake-detection-framework/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T10:01:21+00:00",
+      "published_ts": 1797588081,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs",
+        "Network / OT / ICS"
+      ],
+      "curated": true
+    },
+    {
       "title": "Bitcoin developers unveil \u2018Waystone\u2019 to protect BTC from quantum theft",
       "summary": "The revised proposal would give Bitcoin users more control over how they protect their funds against future quantum computing attacks.",
       "link": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1629,6 +2081,32 @@
       "published": "2026-12-18T09:54:19+00:00",
       "published_ts": 1797587659,
       "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Upwind positions itself for the next phase of AI security as the market consolidates",
+      "summary": "The proposed acquisitions of Zenity and Noma are raising an important question for CISOs: As AI security becomes a priority for enterprises, which platforms can keep pace with the technology\u2019s rapid development? While established technology companies are acquiring specialized vendors to strengthen their AI security capabilities, Upwind is pursuing a different strategy: building AI security into its existing cloud security platform. The distinction matters as organizations move beyond experimenting with generative AI and begin deploying \u2026 More \u2192 The post Upwind positions itself for the next phase of AI security as the market consolidates appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/upwind-ai-security/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T09:50:34+00:00",
+      "published_ts": 1797587434,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Booking.com discloses second breach this year, customers\u2019 ID verification data exposed",
+      "summary": "Data that Booking.com customers handed over to verify their identity may have been accessed by unauthorized third parties, the travel platform has warned some users. The incident happened at \u201can independent identity verification service provider used by Booking.com,\u201d the company said in a data breach notification shared by a Reddit user. Booking.com didn\u2019t name the provider or disclose when the unauthorized access took place, how the attackers got in, or how many customers are affected. \u2026 More \u2192 The post Booking.com discloses second breach this year, customers\u2019 ID verification data exposed appeared first on Help Net Security .",
+      "link": "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/",
+      "source": "Help Net Security",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T09:46:05+00:00",
+      "published_ts": 1797587165,
+      "smart_groups": [
+        "Data Breaches / Leaks"
+      ],
       "curated": false
     },
     {
@@ -2422,6 +2900,21 @@
       "curated": true
     },
     {
+      "title": "WebRTC card skimmer targets furniture stores through RenCommerce's CDN",
+      "summary": "RenCommerce sells an ecommerce platform to furniture and appliance stores. These stores all load jQuery from the same file on RenCommerce's CDN, https://cdn.rencdn.com/assets/global/plugins/front/j...",
+      "link": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+      "source": "https://sansec.io/atom.xml",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-18T00:00:00+00:00",
+      "published_ts": 1797552000,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs"
+      ],
+      "curated": true
+    },
+    {
       "title": "Booking.com Warns Passport and ID Data Is at Risk After Vendor Breach",
       "summary": "Booking.com warns customers that passport details, ID images and verification results may have been accessed in a breach at a third-party ID provider.",
       "link": "https://hackread.com/booking-com-passport-id-data-risk-after-vendor-breach/",
@@ -2481,6 +2974,18 @@
       "title": "LG \uc870\uc0ac\ub85c \uc778\ud574 \ud55c\uad6d\uc758 \uc0b0\uc5c5 \uc0ac\uc774\ubc84 \ubc29\uc5b4 \uccb4\uacc4\uac00 \uba74\ubc00\ud788 \uac80\ud1a0\ub418\uace0 \uc788\ub2e4",
       "summary": "\ud55c\uad6d\uc758 LG \uacc4\uc5f4\uc0ac\ub97c \uaca8\ub0e5\ud55c \uc138 \uac74\uc758 \uc0ac\uc774\ubc84 \uacf5\uaca9\uc774 \ubc1c\uc0dd\ud574 15\uac1c \ubc30\ud130\ub9ac \uacf5\uc7a5\uc774 \uac00\ub3d9\uc744 \uc911\ub2e8\ud588\uc73c\uba70, \uc774\uc5d0 \ub530\ub77c \uc815\ubd80\uc640 \uc218\uc0ac \ub2f9\uad6d\uc774 \uc218\uc0ac\uc5d0 \ucc29\uc218\ud588\ub2e4.",
       "link": "https://www.darkreading.com/cyberattacks-data-breaches//lg-probe-south-korea-industrial-cyber-defenses-korean",
+      "source": "darkreading",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-17T22:55:02+00:00",
+      "published_ts": 1797548102,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "LG \uc870\uc0ac\ub85c \uc778\ud574 \ud55c\uad6d\uc758 \uc0b0\uc5c5 \uc0ac\uc774\ubc84 \ubc29\uc5b4 \uccb4\uacc4\uac00 \uba74\ubc00\ud788 \uac80\ud1a0\ub418\uace0 \uc788\ub2e4",
+      "summary": "\ud55c\uad6d\uc758 LG \uacc4\uc5f4\uc0ac\ub97c \uaca8\ub0e5\ud55c \uc138 \uac74\uc758 \uc0ac\uc774\ubc84 \uacf5\uaca9\uc774 \ubc1c\uc0dd\ud574 15\uac1c \ubc30\ud130\ub9ac \uacf5\uc7a5\uc774 \uac00\ub3d9\uc744 \uc911\ub2e8\ud588\uc73c\uba70, \uc774\uc5d0 \ub530\ub77c \uc815\ubd80\uc640 \uc218\uc0ac \ub2f9\uad6d\uc774 \uc218\uc0ac\uc5d0 \ucc29\uc218\ud588\ub2e4.",
+      "link": "https://www.darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses-korean",
       "source": "darkreading",
       "type": "general",
       "type_label": "General Security & Blogs",
@@ -2934,18 +3439,6 @@
         "Crypto / Web3"
       ],
       "curated": true
-    },
-    {
-      "title": "Acronis security advisory (AV26-1281)",
-      "summary": "",
-      "link": "https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281",
-      "source": "Alerts and advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-12-17T20:09:01+00:00",
-      "published_ts": 1797538141,
-      "smart_groups": [],
-      "curated": false
     },
     {
       "title": "Brazil\u2019s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
@@ -75284,1023 +75777,6 @@
       "type_label": "General Security & Blogs",
       "published": "2026-11-18T21:00:34+00:00",
       "published_ts": 1795035634,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam",
-      "summary": "Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/coinbase-blocks-47-million-in-transfers-to-elon-musk-deepfake-scam/",
-      "source": "BleepingComputer",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:49:32+00:00",
-      "published_ts": 1795034972,
-      "smart_groups": [
-        "Crypto / Web3"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Strike Graph Launches Integration AI to Automate Continuous Compliance Evidence Using Any Existing Tool",
-      "summary": "New agentic AI solution leverages APIs to collect compliance evidence from systems and applies it to over 30 frameworks with no duplicate work.",
-      "link": "https://www.darkreading.com/cyber-risk/strike-graph-launches-integration-ai-to-automate-continuous-compliance-evidence-using-any-existing-tool",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:45:49+00:00",
-      "published_ts": 1795034749,
-      "smart_groups": [
-        "Ransomware"
-      ],
-      "curated": false
-    },
-    {
-      "title": "A new critical Java hole illustrates the enterprise IT visibility problem",
-      "summary": "When cybersecurity research firm Calif published details Tuesday of a potentially major Java security flaw, dubbed Java4Shell, it described an unauthenticated attacker\u2019s ability to read Java heap memory, steal private keys, tokens, and session secrets, and reach remote code execution (RCE). With Java being all-but-ubiquitous in today\u2019s enterprise, coupled with the inability of CISOs to have visibility into every instance of it in their estate, this means that the bug could be a big problem for IT. Java, which has had its fair share of cybersecurity issues lately, is well-known for safely handling memory. That is why a Java bug affecting memory management is so dangerous. Java4Shell, tracked as CVE-2026-114938 , is a vulnerability in the OpenJDK x86-64 Base64 decoder that scores 9.2 in severity (Critical) under CVSS 4.0, Calif said. Oracle assigned it a lower rating of 8.1 (High) using CVSS 3.1. Calif explained in its post describing the issue that Base64 is a common way of representing binary data as text. \u201cIt is used in authentication protocols, to encode file uploads, and to deliver network messages,\u201d it wrote. \u201cTo decode Base64 faster, OpenJDK uses specialized x86-64 CPU instructions to process many bytes at once. We discovered a bug in optimized machine-level code that lets malformed input overwrite neighboring memory. With careful exploitation, the corruption can reveal sensitive memory, as Heartbleed did, or lead to remote code execution.\u201d It said that the corruption can be triggered by a string of just 64 \u201cA\u201d characters followed by a single equals sign (=); in older OpenJDK 17 versions, 128 \u201cA\u201d characters are required before the equals sign. \u201cMemory corruption is the most common class of vulnerability on the internet,\u201d Calif said. \u201cBut one of Java\u2019s biggest selling points is memory safety. Java manages memory on developers\u2019 behalf and checks memory accesses, protecting applications from the memory-corruption bugs common in other software. But like PHP and many other technologies, much of Java itself is written in low-level languages like C, C++, and, in this case, assembly, where memory corruption is still a part of life.\u201d Assessing the bug\u2019s potential for exploit is complicated because triggering it requires a hardware accelerated decoding function that\u2019s used on some x86-64 processors supporting AVX-512 VBMI instructions. And fixing it requires patches from a lengthy list of vendors; just installing Tuesday\u2019s patch from Oracle, which owns Java, is not going to do the trick. Potential damage \u2018extreme\u2019 Noah Kenney , principal consultant at Digital 520, said the potential damage from an unpatched instance of exposed Java is extreme. \u201cThe researchers were able to read Java heap memory before they achieved code execution, so an attacker may be able to steal tokens, credentials, or keys from those systems. That access can remain useful even after the vulnerable server has been patched,\u201d Kenney said. \u201cAny unexplained crashes on an exposed system should lead to a review of what secrets were in memory and whether they need to be rotated.\u201d But not every instance is vulnerable to this flaw. \u201cThe same Java application and version can be vulnerable on a newer x86 server and unaffected on older hardware because the faulty decoder only runs when AVX-512 is available,\u201d he noted. \u201cThat makes a normal software inventory less useful than it usually is. CISOs need to know the Java distribution and version, the processor underneath it, and whether untrusted Base64 reaches the decoder. Installing a newer processor can expose an application that was safe on the server it replaced, without changing the application at all.\u201d A further complication is that enterprises will also be running Java from a massive array of specialized vendors. \u201cOracle released a fix for its Java builds, but enterprises also run Java from Amazon, Eclipse, Microsoft, Red Hat, and Azul, along with runtimes buried inside commercial products and containers,\u201d Kenney pointed out. \u201cCISOs should start with identity systems and software-delivery infrastructure, identify the runtime each one is actually using, apply the appropriate vendor fix, and restart or rebuild the workload.\u201d He also said that outbound connections need to be evaluated. \u201cResearchers demonstrated that a Java program could be compromised by connecting to a malicious TLS server, even when it had no service exposed to the internet.\u201d Aman Mahapatra , chief strategy officer for New York City-based technology consulting firm Tribeca Softech, agreed, pointing out, \u201cthe client-side exploit puts any Java process that connects to a malicious TLS server at risk: integrations, connectors, crawlers and batch jobs. Patch scopes built around internet-facing listeners will miss them.\u201d Lack of visibility a big problem Mahapatra also stressed that many Java implementations can be hard to locate. \u201cYour SBOM [software bill of materials] can\u2019t see the real exposure. Whether a service is vulnerable depends on the silicon underneath as much as the JDK version,\u201d he said. \u201cThe same container image is exploitable on an Ice Lake or Zen 4 node and safe on ARM or older hardware, and autoscaling can move it between the two. For once, the organizations that refreshed their hardware are the exposed ones.\u201d But it is the lack of visibility that concerns practitioners the most. The Java hole \u201cexposes a blind spot in how enterprises identify, prioritize and validate vulnerabilities,\u201d said Raj Annaladasu , staff customer success engineer at Palo Alto Networks. \u201cEnterprise teams invest heavily in application code review, dependency scanning, and secure coding practices. Java4Shell is a reminder that vulnerabilities can originate below the application layer, inside the managed runtime itself.\u201d \u201cThis is an important distinction: Java\u2019s memory-safety abstractions do not protect an application from memory corruption originating inside a vulnerable native runtime implementation,\u201d he said. \u201cApplications may be using a standard Java API correctly while the underlying runtime implementation is vulnerable. This shifts the security boundary beyond application code and third-party dependencies to include the runtime, its implementation, and the hardware capabilities that influence execution.\u201d This means, he said, that exploitability depends on multiple conditions coming together: an affected Java runtime, the relevant CPU instruction capabilities, the vulnerable execution path being enabled, and attacker-controlled input reaching the decoder. But, he pointed out, \u201cone of the bigger challenges is discovering where Java is actually running. Runtime installations are often bundled inside third-party products, container images, appliances, custom runtime distributions, and application-specific directories. They may not appear as distinct entries in conventional software inventories. A clean application dependency scan or CMDB does not establish that the environment is free of vulnerable Java runtimes.\u201d Java hides everywhere Given that there are going to be so many Java vendors, and so many hidden apps, at issue, the risk of a CISO missing a few is massive, noted Frank Dickson , principal analyst at Dickson Research. \u201cJava4Shell is a big deal because a single missed server with Java is all an attacker needs, allowing someone who never logs in to read its memory, including personal data, private keys, and tokens,\u201d he said. \u201cFrom there, the attacker can run code on the server. If that server is an identity system like Keycloak or PingFederate, the attacker now owns you.\u201d And, he said, it\u2019s highly unlikely that enterprise CISOs will catch all or most Java instances. \u201cWill a CISO miss one? The odds say yes. Java hides everywhere. Each Java instance needs its own fix,\u201d Dickson said. Its popularity is Java\u2019s greatest weakness Brian Levine , a partner with consulting firm Control Risks, said Java\u2019s popularity is its biggest weakness. \u201cJava runs the back office of corporate America: logins, code pipelines, ticketing, internal wikis,\u201d he said. \u201cJava4Shell lets an attacker who hasn\u2019t even logged in take over some of the most sensitive of those systems by sending a short string of text. If your company runs Java on modern servers, and almost every large company does, you\u2019re exposed until you patch.\u201d He enumerated some examples: \u201cKeycloak and PingFederate control who gets into your company. Jenkins and Artifactory build and store the software you ship. Jira and Confluence hold your roadmaps, incident notes and plenty of passwords people shouldn\u2019t have pasted there,\u201d he said. \u201cTake over those and you aren\u2019t breaking into one room. You\u2019ve stolen the master key, the blueprints and the security guard\u2019s notebook in one move.\u201d He added, \u201cJava programs that simply connect out to the wrong server can be compromised too. That last one means firewalls and perimeter controls don\u2019t fully protect you.\u201d However, he pointed out, \u201cthere\u2019s one small mercy: the bug only fires on certain newer Intel and AMD chips. The catch is that those chips fill modern data centers and cloud fleets.\u201d",
-      "link": "https://www.csoonline.com/article/4250390/a-new-critical-java-hole-illustrates-the-enterprise-it-visibility-problem.html",
-      "source": "CSO Online",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:39:16+00:00",
-      "published_ts": 1795034356,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC",
-        "Linux / Unix",
-        "Identity / Access"
-      ],
-      "curated": true
-    },
-    {
-      "title": "AttackIQ Research Reveals How Iranian Cyber Groups Hand Off Network Access to Enable Destructive Attacks",
-      "summary": "Analysis of 20 Iranian state-sponsored threat groups details how espionage, ransomware, and hacktivism intersect in state-backed cyber campaigns.",
-      "link": "https://www.darkreading.com/threat-intelligence/attackiq-research-reveals-iranian-cyber-groups",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:38:42+00:00",
-      "published_ts": 1795034322,
-      "smart_groups": [
-        "Curated",
-        "Ransomware"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Bain Capital Crypto leads $110M Variational round at $1.5B valuation",
-      "summary": "Variational raised $110 million at a $1.5 billion valuation to expand Omni\u2019s derivatives markets and increase trading limits.",
-      "link": "https://cointelegraph.com/news/variational-series-b-bain-capital-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T20:32:06+00:00",
-      "published_ts": 1795033926,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Binance says it obtained $6.5B worldwide freezing order after hack",
-      "summary": "The court orders allow legal notices to be served via blockchain and provide for a continuously updated list of 26,000 wallet addresses linked to stolen assets, Binance\u2019s lawyers said.",
-      "link": "https://cointelegraph.com/news/binance-says-won-65b-worldwide-freezing-order-after-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T20:20:37+00:00",
-      "published_ts": 1795033237,
-      "smart_groups": [
-        "Ransomware"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Java4Shell flaw: Attackers probe critical JVM vulnerability",
-      "summary": "Attackers probe critical Java4Shell flaw as experts warn exploitation is likely and urge patching.",
-      "link": "https://www.scworld.com/news/java4shell-flaw-attackers-probe-critical-jvm-vulnerability",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:16:24+00:00",
-      "published_ts": 1795032984,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Google's Genie 4 Is Here, Letting Ultra Subscribers Build AI Worlds in Real Time",
-      "summary": "Google's Genie 4 lets Ultra subscribers reshape interactive scenes while exploring them, complete with sound and dialogue, as Project Genie adds longer sessions and new community creation and sharing tools.",
-      "link": "https://decrypt.co/383572/google-genie-4-ultra-subscribers-build-ai-worlds-real-time",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T20:16:02+00:00",
-      "published_ts": 1795032962,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Apache Roller RCE Flaw CVE-2026-129448 Under Active Attack",
-      "summary": "Attackers are exploiting a critical Apache Roller flaw that allows unauthenticated remote code execution, prompting urgent security updates. A critical vulnerability, tracked as CVE-2026-129448 (CVSS score of 9.8), in Apache Roller could allow an unauthenticated attacker to execute arbitrary code on a vulnerable server. Apache Roller is an open-source blogging platform written in Java. According [\u2026]",
-      "link": "https://securityaffairs.com/203419/security/apache-roller-rce-flaw-cve-2026-129448-under-active-attack.html",
-      "source": "Security Affairs",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:11:35+00:00",
-      "published_ts": 1795032695,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Book Review: \"Chip War\"",
-      "summary": "\"Chip War: The Fight for the World's Most Critical Technology\" by Chris Miller is a fascinating book on the history of semiconductors and how these tiny pieces of silicon became one of the most strategically important technologies in the world. The book walks through the early days of transistor development at Bell Labs, the rise of Silicon Valley and companies like Intel, and the eventual globalization of semiconductor manufacturing. I listened to the book on Audible at ~$15 for 12 hours. I give the book 6 out of 10 stars for being a fantastic history on the evolution of computer hardware, and how fragile the underpinning economy is in today's world. I'd highly recommend Chip War to engineers, security professionals, and anyone interested in understanding why semiconductors have become such a critical component of modern economic and national security. What I found particularly interesting was how closely the development of computing technology was tied to military competition, economic policy, and American technological dominance during the Cold War. The book actually paints a fantastic picture of the chip war being the evolution of the Cold War through an economic and trade perspective. Miller does a fantastic job explaining how an industry that started with a handful of American engineers eventually evolved into an incredibly complex global supply chain, involving companies like TI, TSMC, ASML, Huawei and Samsung, where only a few organizations possess the knowledge and equipment necessary to manufacture the world's most advanced chips. In my typical style, the following are the chapters of the book: Part 1: Cold War Chips Chapter 1: From Steel to Silicon Chapter 2: The Switch Chapter 3: Noyce, Kilby, and the Integrated Circuit Chapter 4: Liftoff Chapter 5: Mortars and Mass Production Chapter 6: \"I...WANT...TO...GET...RICH\" Part 2: The Circuity of the American World Chapter 7: Soviet Silicon Valley Chapter 8: \"Copy It\" Chapter 9: The Transistor Salesman Chapter 10: \"Transistor Girls\" Chapter 11: Precision Strike Chapter 12: Supply Chain Statecraft Chapter 13: Intel's Revolutionaries Chapter 14: The Pentagon's Offset Strategy Part 3: Leadership Lost? Chapter 15: \"That Competition Is Tough\" Chapter 16: \"At War With Japan\" Chapter 17: \"Shipping Junk\" Chapter 18: The Crude Oil of the 1980s Chapter 19: Death Spiral Chapter 20: The Japan That Can Say No Part 4: America Resurgent Chapter 21: The Potato Chip King Chapter 22: Disrupting Intel Chapter 23: \"My Enemy's Enemy\": The Rise of Korea Chapter 24: \"This Is The Future\" Chapter 25: The KGB's Directorate T Chapter 26: \"Weapons of Mass Destruction\": The Impact of the Offset Chapter 27: War Hero Chapter 28: \"The Cold War Is Over and You Have Won\" Part 5: Integrated Circuits, Integrated World? Chapter 29: \"We Want a Semiconductor Industry in Taiwan\" Chapter 30: \"All People Must Make Semiconductors\" Chapter 31: \"Sharing God's Love with the Chinese\" Chapter 32: \"Lithography Wars\" Chapter 33: \"The Innovator's Dilemma\" Chapter 34: \"Running Faster?\" Part 6: Offshoring Innovation? Chapter 35: \"Real Men Hav Fabs\" Chapter 36: The Fabless Revolution Chapter 37: Morris Chang's Grand Alliance Chapter 38: Apple Silicon Chapter 39: EUV Chapter 40: \"There Is No Plan B\" Chapter 41: How Intel Forgot Innovation Part 7: China's Challenge Chapter 42: Made in China Chapter 43: \"Call Forth the Assault\" Chapter 44: Technology Transfer Chapter 45: \"Mergers Are Bound to Happen\" Chapter 46: The Rise of Huawei Chapter 47: The 5G Future Chapter 48: The Next Offset Part 8: The Chip Choke Chapter 49: \"Everything We're Competing On\" Chapter 50: Fujian Jinhua Chapter 51: The Assault on Huawei Chapter 52: China's Sputnik Moment? Chapter 53: Shortages and Supply Chains Chapter 54: The Taiwan Dilemma Conclusion Perhaps the most important takeaway from this book is just how fragile and strategically important the semiconductor supply chain has become. Taiwan plays an enormous role in advanced chip manufacturing, making the growing geopolitical tensions between China and the United States particularly concerning. The book also offers some excellent lessons on technological innovation, industrial policy, and how decades of investment and specialized engineering create competitive advantages that are extremely difficult to replicate. While this isn't necessarily a technical book about semiconductor engineering, it provides an incredible amount of historical and geopolitical context for anyone working in technology. One of my favorite historical facts was on the discussion of Morre's Law and how it's common understanding has changed over time. Today, Morre's Law is often paraphrased as computing power doubling every year or two, but Gordon Moore's original observation was actually about the number of components that could git on an integrated circuit initially doubling doubling annually before later changing that prediction to doubling every two years. I just found it really interesting how this relatively specific observation about semiconductor manufacturing eventually evolved into a much broader \"law\" around the exponential growth of computing technology. The following is a video of Chris Miller discussing some of this history and where this has gone since the release of the book:",
-      "link": "http://blog.lockboxx.org/2026/11/book-review-chip-war.html",
-      "source": "http://feeds.feedburner.com/blogspot/ofozM",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:05:28+00:00",
-      "published_ts": 1795032328,
-      "smart_groups": [
-        "Identity / Access"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Trump administration officials size-up a bad stretch for tech",
-      "summary": "Homeland Security Secretary Markwayne Mullin said the administration will reach out to industry to get companies to share more information about big patches before they take effect.",
-      "link": "https://therecord.media/tech-disruptions-house-homeland-committee-testimony",
-      "source": "The Record",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T20:00:00+00:00",
-      "published_ts": 1795032000,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Java4Shell, NGINX2Shell and more: Why we are not at \"Yellow\", (Wed, Nov 18th)",
-      "summary": "About a month ago, we went to Infocon Yellow for the first time in a few years. We decided to address the php2shell vulnerability and alert our readers to its significant impact. Following php2shell, we had a number of vulnerabilities and events that may also have scored high enough to trigger an Infocon \"Yellow\" [infocon]. In the last few days, we had a major Microsoft 365 outage, a critical vulnerability in Java, and a critical vulnerability in NGINX, which was disclosed today.",
-      "link": "https://isc.sans.edu/diary/rss/33532",
-      "source": "SANS Internet Storm Center",
-      "type": "government",
-      "type_label": "Government, CERT & Advisories",
-      "published": "2026-11-18T19:54:50+00:00",
-      "published_ts": 1795031690,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Why CoinShares Just Sold All Its Ethereum and Half Its Solana",
-      "summary": "The crypto asset manager sold $16.6 million in Ethereum and $2.7 million in Solana, freeing up $19.3 million. Here's why.",
-      "link": "https://decrypt.co/383570/why-coinshares-just-sold-all-ethereum-half-solana",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T19:46:02+00:00",
-      "published_ts": 1795031162,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Data breach impacts 40 Irish credit unions in reported IT provider hack",
-      "summary": "A reported cyberattack on Wellington IT has exposed sensitive information belonging to members of 50 credit unions, the majority of which are located in Ireland. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/data-breach-impacts-40-irish-credit-unions-in-reported-it-provider-hack/",
-      "source": "BleepingComputer",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:39:33+00:00",
-      "published_ts": 1795030773,
-      "smart_groups": [
-        "Data Breaches / Leaks"
-      ],
-      "curated": false
-    },
-    {
-      "title": "November 2026 Tech Outages Timeline: What Went Wrong at Microsoft, AWS, and More",
-      "summary": "Explore the Nov. 12\u201317, 2026 tech outage timeline, from Microsoft 365 and AWS to Workday and the FAA, and see what IT teams can learn from the disruptions. The post November 2026 Tech Outages Timeline: What Went Wrong at Microsoft, AWS, and More appeared first on TechRepublic .",
-      "link": "https://www.techrepublic.com/article/news-november-2026-tech-outages-timeline/",
-      "source": "TechRepublic \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:30:35+00:00",
-      "published_ts": 1795030235,
-      "smart_groups": [
-        "Cloud / SaaS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "What\u2019s in the SOSS? Podcast #78 \u2013 S3E30 From Signal Processing to Open Source Security: Sal Kimmich on Linux Kernel Defense",
-      "summary": "Discover kernel-level defense strategies, nono.sh sandboxing, and AI data security with security architect Sal Kimmich on What's in the SOSS? Podcast #78.",
-      "link": "https://openssf.org/podcast/2026/11/18/whats-in-the-soss-podcast-78-s3e30-from-signal-processing-to-open-source-security-sal-kimmich-on-linux-kernel-defense/",
-      "source": "Open Source Security Foundation",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:17:12+00:00",
-      "published_ts": 1795029432,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Linux / Unix"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Bitcoin Tanks Ahead of Anthropic\u2019s IPO. Should We Really Blame AI?",
-      "summary": "Bitcoin slid toward $63,000 as Anthropic prepared its blockbuster debut. Analysts dispute whether the IPO is draining crypto liquidity, pointing instead to ETF outflows, forced selling and rising interest rates.",
-      "link": "https://decrypt.co/383551/bitcoin-tanks-ahead-anthropics-ipo-should-we-really-blame-ai",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T19:16:02+00:00",
-      "published_ts": 1795029362,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Cisco security advisory (AV26-1175)",
-      "summary": "",
-      "link": "https://cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1175",
-      "source": "Alerts and advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:14:56+00:00",
-      "published_ts": 1795029296,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Fake FMCSA, DAT, and TIMOCOM Portals Attack US Logistics Firms",
-      "summary": "Attackers are impersonating carrier-verification, broker-onboarding, and load-board platforms to steal identities and fuel-card credentials, deploy backdoors, and take remote control of dispatch workstations. US trucking and logistics companies are being targeted by three separate cybercrime campaigns that disguise attacks as routine freight business, according to new research from ANY.RUN. The campaigns, tracked as HelloFriends, NodeRemote, [\u2026] The post Fake FMCSA, DAT, and TIMOCOM Portals Attack US Logistics Firms appeared first on Cyber Security News .",
-      "link": "https://cybersecuritynews.com/fake-fmcsa-dat-timocom-portals-target-us-logistics/",
-      "source": "Cyber Security News (FeedBurner)",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:05:56+00:00",
-      "published_ts": 1795028756,
-      "smart_groups": [
-        "Curated",
-        "Malware / Payloads",
-        "Network / OT / ICS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "F5 security advisory (AV26-1174)",
-      "summary": "",
-      "link": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1174",
-      "source": "Alerts and advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:02:27+00:00",
-      "published_ts": 1795028547,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "An AI Debt Collection Service Exposed 6.6 Million Accounts and 315,000 Call Recordings",
-      "summary": "A pair of serious vulnerabilities in the CreditNirvana platform would have allowed attackers to access troves of detailed sensitive information, including emails, texts, and credit reports.",
-      "link": "https://www.wired.com/story/ai-debt-collection-service-exposed-66-million-accounts-and-315000-call-recordings/",
-      "source": "Security News: Cybersecurity, Hacks, Privacy, National Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:00:00+00:00",
-      "published_ts": 1795028400,
-      "smart_groups": [
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Lawmakers call on White House to develop defensive AI cyber systems",
-      "summary": "A bipartisan Senate duo urged the White House to launch a national effort to more robustly confront AI-enabled cyber threats in light of recent security incidents involving artificial intelligence.",
-      "link": "https://therecord.media/ai-cyber-white-house",
-      "source": "The Record",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T19:00:00+00:00",
-      "published_ts": 1795028400,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Bitcoin Miners Are Selling Their Stacks to Fund the AI Boom",
-      "summary": "MARA sold 13,597 BTC after September and Riot sold 20,264 BTC through September to fund debt repayment and AI data center buildouts, as Glassnode flagged the pair as the main sellers among Bitcoin treasury firms.",
-      "link": "https://decrypt.co/383568/bitcoin-miners-selling-fund-ai-boom",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T18:46:03+00:00",
-      "published_ts": 1795027563,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "The AI Repo Man: Exploiting Agentic AI Debt Collection Platforms",
-      "summary": "CVE-2026-110474 & CVE-2026-110475: Vulnerabilities in Credit Nirvana platforms exposed millions of collections records and call recordings.",
-      "link": "https://eaton-works.com/2026/11/18/credit-nirvana-hack/",
-      "source": "https://eaton-works.com/feed.atom",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:39:27+00:00",
-      "published_ts": 1795027167,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "10-Year-Old NGINX HTTP/2 Flaw Lets Unauthenticated Attackers Execute Code on Servers",
-      "summary": "A flaw in NGINX's HTTP/2 support can allow an attacker to run code on servers with HTTP/2 enabled, without needing to log in. The decade-old flaw, CVE-2026-123007, dubbed \"nginx2root,\" has been present in NGINX's open-source code since version 1.9.5, released on September 22, 2015. Fixed versions 1.31.9 and 1.30.7 came out today. F5, the company behind NGINX, says attackers can run code where",
-      "link": "https://thehackernews.com/2026/11/10-year-old-nginx-http2-flaw-lets.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:31:17+00:00",
-      "published_ts": 1795026677,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "MARA prices $185M debt offering after $1.1B Bitcoin sale",
-      "summary": "The Bitcoin miner is taking on new debt to finance its AI infrastructure expansion, with the Long Ridge acquisition adding nearly $69 million in annual interest costs.",
-      "link": "https://cointelegraph.com/markets/mara-long-ridge-debt-offering-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T18:27:52+00:00",
-      "published_ts": 1795026472,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "CVE-2026-130638 - Path traversal in the object detection dataset preparation tool in AutoGluon MultiModal",
-      "summary": "Bulletin ID: 2026-188-AWS Publication Date: 11/18/2026 10:00 AM PST Description: Relative path traversal in the object detection dataset preparation tool in AutoGluon Multimodal before 1.6.0 might allow adversary-in-the-middle attackers to write arbitrary files with the privileges of the user running the tool via a crafted dataset archive substituted for a dataset downloaded over plaintext HTTP. Impacted versions: Refer to the article for the most up-to-date and complete information.",
-      "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-188-aws/",
-      "source": "Latest Bulletins",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T18:18:11+00:00",
-      "published_ts": 1795025891,
-      "smart_groups": [
-        "Curated",
-        "Ransomware",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Fed's Waller Calls for 50-Basis-Point Rate Hike, Says Tokenized Finance Still Needs Traditional Banks",
-      "summary": "Christopher Waller says stubborn inflation may warrant a bigger December rate hike, while a separate speech outlined why blockchain-based payments still need traditional settlement systems and stronger safeguards to scale.",
-      "link": "https://decrypt.co/383566/fed-waller-50-basis-point-rate-hike-tokenized-finance-banks",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T18:16:02+00:00",
-      "published_ts": 1795025762,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "F5 Warns 6 Critical BIG-IP Flaws Can Crash Traffic in Specific Setups, May Allow RCE",
-      "summary": "Six critical vulnerabilities in F5 BIG-IP allow an attacker to crash the Traffic Management Microkernel (TMM) without logging in, disrupting traffic until the TMM restarts. Each flaw needs a specific setup on a virtual server: an iRule that uses a particular command, or an APM policy that includes two particular kinds of agent. F5, which makes BIG-IP, disclosed the flaws today and says they",
-      "link": "https://thehackernews.com/2026/11/f5-warns-6-critical-big-ip-flaws-can.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:15:39+00:00",
-      "published_ts": 1795025739,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Hackers Use GhostMap eBPF Rootkit to Hide IronWorm Malware From Linux Security Tools",
-      "summary": "Hackers are using a Linux rootkit called GhostMap to hide IronWorm malware from tools administrators rely on to inspect running systems. The rootkit can make selected processes, files, and network sockets disappear from routine listings without removing them. In one test, a malware listener vanished from /proc/net/tcp but remained visible to ss, a Linux utility [\u2026] The post Hackers Use GhostMap eBPF Rootkit to Hide IronWorm Malware From Linux Security Tools appeared first on Cyber Security News .",
-      "link": "https://cybersecuritynews.com/hackers-use-ghostmap-ebpf-rootkit/",
-      "source": "Cyber Security News (FeedBurner)",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:11:43+00:00",
-      "published_ts": 1795025503,
-      "smart_groups": [
-        "Linux / Unix",
-        "Malware / Payloads"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Google Wallet comes to your iPhone \u2013 but without this feature",
-      "summary": "The new Google Wallet app brings Gemini agentic shopping to US-based iOS users \u2013 sorry, no tap-to-pay.",
-      "link": "https://www.zdnet.com/tech/google-wallet-iphone-ios-no-tap-to-pay/",
-      "source": "ZDNet \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:02:15+00:00",
-      "published_ts": 1795024935,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Hackers Use Hidden Cron Jobs to Reinstall Malware on Firewalls and Routers Every 5 Minutes",
-      "summary": "A Linux botnet is hiding in a place most network teams never look: the scheduled jobs on their firewalls, routers and switches. If a responder kills the malware and deletes the file, a hidden cron job downloads it again within five minutes. The botnet is called Evooo1Bot. FortiGuard Labs first described it on August 13, [\u2026] The post Hackers Use Hidden Cron Jobs to Reinstall Malware on Firewalls and Routers Every 5 Minutes appeared first on Cyber Security News .",
-      "link": "https://cybersecuritynews.com/hackers-use-hidden-cron-jobs/",
-      "source": "Cyber Security News (FeedBurner)",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:01:24+00:00",
-      "published_ts": 1795024884,
-      "smart_groups": [
-        "Linux / Unix",
-        "Malware / Payloads"
-      ],
-      "curated": false
-    },
-    {
-      "title": "5 new Apple Health features you should try in iOS 27.3 \u2013 if your phone qualifies",
-      "summary": "Apple\u2019s redesigned Health app arrives in December with some major upgrades, but not every iPhone will get the full experience.",
-      "link": "https://www.zdnet.com/health/apple-health-ios-27-3-ai-features-compatible-iphones/",
-      "source": "ZDNet \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T18:00:48+00:00",
-      "published_ts": 1795024848,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Drupal core - Moderately critical - Gadget chain - SA-CORE-2026-018",
-      "summary": "Project: Drupal core Project machine name: drupal Date: 2026-November-18 Security risk: Moderately critical 14 \u2215 25 AC:Complex/A:Admin/CI:All/II:All/E:Theoretical/TD:Uncommon Vulnerability: Gadget chain Affected versions: =11.0.0 =11.4.0 CVE IDs: CVE-2026-132166 Description: Drupal core contains a chain of methods that could be exploitable when an insecure deserialization vulnerability exists on the site. This so-called \"gadget chain\" presents no direct threat, but is a vector that can be used to achieve remote code execution if the application deserializes untrusted data due to another vulnerability. This issue is not directly exploitable. This issue is mitigated by the fact that in order for it to be exploitable, a separate vulnerability must be present to allow an attacker to pass unsafe input to unserialize() . Solution: Install the latest version: Drupal 11 If you use Drupal 11.4.x, update to Drupal 11.4.13 . If you use Drupal 11.3.x, update to Drupal 11.3.22 . Drupal 11.2.x and below are end-of-life and do not receive security coverage. Drupal 10 If you use Drupal 10.6.x, update to Drupal 10.6.22 . Drupal 10.5.x and below are end-of-life and do not receive security coverage. Drupal 8 and Drupal 9 have both reached end-of-life. Reported By: Drew Webber (mcdruid) of the Drupal Security Team Fixed By: Alex Pott (alexpott) of the Drupal Security Team catch (catch) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Stephen Mustgrave (smustgrave) , provisional member of the Drupal Security Team Jess (xjm) of the Drupal Security Team Coordinated By: Jess (xjm) of the Drupal Security Team",
-      "link": "https://www.drupal.org/sa-core-2026-018",
-      "source": "Security advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:50:21+00:00",
-      "published_ts": 1795024221,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Drupal core - Moderately critical - Gadget chain - SA-CORE-2026-018",
-      "summary": "Project: Drupal core Project machine name: drupal Date: 2026-November-18 Security risk: Moderately critical 14 \u2215 25 AC:Complex/A:Admin/CI:All/II:All/E:Theoretical/TD:Uncommon Vulnerability: Gadget chain Affected versions: =11.0.0 =11.4.0 CVE IDs: CVE-2026-132166 Description: Drupal core contains a chain of methods that could be exploitable when an insecure deserialization vulnerability exists on the site. This so-called \"gadget chain\" presents no direct threat, but is a vector that can be used to achieve remote code execution if the application deserializes untrusted data due to another vulnerability. This issue is not directly exploitable. This issue is mitigated by the fact that in order for it to be exploitable, a separate vulnerability must be present to allow an attacker to pass unsafe input to unserialize() . Solution: Install the latest version: Drupal 11 If you use Drupal 11.4.x, update to Drupal 11.4.13 . If you use Drupal 11.3.x, update to Drupal 11.3.22 . Drupal 11.2.x and below are end-of-life and do not receive security coverage. Drupal 10 If you use Drupal 10.6.x, update to Drupal 10.6.22 . Drupal 10.5.x and below are end-of-life and do not receive security coverage. Drupal 8 and Drupal 9 have both reached end-of-life. Reported By: Drew Webber (mcdruid) of the Drupal Security Team Fixed By: Alex Pott (alexpott) of the Drupal Security Team catch (catch) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Stephen Mustgrave (smustgrave) , provisional member of the Drupal Security Team Jess (xjm) of the Drupal Security Team Coordinated By: Jess (xjm) of the Drupal Security Team",
-      "link": "https://classic.drupal.org/sa-core-2026-018",
-      "source": "Security advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:50:21+00:00",
-      "published_ts": 1795024221,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "California tells Waymo to take the next exit after freeway mishaps",
-      "summary": "Robotaxi operator suspends driverless rides on high-speed roads nationwide after construction zone incursions and a run-in with patrol vehicles",
-      "link": "https://www.theregister.com/security/2026/11/18/california-tells-waymo-to-take-the-next-exit-after-freeway-mishaps/5310841",
-      "source": "The Register - Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:45:00+00:00",
-      "published_ts": 1795023900,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Drupal core - Critical - Remote code execution - SA-CORE-2026-017",
-      "summary": "Project: Drupal core Project machine name: drupal Date: 2026-November-18 Security risk: Critical 18 \u2215 25 AC:Complex/A:None/CI:All/II:All/E:Proof/TD:Uncommon Vulnerability: Remote code execution Affected versions: =11.0.0 =11.4.0 CVE IDs: CVE-2026-132165 Description: Drupal core ships with an install.php file for installing Drupal core. Under specific conditions, an attacker can use the installer to attempt to reinstall Drupal. This can lead to a site takeover or remote code execution. Some exploit paths are mitigated if the web server cannot write to or change permissions on settings.php . In addition to upgrading, the Drupal Security Team recommends securing the Drupal installer after installation. Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-GMRPK0BU. Drupal Steward protection: This issue is being protected by Drupal Steward . Sites that use Drupal Steward are already protected from known attack vectors, but sites should upgrade in the near future in case additional attack vectors are discovered. Solution: Install the latest version: Drupal 11 If you use Drupal 11.4.x, update to Drupal 11.4.13 . If you use Drupal 11.3.x, update to Drupal 11.3.22 . Drupal 11.2.x and below are end-of-life and do not receive security coverage. Drupal 10 If you use Drupal 10.6.x, update to Drupal 10.6.22 . Drupal 10.5.x and below are end-of-life and do not receive security coverage. Drupal 8 and Drupal 9 have both reached end-of-life. If you cannot upgrade immediately: Follow the instructions for securing the Drupal installer to protect your site from attacks. Reported By: Lee Rowlands (larowlan) of the Drupal Security Team Pamela Barone (pameeela) Scott Euser (scott_euser) Stephan Zeidler (szeidler) Tyler Nighswander (tylerni7-ant) Fixed By: Alex Pott (alexpott) of the Drupal Security Team Benji Fisher (benjifisher) of the Drupal Security Team catch (catch) of the Drupal Security Team cilefen (cilefen) of the Drupal Security Team David Strauss (david strauss) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Dave Long (longwave) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Mingsong (mingsong) , provisional member of the Drupal Security Team Vijay Mani (vijaycs85) , provisional member of the Drupal Security Team Jess (xjm) of the Drupal Security Team Coordinated By: Alex Pott (alexpott) of the Drupal Security Team Benji Fisher (benjifisher) of the Drupal Security Team catch (catch) of the Drupal Security Team cilefen (cilefen) of the Drupal Security Team David Strauss (david strauss) of the Drupal Security Team Greg Knaddison (greggles) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Dave Long (longwave) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Juraj Nemec (poker10) of the Drupal Security Team Pierre Rudloff (prudloff) of the Drupal Security Team Angie Byron (webchick) of the Drupal Security Team Jess (xjm) of the Drupal Security Team",
-      "link": "https://www.drupal.org/sa-core-2026-017",
-      "source": "Security advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:43:11+00:00",
-      "published_ts": 1795023791,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Drupal core - Highly critical - Remote code execution - SA-CORE-2026-017",
-      "summary": "Project: Drupal core Project machine name: drupal Date: 2026-November-18 Security risk: Highly critical 20 \u2215 25 AC:Complex/A:None/CI:All/II:All/E:Exploit/TD:Uncommon Vulnerability: Remote code execution Affected versions: =11.0.0 =11.4.0 CVE IDs: CVE-2026-132165 Description: Update: the Security Team has received a report this was exploited on live sites as early as 2026-11-19 19:00 UTC. Drupal core ships with an install.php file for installing Drupal core. Under specific conditions, an attacker can use the installer to attempt to reinstall Drupal. This can lead to a site takeover or remote code execution. Some (but not all) exploit paths are mitigated if the web server cannot write to or change permissions on settings.php . In addition to upgrading, the Drupal Security Team recommends securing the Drupal installer after installation. Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-GMRPK0BU. Drupal Steward protection: This issue is being protected by Drupal Steward . Sites that use Drupal Steward are already protected from known attack vectors, but sites should upgrade in the near future in case additional attack vectors are discovered. Solution: Install the latest version: Drupal 11 If you use Drupal 11.4.x, update to Drupal 11.4.13 . If you use Drupal 11.3.x, update to Drupal 11.3.22 . Drupal 11.2.x and below are end-of-life and do not receive security coverage. Drupal 10 If you use Drupal 10.6.x, update to Drupal 10.6.22 . Drupal 10.5.x and below are end-of-life and do not receive security coverage. Drupal 8 and Drupal 9 have both reached end-of-life. If you cannot upgrade immediately: Follow the instructions for securing the Drupal installer to protect your site from attacks. Reported By: Lee Rowlands (larowlan) of the Drupal Security Team Pamela Barone (pameeela) Scott Euser (scott_euser) Stephan Zeidler (szeidler) Tyler Nighswander (tylerni7-ant) Fixed By: Alex Pott (alexpott) of the Drupal Security Team Benji Fisher (benjifisher) of the Drupal Security Team catch (catch) of the Drupal Security Team cilefen (cilefen) of the Drupal Security Team David Strauss (david strauss) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Dave Long (longwave) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Mingsong (mingsong) , provisional member of the Drupal Security Team Vijay Mani (vijaycs85) , provisional member of the Drupal Security Team Jess (xjm) of the Drupal Security Team Coordinated By: Alex Pott (alexpott) of the Drupal Security Team Benji Fisher (benjifisher) of the Drupal Security Team catch (catch) of the Drupal Security Team cilefen (cilefen) of the Drupal Security Team David Strauss (david strauss) of the Drupal Security Team Greg Knaddison (greggles) of the Drupal Security Team Lee Rowlands (larowlan) of the Drupal Security Team Dave Long (longwave) of the Drupal Security Team Drew Webber (mcdruid) of the Drupal Security Team Juraj Nemec (poker10) of the Drupal Security Team Pierre Rudloff (prudloff) of the Drupal Security Team Angie Byron (webchick) of the Drupal Security Team Jess (xjm) of the Drupal Security Team",
-      "link": "https://classic.drupal.org/sa-core-2026-017",
-      "source": "Security advisories",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:43:11+00:00",
-      "published_ts": 1795023791,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Frida 17.27.1 Released",
-      "summary": "A small one. The rest of our binaries now carry their version the way Gadget does, two latent bugs in Idun are gone, found by building against a GLib with its runtime checks enabled, and the XNU agent stopped sleeping through two kinds of wakeups. Version metadata In 17.27.0, Gadget started embedding its name, version and architectures, readable through BinaryMetadata.from_file() without loading it. frida-server, frida-portal, frida-inject and gum-graft now do the same, so tools can tell which one they have without running it. The embedding moved into a generator in our release engineering tooling, shared by frida-core and frida-gum. Idun The GLib in the binaries we ship is built without runtime checks, which hid two bugs. They surfaced when building against a distro\u2019s GLib, where those checks are typically enabled. When talking to a jailed iOS device, our client for the Instruments process control service is told when a process terminates. The notification carries the pid as an NSNumber , which we read as if it were a GObject. Without runtime checks, GLib hands back the pointer without looking at its type, so this happened to work. With them it returns NULL , and we crashed. A handful of enum properties were also never installed there, as GLib rejects a property whose default is not a member of its enum. Barebone Getting the XNU agent\u2019s tests to run reliably on CI turned up two lost wakeups, both a matter of ordering. The agent injected into a process sampled its wake word after testing the predicate, so a wake landing in between left it asleep with work already queued. And when that agent rang the kernel half\u2019s bell before the kernel half\u2019s loop had blocked, the wake was lost and the queued frame stranded. A test that wedges on CI now fails within a time budget and dumps the host\u2019s stacks and the guest\u2019s registers, rather than hanging the job. Enjoy! Changelog server: Embed version metadata. portal: Embed version metadata. inject: Embed version metadata. gum-graft: Embed version metadata. releng: Add a generator for embedded binary metadata. idun: Fix a crash on process termination on jailed iOS, when built against a GLib with runtime checks enabled. idun: Give enum properties a valid default. barebone: Fix a lost wake in XNU process agent waits. barebone: Fix a lost bell wake in the XNU kernel half. swift: Expose GLib\u2019s user cache directory.",
-      "link": "https://frida.re/news/2026/11/18/frida-17-27-1-released/",
-      "source": "https://frida.re/feed.xml",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:32:46+00:00",
-      "published_ts": 1795023166,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Lucky Trader Banks 66,000% Profit on GTA 6 Meme Coin Ticker Confusion",
-      "summary": "The trader turned $300 into over $200,000 as early footage of GTA 6 sent degens flocking between different token tickers.",
-      "link": "https://decrypt.co/383536/lucky-trader-banks-66000-profit-on-gta-6-meme-coin-ticker-confusion",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T17:32:13+00:00",
-      "published_ts": 1795023133,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "More banks say customers using AI agents are on their own \u2014 even if they get hacked",
-      "summary": "Citi is the latest major financial institution to put the breaks on personal finance AI agents.",
-      "link": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
-      "source": "Security News | TechCrunch",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:32:10+00:00",
-      "published_ts": 1795023130,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "EMEA startups building the next-generation of agents on Google Cloud",
-      "summary": "As thousands of founders, investors, and technology leaders gather in Helsinki for Slush 2026, the European startup ecosystem is undergoing a profound transformation. The conversation has moved from AI experiments to operating agents. Across Europe, the Middle East, and Africa (EMEA), pioneering startups are deploying autonomous AI agents that reason, integrate deeply with core systems, and automate complex workflows at scale. At Google Cloud and Google DeepMind we\u2019re focused on delivering a complete AI stack for startups,including; Gemini Enterprise and the Gemini agent; the industry\u2019s broadest choice of proprietary models including Gemini, Claude, GPT; open models like Gemma; multiple compute options including both GPUs and TPUs; the infrastructure required to build and scale AI applications; and the tools to manage huge volumes of data, monitor token spend, and more. Spotlighting EMEA Startup Momentum at Slush This week at Slush, we are proud to highlight a remarkable group of European startups leveraging Google Cloud\u2019s secure infrastructure and Gemini models to redefine their industries: CDON (Sweden): As the largest e-commerce marketplace in the Nordics, CDON modernized its backend and data infrastructure on Google Cloud. Its analytics pipelines run on Google BigQuery, dbt, and Google Cloud Storage, utilizing Python and FastAPI to ingest massive volumes of retail marketplace data. CDON democratizes real-time business reporting across brands and lays the groundwork for predictive personalization and generative AI workloads. Chalkie.ai (UK): A fast-growing education technology platform, Chalkie.ai uses Gemini's advanced reasoning capabilities to transform lesson planning for over 500,000 educators. By exporting directly to Google Slides Google Slides, teachers can instantly generate curriculum-aligned presentations and materials directly within their instructional tools while maintaining strict student data privacy standards. Finova (UK): A leader in UK lending and savings software, has launched the UK\u2019s first whole-of-market AI mortgage application agent, built on Google Cloud and Gemini. By deploying Gemini\u2019s advanced reasoning to automate complex mortgage applications across multiple lender portals, Finova removes manual data entry bottlenecks and reduces errors. This saves mortgage brokers at least 30 minutes per application and reclaims thousands of operational hours industry-wide. Fyndiq (Sweden): Swedish e-commerce marketplace Fyndiq (part of CDON Group) anchors its predictive analytics and data operations in Google BigQuery, dbt, and Google Cloud Storage. Fyndiq models transaction and product feed data to deliver near real-time business insights to merchandisers. By applying Google\u2019s machine learning and performance models, Fyndiq optimizes customer acquisition and regional campaign reach. Ruby Labs (UK): Ruby Labs runs its global subscriber growth and marketing engine for popular consumer health and entertainment apps on Google Cloud. Ruby Labs processes massive pipelines of subscriber, billing, and attribution data using a unified analytical stack built on BigQuery, Cloud Pub/Sub, and Google Cloud Storage. Connecting real-time signals with marketing frameworks on Google Ads surfaces enables Ruby Labs to optimize acquisition funnels and ad relevance at global scale. Via Health Tech (Germany): Berlin-based VIA HealthTech is the AI assistant for psychotherapists. Powered by Gemini's multimodal audio and reasoning capabilities on Google Cloud, VIA turns therapy sessions into structured clinical notes within seconds and drafts psychological reports, giving therapists their time back for their patients. Trust is built in: VIA's security and compliance setup is BSI C5 attested and ISO 27001 certified, so therapists can use AI without compromising their professional secrecy. More than 4,000 clinicians already rely on it. Powering Europe\u2019s builders with enterprise infrastructure Building sustainable AI businesses requires infrastructure that combines high computational performance with strict data governance and predictable cost efficiency. This week we launched the Google for Startups Accelerator: Sovereign AI (Europe & Israel). This equity-free, 12-week hybrid program is tailored for late-Seed to Series A startups handling high-stakes, regulated workloads across sectors like GovTech, HealthTech, and financial services. Participating founders receive 1:1 architectural mentorship from Google Cloud engineers, technical advisory support to prepare for EU AI Act regulatory sandboxes, and hands-on guidance deploying across our tiered sovereign portfolio\u2014from the Google Cloud Data Boundary and partner-operated clouds like S3NS to air-gapped Google Distributed Cloud environments and open-weight models like Gemma. Additionally, through the Google for Startups Cloud Program, startups across EMEA receive up to $350,000 in cloud credits , dedicated engineering support, and preferred access to partner tools and our AI infrastructure and models. Meet Google Cloud at Slush 2026 Whether you are building agents, scaling multi-modal applications, or migrating to scalable cloud infrastructure, Google Cloud provides the foundation for the next generation of EMEA startups . If you are attending Slush 2026 in Helsinki, visit the Google Cloud booth to meet our engineering and startup teams, explore interactive demos, and learn more about applying to the Google for Startups Cloud Program .",
-      "link": "https://cloud.google.com/blog/topics/startups/google-cloud-highlights-emea-startup-momentum-at-slush-2026/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:30:00+00:00",
-      "published_ts": 1795023000,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS",
-        "Identity / Access",
-        "Network / OT / ICS",
-        "Crypto / Web3"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Microsoft's official Python agent framework hijacked to distribute malware",
-      "summary": "In today's how-could-things-get-worse-for-Microsoft news, it seems someone's GitHub org admin creds have been compromised",
-      "link": "https://www.theregister.com/security/2026/11/18/microsofts-official-python-agent-framework-hijacked-to-distribute-malware/5310858",
-      "source": "The Register - Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:23:37+00:00",
-      "published_ts": 1795022617,
-      "smart_groups": [
-        "Malware / Payloads"
-      ],
-      "curated": false
-    },
-    {
-      "title": "You can use Google\u2019s Spark AI agent, renamed Tasks, for free now \u2013 with limits",
-      "summary": "At least if Tasks disappoints, it won\u2019t cost you \u2013 unlike OpenAI and Anthropic\u2019s subscription-based agents.",
-      "link": "https://www.zdnet.com/innovation/gemini-spark-tasks-free-personal-agent/",
-      "source": "ZDNet \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:11:39+00:00",
-      "published_ts": 1795021899,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Critical Apache Roller RCE Flaw Under Active Exploitation, No Authentication Required",
-      "summary": "A critical security flaw in Apache Roller, an open-source, Java-based blogging platform, has come under active exploitation in the wild, according to the Apache Software Foundation (ASF) The vulnerability, tracked as CVE-2026-129448 (CVSS score: 9.8), is a case of unauthenticated deserialization in the XML-RPC endpoint that could lead to remote code execution. \"Deserialization of Untrusted",
-      "link": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T17:10:45+00:00",
-      "published_ts": 1795021845,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "WordPress 7.1.5 Release",
-      "summary": "This security release features fixes for multiple issues. Because this is a security release, it is recommended that you update your sites immediately. You can download WordPress 7.1.5 from WordPress.org, or visit your WordPress Dashboard, click \u201cUpdates\u201d, and then click \u201cUpdate Now\u201d. If you have sites that support automatic background updates, the update process will [\u2026]",
-      "link": "https://wordpress.org/news/2026/11/wordpress-7-1-5-release/",
-      "source": "Security \u2013 WordPress News",
-      "type": "osint",
-      "type_label": "OSINT, Communities & Subreddits",
-      "published": "2026-11-18T17:08:59+00:00",
-      "published_ts": 1795021739,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "$25M Ethereum MEV acquittal tests criminal enforcement limits",
-      "summary": "BlackRock\u2019s staked Ether ETF earns a cut of what traders pay for priority on Ethereum, the acquittal left the legal risk to that income unresolved.",
-      "link": "https://cointelegraph.com/news/25m-ethereum-mev-acquittal-tests-criminal-enforcement-limits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T17:05:04+00:00",
-      "published_ts": 1795021504,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Polymarket US takes rapid-fire crypto trading format to oil, natural gas",
-      "summary": "Polymarket US said it attracted more than 300,000 traders to its short-duration crypto markets in six weeks and is now expanding the format to energy commodities.",
-      "link": "https://cointelegraph.com/news/polymarket-us-takes-rapid-fire-crypto-trading-format-oil-natural-gas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "What\u2019s new in OKF v0.3: enterprise-ready knowledge, use cases, and skills",
-      "summary": "In June we introduced the Open Knowledge Format (OKF) , an open specification that provides plain markdown and YAML to give agents the context they need. In July, v0.2 added trust signals: provenance, trust, freshness, lifecycle, and attestation. In production, bundles move between organizations, multiple agents edit the same corpus, and independent tools need to read a bundle the same way. Released today, OKF v0.3 adds precise conformance rules, trust tiers that keep pace with agent edits, self-describing bundles with licensing, safe ways to retire and move knowledge, a stable extension model, and a clear versioning policy. However, the core idea behind OKF stays the same: type is still the only required field, and your existing bundles keep working. We're also launching OKF use cases , which are community guides for using OKF alongside other industry standards, and two agent skills that let coding agents write and read OKF bundles. Finally, to make cross-organization collaboration easier, we\u2019re moving OKF out of the Google Cloud Platform GitHub org into a standalone organization at https://github.com/open-knowledge-format/open-knowledge-format/ . Let\u2019s take a closer look at what\u2019s new in OKF v0.3. Built for interoperability v0.3 adds a formal conformance section, allowing independent producers and consumers to work together by design. The spec is self-contained and uses RFC 2119 keywords. It gives one clear answer to the questions that come up when tools from different teams and vendors read the same bundle. The full detail is in the spec, but a few themes matter for anyone building on OKF: Built on standard file formats. OKF uses a small, widely supported set of standards: YAML 1.2 frontmatter, CommonMark with GFM tables and footnotes, and RFC 3339 timestamps. If your tools handle those, they handle OKF. OKF bundles share space with other markdown files. A .md file without a type is skipped by OKF consumers, so README.md , AGENTS.md , CONTRIBUTING.md , and SKILL.md can live inside a bundle without breaking it. Files that aren't markdown, like images or attester code, are assets that concepts can link to. Consumers handle real-world input predictably. Bundles written by many agents can contain nulls, empty strings, single values where a list was expected, and new vocabulary. v0.3 specifies how a consumer reads each of these. Consumers accept these inputs without failing, while validators log warnings for malformed entries. A bundle never fails because an optional field is missing or a link is broken. Trust that keeps pace with agents v0.2 gave every concept a trust tier: unverified , machine-confirmed , or human-reviewed . As agents take on more of the editing, v0.3 makes sure the tier always reflects the latest version of the content. Here's a typical sequence: A person reviews a metric definition and signs off. A week later, an agent refines the definition. The trust tier now reflects that the person hasn't yet reviewed the new text. In v0.3, only current verifications count . A verification is current when it happened at or after the last meaningful change to the content, recorded in generated.at : code_block )])]> This concept is now machine-confirmed , not human-reviewed, until a person confirms it again. The older sign-off stays in the file as history, and a UI can show it as \"reviewed before the last change.\" v0.3 also standardizes actor identifiers. Actors are / for tools, or : for everything else, and v0.3 adds team: next to human: and process: . Only human: earns human-reviewed, because a team name doesn't say which person actually checked the content. Bundles that describe themselves When an agent has access to dozens of bundles, bundle-level metadata supports progressive disclosure so it can pick the right bundle without reading every file. In v0.3, the bundle-root index.md can carry frontmatter about the bundle itself: code_block )])]> description is written for routing. In one sentence it says what the bundle covers and when to use it. license makes clear what you're allowed to do with knowledge you receive from someone else. okf_version tells a consumer which rules to apply, including compatibility fallbacks for older bundles. Tools that regenerate index.md must keep this frontmatter. A lifecycle with forwarding addresses Knowledge evolves, and an agent that finds a deprecated concept should be able to get to its replacement. v0.3 adds superseded_by : code_block )])]> Consumers that filter to current knowledge follow the pointer and return the replacement. The same mechanism handles moves and renames. Leave a short deprecated concept at the old path that points to the new one, and existing links and stored references keep working. One rule for links and paths Links in the body and path fields in frontmatter ( resource , superseded_by , executor.resource , and others) now resolve the same way: A value with a scheme ( https: ) is an absolute URL. A value that starts with / resolves from the bundle root. Anything else resolves from the directory of the file that contains it, just like on GitHub or in any markdown editor. For bundles marked v0.2 or earlier, or with no version, a consumer can also resolve paths from the bundle root, so existing bundles keep working. v0.3 also makes explicit that links are not parent/child relationships. Only the directory tree defines hierarchy. A link is an untyped, directed relationship, and the text around it says what kind (\"joins with,\" \"replaces,\" \"depends on\"). Path fields that point at concepts are edges in the bundle graph too. Room to extend, without collisions The community has been extending OKF since v0.1, with typed edges, routing hints, and erasure profiles. v0.3 makes a few extension mechanisms a first-class rule: Extension keys are allowed at any level , including inside sources entries, verified events, executor , and attester . A producer that edits a file must keep the keys it doesn't understand so one tool doesn't overwrite metadata added by another. Future OKF versions will never define keys that start with x- . Name your keys x- - , for example x-acme-owner , and they won't collide with a future spec version. A versioning policy before 1.0 v0.3 defines OKF's versioning rules. Before 1.0, minor versions may include breaking changes as long as each is documented with a consumer fallback where possible. Starting at 1.0, minor versions will be strictly additive, and released normative text will not change in place. The spec also lists what was considered and deferred : typed relationships, the full attestation runtime protocol (receipt and verdict wire formats), semantic-layer attestation, validity windows, and a refuted verification event. Until the community agrees on a form for these, extension keys are the place to experiment. We'd like your proposals. Introducing OKF use cases OKF keeps its core specification small and links to existing domain schemas like Avro, Protobuf, or OpenAPI instead of duplicating them. In practice, though, when your organization already has an established artifact in another standard, such as a schema, a contract, or a spec, what should the OKF concept next to it say, and how should an agent use the two together? Starting with v0.3, we're publishing use cases : guides for using OKF with other industry standards. Each one explains: Where the boundary sits : what belongs in the other standard and what belongs in OKF. How to link the two : which frontmatter and link conventions point from a concept into the other artifact. What an agent should do with the combination. A complete worked example you can copy. Use cases are layered on the core spec, not part of it. A bundle that ignores them is still a conformant OKF bundle. When a convention proves itself across several use cases, it can be proposed for the core spec through the usual process. Use cases are managed directly in GitHub. Each use case gets its own folder under usecases/ in the OKF repository, for example usecases/ / . The guide is a .md file in that folder, and any sample bundles or artifacts sit next to it. Use cases are reviewed, versioned, and discussed like any other change. Propose a use case If you pair OKF with a standard, please send us a proposal. A rough first draft is welcome. Open a pull request that adds a folder under usecases/ with a .md file in it, and we'll refine it together in review. Compatibility v0.3 has two breaking changes, and existing v0.2 bundles stay readable: Path fields resolve relative to their file. Fallback: for bundles marked v0.2 or earlier, or with no version, consumers can resolve from the bundle root. Only current verifications count toward the trust tier. No fallback needed, since tiers can only go down. Everything else is a clarification or an optional addition. v0.1 fallbacks ( timestamp , body # Citations ) still apply. Agent skills for OKF The two skills live in the new repository and follow the open Agent Skills format, so any agent that supports skills can load them. okf-generate writes, updates, migrates, and validates bundles from available sources. It cites a source for each claim, records a human review only when that person confirms it, and copies attested computations from a sanctioned source instead of writing them. okf-consume answers questions from a bundle. For each concept used, it reports the trust tier, status, freshness, and attestation result, and runs attested computations only through the bundle's configured executor and attester. To install them in Gemini CLI, run: code_block )])]> The README lists the install steps for other agents. Get involved Read the v0.3 spec . Add okf_version to your bundles, and check that your consumer computes trust tiers from current verifications only. Issues and pull requests, including new use case proposals, are welcome on GitHub. Spec, samples, use cases, and reference implementations: https://github.com/open-knowledge-format/open-knowledge-format/",
-      "link": "https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Windows / Microsoft",
-        "Cloud / SaaS",
-        "Crypto / Web3"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Testing changes, fast: Introducing agentic assessments in Database Center",
-      "summary": "Applying recommendations to a production database can feel risky if you can\u2019t easily quantify the performance benefit or justify the additional cost. While Database Center flags fleet-level health issues and provides proactive recommendations, database administrators still face the challenge of testing recommended changes without disrupting live applications or spending hours manually configuring staging replicas. To help solve this problem, we\u2019re excited to announce the preview of assessments in Database Center for Cloud SQL for PostgreSQL . Assessments is an agentic workflow that lets you run automated, isolated synthetic benchmarks on cloned instances, helping you verify potential performance gains before touching your production environment. Moving from recommendations to production changes Managing production databases means balancing system stability, performance, and infrastructure spend. When Database Center alerts you to a potential bottleneck and recommends a change, you need to evaluate the change before you can implement it. That workflow can be complex: Setting up dedicated staging environments to mirror production settings Running benchmark workloads to simulate real-world traffic Measuring latency, throughput, and resource saturation before and after applying changes Calculating whether performance gains justify potential cost adjustments Because this manual benchmarking process takes a lot of time and engineering effort, it\u2019s easy to put off making critical updates, leaving databases under-provisioned or inefficient. How assessments automates the validation workflow Assessments simplify performance validation by automating the entire testing cycle in an isolated environment. When you click \"Assess impact\" on a supported recommendation in Database Center, the assessments workflow handles each step of the benchmarking process: Plan creation: Assessments builds a customized test plan for running a synthetic benchmark tailored to your instance. You can refine parameters such as client connections, transaction counts, query mode, or benchmark duration using plain-language prompts to match your target workload requirements (for example, \"Change the benchmark duration to 60 seconds\" ). Safe isolation: The agentic workflow clones your primary instance so that benchmarks run without consuming production resources or affecting live traffic. Baseline measurement: The workflow automatically runs synthetic workloads against the cloned instance to establish performance metrics from before the change. Applying changes: The workflow modifies the cloned environment according to the selected recommendation. Comparative reporting: Finally, it reruns the benchmark workload and generates an evaluation report comparing pre- and post-change metrics, including transaction throughput, average latency, CPU utilization, and memory usage \u2014 and automatically deletes the temporary clone once the assessment completes. Initial supported recommendations During the preview, you can run automated assessments for three types of Cloud SQL for PostgreSQL updates: Machine upgrade: Measure how increased vCPU and memory allocations impact query throughput and reduce compute contention under load. Edition upgrade: Compare performance metrics between Cloud SQL Enterprise and Enterprise Plus editions to verify throughput gains and reduced latency. Enable data cache: Evaluate how enabling data cache on Enterprise Plus instances affects read latency and offloads I/O bottlenecks for data-intensive workloads. Get started Assessments in Database Center are available in preview. You can start validating performance changes in your Cloud SQL for Postgres environment today directly in the Google Cloud console: Review the release notes for the latest updates on Cloud SQL for PostgreSQL. Read the assessments overview to explore architecture details and supported database versions. Follow the step-by-step guide to create an assessment for your instances in Database Center.",
-      "link": "https://cloud.google.com/blog/products/databases/database-center-assessments-for-cloud-sql-for-postgresql/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS",
-        "Network / OT / ICS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Scaling massive AI/ML workloads with IPv6 on Google Kubernetes Engine clusters",
-      "summary": "TL;DR: Single-stack IPv6 on GKE runs both nodes and pods without having to use private IPv4 addresses. Available in preview for Cloud TPU v6e and CPU node pools, including Axion, it works with DNS64/NAT64 to reach IPv4 endpoints. Long before they run out of compute or power, AI applications hit another wall: running out of IP addresses. A single AI deployment often requires a vast address space to support everything from thousands of accelerator nodes, scaling inference replicas, bursting Ray workers and pipelines, pod sidecars, and services like vector databases. Running a dual stack \u2014 IPv6 behind a private IPv4 space \u2014 can help, but only to a point, because the private IPv4 space has often already been exhausted across existing networks. To help, today, we're announcing single-stack IPv6 on Google Kubernetes Engine (GKE), allowing you to run both nodes and pods on IPv6, without private IPv4 addresses. Single-stack IPv6 is available in preview for Cloud TPU v6e and CPU node pools, including Axion, and works with DNS64/NAT64 to reach IPv4 endpoints. Nodes and pods run IPv6-only across Cloud TPU v6e and CPU-based node pools, with no private IPv4. Workloads reach Google Cloud APIs over native IPv6 and IPv4-only endpoints through DNS64/NAT64. What single-stack IPv6 delivers The availability of single-stack IPv6 in GKE is a game-changer for large AI deployments. Consider the following features and benefits that it brings to the table: 1. No private IPv4 required for nodes or pods Nodes and pods use IPv6 exclusively. Without the RFC 1918 footprint that governs private IPv4 address spaces, clusters avoid conflicts with on-premises networks, peered VPCs, or adjacent clusters. 2. IPv4 interoperability with DNS64/NAT64 You enable DNS64 on the VPC, and NAT64 on a regional Cloud NAT gateway, allowing pods to transparently reach IPv4-only endpoints, registries, and dataset hubs \u2014 refer to the documentation to learn how to configure DNS64 and set up Cloud NAT . 3. Massive address space per node Each node receives a /112 pod range (65,536 addresses), so IP address capacity no longer limits how high your clusters, nodes, or pods can scale. Standard GKE maximum-pods-per-node limits still apply. 4. Broad accelerator and compute support We designed single-stack IPv6 in GKE with the goal of supporting a range of accelerators and general compute families. At preview, it supports Cloud TPU v6e (Trillium), plus E2, N1, N2, N2D, N4, C3, C3D, C4, C4D, C4A, and Z3 machine families, with support for additional accelerators and machine families coming soon. 5. Direct workload observability Every pod has a unique IPv6 address without having to run NAT inside the cluster, simplifying telemetry, network policies, and debugging. Performance and scale Single-stack IPv6 removes private IPv4 address limits without additional data plane overhead. In our internal testing, we saw the following performance characteristics: Pod lifecycle: Burst pod scheduling and CNI sandbox setup performed at parity with IPv4. Networking : Inter-node TCP/UDP latency and multi-stream pod-to-pod throughput matched IPv4. Services and DNS : eBPF service load balancing and NodeLocalDNS showed no measurable overhead compared to standard IPv4. Start building today Single-stack IPv6 is available now in preview on GKE version 1.37.1-gke.3020000 To create your first IPv6-only cluster, run the following commands, replacing REGION and CLUSTER_NAME: code_block )])]> To learn more, see the documentation .",
-      "link": "https://cloud.google.com/blog/products/networking/run-aiml-workloads-on-ipv6-only-gke-clusters/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [
-        "Cloud / SaaS",
-        "Network / OT / ICS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Sashiko: Lessons from building an agentic code review system for Linux",
-      "summary": "The speed of development in large open-source projects has always been limited by code review, not code generation. Even as coding agents get better at writing code, they do not accelerate development on their own. This is especially true of patches to the Linux kernel. Without a way to build trust in proposed changes, more generated code simply piles up in front of the same small group of human maintainers. Some of those patches are solid changes, just written faster; many others are plausible-looking \"AI slop\" sent by contributors who do not fully understand the systems they are modifying. And the influx of AI-generated security reports, many of which are duplicates or inaccurate, only adds to maintainers\u2019 load. Linux runs billions of Android phones, most cloud providers, and nearly every supercomputer. It spans more than 35 million lines of code, and over 85,000 changes land every year. Automated build bots and fuzzers like Syzkaller catch build errors and crashes, but code review has always been the main way to guarantee the stability and safety of the kernel. Every day, maintainers read hundreds and hundreds of proposed patches by hand to catch memory leaks, deadlocks, race conditions, and security bugs. To help maintainers handle the load and catch bugs before they land, the Google AI & Infrastructure team built Sashiko , an open-source, agentic code review system powered by Gemini. We named the project after the Japanese word \u523a\u3057\u5b50, a stitching technique for artistically reinforcing worn cloth, and donated it to the Linux Foundation earlier this year. In this blog, we cover the problem Sashiko was designed to solve, how it works, what the data shows, and what we learned from building and running it in the wild. Reviewing code is hard Reviewing a change in a complex code base is objectively hard, both for humans and LLMs. It often requires a deep understanding of how the system works in general, well outside the proposed change. In fact, it\u2019s pretty common to see patches that engineers claim perfectly solve the problem, but if they were to be merged, would actually introduce even worse problems (albeit subtle). Traditionally, only experienced maintainers have been able to spot and prevent these issues. The same is true for agentically generated code. To verify the correctness of a change, a potentially large number of invariants should be proven, which is often a much larger and harder task than developing the change itself. This is true for both human and agentic reviewers. However, LLM-based reviewers have some unique properties, both positive and negative: LLMs often struggle to put in enough effort. LLMs are trained to achieve the goal of spending fewer tokens. So they often tend to cut corners and dismiss concerns without proper investigation or flag false positives without proper due diligence. LLMs are easier to bias . The current generation of LLMs usually performs much better if provided a single relatively simple task (e.g., prove the patch for memory leaks) rather than multiple tasks (e.g., explore several complex, varied concerns). It\u2019s pretty common for an LLM to find an obvious issue in the code and refuse to look deeper for other types of issues. Also, commit log text can sometimes affect the result of code review in a non-predicatable or even malicious way. LLMs don\u2019t have persistent memory. Surprisingly, this is a positive thing for code review: An LLM can review the same or similar patch multiple times as if it were a new patch. No sane human can review the same patch applied to 100 slightly different branches to find the few that have incompatible changes. How Sashiko reviews a patch To avoid these failure modes, Sashiko separates finding candidate bugs from verification of those bugs , and requires each pass to record what it ruled out: code_block Parallel specialist sessions (concerns + dismissed concerns)\\r\\n -> Triage\\r\\n -> Per-bug deep checks\\r\\n -> Review report'), ('language', ''), ('caption', )])]> Notes on each step: Gather context and plan: Sashiko first pulls in the code around the diff (modified functions, struct definitions, and direct callers) and loads the subsystem's domain guides, so the changed lines are never judged in isolation. A planner then decides which specialist passes are needed (skipping hardware checks on pure software code, for example) and sets a reasoning budget for each pass based on patch complexity. Parallel specialist sessions: Up to seven specialist sessions run in parallel, each focused on a single class of problems: commit intent, implementation match, control flow, resource lifetimes, locking, security, and hardware. Giving each pass a single focus prevents one type of bug from crowding out another. Each session searches and reads the repository with git tools (averaging about 100 tool calls per review) and outputs two lists: concerns it believes are real, and candidate concerns it investigated and ruled out, along with the code that supports that conclusion. Triage: A lead verifier audits those two lists together. Clear-cut bugs already proven by the code in front of it pass straight through; dismissals proven by a local check are dropped. Everything else deserves additional investigation. Crucially, that includes not only contested bugs where specialists disagreed, but also shaky self-dismissals \u2014 cases where a specialist spotted a real bug and dismissed it by assuming, without proof, that some unseen caller or lock would prevent it. Per-bug deep checks: Instead of checking all difficult cases in one shared prompt, Sashiko gives each difficult case its own verification agent that runs in parallel. Each agent gets one specific question to answer with git tools under a symmetrical rule: Neither a bug claim nor a dismissal is accepted without concrete code proof across all call sites. If a specialist talks itself out of a real bug based on a false assumption, this step catches it and promotes it back to a real finding. Review report: Sashiko generates a report that sounds like a human maintainer asking questions about the proposed change, matching the style expected on a Linux mailing list. All this happens at no cost for developers. Deep agentic reviews at scale require a substantial token budget. If developers had to pay for them with their own API keys, many important contributors would be pushed away. Instead, Sashiko reviews patches sent to public Linux kernel mailing lists, and Google runs the service at sashiko.dev . Everything runs in the open: every prompt, tool call, reasoning step, and ruled-out bug is public. The project initially used the open-source Linux review prompts started by Chris Mason, and more than 100 contributors, including prominent kernel maintainers and engineers, have since helped to improve prompts and Sashiko itself. Recently, Sashiko switched to a different prompt system that combines per-tree or per-version auto-generated notes on code with subjective maintainers notes, which contain directions and instructions from maintainers that can\u2019t be derived from the code. What the data shows The real test of an automated reviewer is whether maintainers pay attention to the reports it sends out, and whether those reports track actual software quality. Seven months of Sashiko production data from the kernel mailing lists give a clear picture of both these questions. It is part of the daily workflow. Sashiko completes roughly 1200 reviews a day across over 100 kernel mailing lists. It sends review emails only to lists whose maintainers opt in, and already over 70 of them have done so. Developers also engage directly with the reports: More than 1500 kernel developers have replied on the mailing lists, and their pushback on false alarms has directly driven improvements to Sashiko's prompts and verification engine. In fact, LWN.net recently wrote that Sashiko has already become an important part of the kernel's development process and was the top bug reporter of issues in the 7.2 release cycle. It prevents new bugs and uncovers old ones. When Sashiko flags a bug in a proposed patch, the author typically fixes it in the next revision before the change is ever merged. Many developers run Sashiko locally or in corporate private instances. The bugs that Sashiko helped to prevent leave no trace in the git commit log, making them hard to count directly. What can be counted are fixes for preexisting bugs that Sashiko finds and reports as a byproduct of reviewing new changes: Sashiko is cited in over 2000 mainline kernel commits and in over 500 of this year's official Linux kernel CVEs, spanning drivers, core kernel code, networking, GPUs, memory management, and virtualization. Fewer bugs are slipping into mainline releases. Across the 18 kernel releases prior to Sashiko (Linux 6.2 through 6.19, covering 254000 commits), an average of 3.4% of merged commits required a follow-up fix within 60 days. Since Sashiko rolled out, that 60-day fix rate has fallen to 2.8% in Linux 7.1 and 2.2% in Linux 7.2, a 35% drop (with the 30-day fix rate falling from 2.3% to 1.4%). It\u2019s too early to make strong claims, and obviously many other factors can influence release-to-release numbers, so we cannot solely credit Sashiko for the entire drop, but the trend is optimistic. Since Sashiko was rolled out, the percentage of merged commits in the Linux kernel that received a follow-up fix in 60 days has dropped by 35%. A clean review carries real signal. If Sashiko's warnings were mostly noise, commits merged with warnings would need follow-up fixes no more often than commits that passed cleanly. In practice, across 21,500 tracked mainline commits, patches that received a clean Sashiko review required a follow-up fix within 60 days just 0.9% of the time \u2014 less than a third of the historical baseline. Patches merged despite a critical Sashiko warning needed a fix 7.6% of the time \u2014 an 8x higher risk (and 6.3x higher even after adjusting for patch size). That gap is what makes Sashiko useful to maintainers: A clean pass instills real confidence, while a critical warning is a strong reason to take another look at the proposed patch. This all tracks with what Linus Torvalds wrote in a mailing-list discussion a few weeks after Sashiko\u2019s launch: \"As you say, Sashiko tends to be quite good. Even when it flags something unnecessarily and there's no actual problem, there's likely to be a reason for the question. And we've seen some truly stellar reports too. Things that are deep and subtle, and the AI is 100% correct. So anybody who thinks that all AI is slop is in denial about the current state.\" - Linus Torvalds ( on lore.kernel.org ) Sashiko at a glance Since March 2026 Patch reviews completed 241,000 (~1200+ / day) Opted-in kernel subsystem lists 75+ Mainline commits crediting Sashiko 2,000+ 2026 Linux kernel CVEs crediting Sashiko 528 60-day post-merge fix rate Down from 3.4% baseline to 2.2% (Linux 7.2) What we learned from building and running Sashiko First, benchmark-driven development beats intuition. While developing Sashiko, we tried many ideas that looked very reasonable on their face but didn\u2019t end up working out. Other ideas were less obvious but worked surprisingly well. What was crucial: Early on, we built a benchmark out of nearly 1,000 real Linux kernel bugs and used it to evaluate every major Sashiko change. Every bug in this set was a real mistake that had passed human review by kernel experts, had been merged into mainline Linux, and later had to be fixed. On that benchmark, Sashiko with the new Gemini 4 Carbon model catches 75.8% of the bugs that human reviewers missed (using high thinking level). Second, coding agents are not great at reviewing their own code. Models are trained to produce a working solution within a limited token budget. Asking these agents to review their own code might work well for isolated tasks, but for real, large codebases, creating a functional solution is often just 5-10% of the work. What\u2019s really hard is to produce a solution that works all of the time, is well-integrated into the surrounding code, and doesn\u2019t introduce subtle regressions. This is often substantially more complex and requires additional effort. Similar to human developers, agents benefit from external code review: Reviewers often spot issues that the initial author missed, even if they are not more experienced. Third, open source and shared community ownership and development help to build trust. By being fully open and transparent from the beginning , Sashiko allowed anyone to run it the way they wanted: using different models (including open source and local models), customizing prompts, or even adopting Sashiko to other-than-Linux projects. This helped with community adoption and brought over 100 contributors to improve Sashiko, including some prominent kernel developers. More and more engineers are putting local Sashiko instances into their coding-agent loops, so patches are checked against the community's review rules before a human maintainer ever sees them. We use the same workflow to build Sashiko itself (\"Sashiko for Sashiko\"), running it to review every change to its codebase and prompt pipeline both locally and through a Github integration. Although Sashiko started in the Linux kernel, the need for an agentic trust layer applies across critical open-source software. Because the core review engine does not depend on C or on kernel-specific rules, the Linux kernel playbook (combining an open verification pipeline, community-owned domain guides, and a benchmark mined from historically known issues and fixes) can likely be applied to other foundational open-source projects such as GCC, LLVM, or Git. \"Now, I think the other side of AI - and this is where Sashiko comes in - is that it basically does end up being a tool that can then increase the trust in the patch. So AI giveth, and AI taketh away. But the basic issue shouldn't be AI per se, it should be that notion of 'trust'.\" - Linus Torvalds on LKML You can check out Sashiko at sashiko.dev , or find the code on GitHub to run it in your own development workflow.",
-      "link": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Linux / Unix",
-        "Identity / Access",
-        "Crypto / Web3"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Building an agentic stack in Envoy: routing models, tokens, and MCP",
-      "summary": "At Google Cloud, we believe the next generation of AI and agentic systems must be built on open, battle-tested foundations. Envoy, an open-source edge and service proxy designed for cloud-native applications, has already transformed microservices and modern cloud networking, powering everything from Google Cloud\u2019s Application Load Balancers to the Agent Substrate dataplane on Google Kubernetes Engine. Now, Envoy is uniquely positioned to become the open standard for AI traffic, MCP tooling, and agent-to-agent communication. Earlier this year, we presented the technical case for Envoy networking in the agentic AI era , examining how autonomous AI agents fundamentally challenge traditional Layer 7 networking assumptions. Unlike microservices, autonomous agent workloads choose who they communicate with. In addition, their routing attributes live deep within request bodies, with their traffic governed by token budgets as well as request rates, and their multi-turn reasoning loops requiring stateful session affinity and strict tool execution boundaries. At Google Cloud, we have been working hard to develop Envoy for the agentic era. Read on for a closer look at how Envoy has evolved to better support autonomous agents, giving developers the performance and portability of an open-source ecosystem, backed by enterprise security and scalability. Why autonomous agents challenge traditional L7 proxies Over the past decade, Envoy became the industry standard for cloud-native traffic management by operating cleanly at Layer 4 (TCP/UDP connection management) and Layer 7 (URI, method, and header-based routing). Autonomous agents introduce two higher-order protocol layers: Layer 8 (agentic interaction protocols): such as LLM APIs , Anthropic\u2019s Model Context Protocol (MCP) and Google\u2019s Agent2Agent (A2A) , running over JSON-RPC 2.0 or gRPC. Critical policy attributes\u2014such as tools/call , tool_name: \"execute_sql\" , or model: \"gemini-1.5-pro\" \u2014are serialized inside the request payload. Layer 9 (agent framework interfaces): Coordination frameworks such as UCP, AP2, and Google Cloud\u2019s Agent Development Kit, where multi-turn workflows produce dynamic token consumption and non-linear execution graphs. Fronting these workloads with traditional L7 proxies creates four major architectural challenges: Payload blindness: Nearly all LLM traffic shares the same paths (such as /v1/chat/completions ), so a header-based proxy cannot distinguish between a low-cost query and an expensive 500,000-token prompt, or one model from another. Request rate limiting fallacy: One request per minute with a massive context window can use more accelerator compute and memory bandwidth than dozens of short queries, and agent loops can burn through budgets unnoticed. Stateless load balancing: Each turn of an agent's conversation should go back to the server that already remembers it. Traditional load balancers send it to whichever server is next, so the model has to start over for every turn, this wastes time and GPUs. Ungoverned tool execution: Agents query databases, execute code in sandboxes, and call third-party APIs. Without inline inspection of MCP tool calls, organizations risk prompt injection, data exfiltration, and runaway billing loops. The core pillars of Envoy\u2019s agentic stack To address these challenges, Envoy provides capabilities that turn the network into an active governance layer: Core Pillar Operational Functionality 1. Native body parser Payload blindness: Read request bodies, not just headers. Line-rate payload normalization across OpenAI, Anthropic, and Gemini schemas with SSE stream handling. 2. Tokenomics engine Request-rate fallacy: Count tokens, not just requests. Pre-inference token estimation, tokens per minute (TPM) / tokens per day (TPD) rate limiting 3. Model & MCP routing Stateless load balancing: Keep agent sessions on the right servers Endpoint Picker (EPP) model dispatch, KV-cache prefix affinity, MCP Stateless support. 4. AI security guardrails Ungoverned tool execution: Policy tool calls. Inline policy, decision point (ext_proc) callouts for guardrails: Model Armor, ShieldGemma, and data loss prevention. 1. Native wire-format body parsing and transcoding Client applications often get locked into specific model APIs. For example, client code built for OpenAI's schema cannot communicate with Anthropic's endpoints or Google\u2019s Gemini without client-side translation layers. To help, Envoy ecosystem includes native body parsers that normalize requests across diverse model families, providing: Client abstraction: Upstream applications send a standardized schema. Envoy inspects the JSON payload at line-rate, extracts the target model, and dynamically transcodes the request into the downstream provider's native format. No application code changes: Switching from an external commercial model to a self-hosted open-source model (such as Gemma or Llama on vLLM) requires only an Envoy configuration update. Application code remains unchanged. Streaming token extraction: Envoy parses server-sent events (SSE) response streams in real time, capturing token counts from usage chunks while maintaining ultra-low time-to-first-token latency. 2. Tokenomics engine: token-aware traffic management In AI networking, tokens are the fundamental unit of capacity . Envoy replaces coarse request counters with token-aware traffic management features such as: Token rate limiting: Enforces tokens per minute (TPM) and tokens per day (TPD) limits per tenant, project, or model. Pre-inference throttling: Envoy estimates input tokens from request payload bytes and extracts actual token usage from LLM responses to record in a quota database, rejecting subsequent over-quota requests with an HTTP 429 before they reach the inference cluster. Runaway loop protection: Autonomous agents can enter recursive reasoning loops. By tracking cumulative token consumption and message counts per session or agent ID, Envoy throttles multi-turn sessions once an agent exceeds its assigned budget. 3. Model routing and Model Context Protocol (MCP) support Envoy manages traffic for both downstream model backends and outbound tool calls, with: KV-cache prefix affinity: Using the Kubernetes Gateway API Inference Extensions and Endpoint Picker (EPP), Envoy routes prompts sharing identical system instructions to the GPU worker currently holding that cache in memory, reducing latency. Model retry and fallback: If a primary model returns a 429 status code or fails, Envoy automatically retries or redirects the request to a secondary model pool with zero client interruption. MCP tool routing: For MCP agents, Envoy routes requests via JSON-RPC 2.0 bodies and HTTP headers. Per the 2026-07-28 MCP specification , Envoy uses Mcp-Method and Mcp-Name headers for zero-body-parsing routing to backend servers. Backends reject header-body mismatches with an HTTP 400 / -32020 (HeaderMismatch) error to prevent tampering. 4. AI security guardrails Inline safety filtering cannot come at the expense of network throughput. To prevent this, Envoy provides security callouts: Using standardized external processing ( ext_proc ), Envoy connects to dedicated policy decision engines \u2014 such as Google Cloud\u2019s Model Armor, ShieldGemma, or local classifiers \u2014 to detect prompt injections and sensitive data leaks with minimal latency overhead. High-density infrastructure: Envoy and Agent Substrate In enterprise production environments, agents frequently spend time idle between user queries or long-running tool executions. Running hundreds of thousands of idle agents in dedicated containers or virtual machines can create prohibitive infrastructure costs. Envoy pairs directly with high-density execution runtimes like Agent Substrate to provide: Scale-to-zero traffic steering: Agent Substrate uses lightweight isolation runtimes (such as Cloud Hypervisor, microVMs and gVisor application sandboxes) that can suspend and resume in milliseconds. When traffic arrives for a suspended agent, Envoy buffers the initial packet while signaling the runtime to resume the instance, completing the end-to-end resume in milliseconds. Egress perimeter defense: Envoy functions as both an ingress and egress gateway for agent environments, routing the inbound traffic and restricting outbound network calls to verified domains and preventing untrusted autonomous code from reaching unauthorized endpoints. Getting started Envoy has evolved into an intelligent, extensible networking layer designed specifically for the unique demands of multi-agent architectures. To begin building with the agentic stack in Envoy: Explore the code: Review the Envoy proxy and Agent Router implementations on Github and examine the open-source sample configurations. Join the community: Participate in CNCF, Gateway API , and Kubernetes AI Gateway Working Group to collaborate on standardized inference APIs, MCP routing specifications, and token management conventions.",
-      "link": "https://cloud.google.com/blog/products/networking/the-envoy-agentic-stack-routing-models-tokens-and-mcp/",
-      "source": "Google Cloud Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T17:00:00+00:00",
-      "published_ts": 1795021200,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS",
-        "Network / OT / ICS",
-        "Data Breaches / Leaks"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Who's Hacking With AI, and What They're Using",
-      "summary": "One site tracks 286 AI-assisted cyberattacks since 2023. The other tracks 154 open-source offensive AI harnesses and which ones attackers have used.",
-      "link": "https://newsletter.danielmiessler.com/p/whos-hacking-with-ai",
-      "source": "https://rss.beehiiv.com/feeds/gQxaV1KHkQ.xml",
-      "type": "podcasts",
-      "type_label": "Podcasts & YouTube",
-      "published": "2026-11-18T16:59:17+00:00",
-      "published_ts": 1795021157,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Microsoft\u2019s Agent Framework PyPI package compromised to steal credentials",
-      "summary": "Hackers compromised Microsoft's official Agent Framework Python package on PyPI, publishing two malicious versions designed to steal cloud credentials and other sensitive information from developers' systems. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials/",
-      "source": "BleepingComputer",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:58:42+00:00",
-      "published_ts": 1795021122,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "'It Speaks in Tongues That Only 6.2 Astra Understands': Why Early Testers Hate OpenAI\u2019s New Model",
-      "summary": "OpenAI's flagship AI model is dazzling developers with 3D creations, but early testers say it stalls during long projects, gives baffling explanations, and hides failures.",
-      "link": "https://decrypt.co/383539/speaks-tongues-only-6-2-astra-understands-why-early-testers-hate-openai-new-model",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T16:57:53+00:00",
-      "published_ts": 1795021073,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Five Critical Vulnerabilities Found in World's Most Widely Used Open-Source Web Server",
-      "summary": "Five critical NGINX vulnerabilities could allow unauthenticated attackers to remotely execute code and potentially take control of affected servers",
-      "link": "https://www.infosecurity-magazine.com/news/five-critical-vulnerabilities/",
-      "source": "Infosecurity Magazine \u2013 News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:55:00+00:00",
-      "published_ts": 1795020900,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Java4Shell Flaw Threatens Global Enterprises, Java Application Ecosystem",
-      "summary": "Discovered using AI, the memory corruption vulnerability affects the OpenJDK runtime and could allow unauthenticated attackers to take over systems.",
-      "link": "https://www.darkreading.com/vulnerabilities-threats/java4shell-flaw-threatens-global-java-application-ecosystem",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:54:52+00:00",
-      "published_ts": 1795020892,
-      "smart_groups": [
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Russian cyber espionage group Cold Relic leverages cloud compromises for linked intrusions",
-      "summary": "The Russia-linked cyber espionage group Cold Relic has been observed weaponizing single cloud compromises into launchpads for a series of linked intrusions, as first reported by The Hacker News.",
-      "link": "https://www.scworld.com/brief/russian-cyber-espionage-group-cold-relic-leverages-cloud-compromises-for-linked-intrusions",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:53:36+00:00",
-      "published_ts": 1795020816,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "74% of shoppers trust AI agents for buying advice \u2013 but checkout is another story",
-      "summary": "Shoppers who use AI agents spend 8% more than the average buyer and purchase 23% more items per order.",
-      "link": "https://www.zdnet.com/innovation/retailer-shoppers-ai-agents-buying-advice/",
-      "source": "ZDNet \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:52:59+00:00",
-      "published_ts": 1795020779,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Why AI-ROC Is the Future of Exposure Management",
-      "summary": "Executive Summary Security teams have never had better visibility into their assets, vulnerabilities, and threats. What they lack is the speed to act on it. Frontier AI models are surfacing vulnerabilities faster than ever, attackers are using the same models to exploit them within hours, and most remediation still depends on scans, tickets, and change [\u2026]",
-      "link": "https://blog.qualys.com/product-tech/2026/11/18/ai-roc-future-of-exposure-management",
-      "source": "Qualys Security Blog",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-18T16:52:58+00:00",
-      "published_ts": 1795020778,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Researchers find attackers exploit leaked credentials in docker hub images within seconds",
-      "summary": "As noted by Bleeping Computer, attackers are rapidly exploiting credentials and access secrets exposed in public Docker Hub images, with some instances occurring in less than eight seconds after publication.",
-      "link": "https://www.scworld.com/brief/researchers-find-attackers-exploit-leaked-credentials-in-docker-hub-images-within-seconds",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:52:11+00:00",
-      "published_ts": 1795020731,
-      "smart_groups": [
-        "Curated",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "What a GitHub Actions Cache Can Expose to Anyone Who Opens a Pull Request",
-      "summary": "GitHub Actions caches can expose credentials to attackers through forked pull requests. Learn how secrets leak and how developers can prevent it.",
-      "link": "https://hackread.com/what-github-actions-cache-expose-to-pull-request/",
-      "source": "HackRead",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:51:11+00:00",
-      "published_ts": 1795020671,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Autonomous orchestration addresses rising cloud costs for AI agents",
-      "summary": "Autonomous orchestration is emerging as a critical solution for managing the unpredictable resource demands of AI agents, as first reported by Silicon Angle.",
-      "link": "https://www.scworld.com/brief/autonomous-orchestration-addresses-rising-cloud-costs-for-ai-agents",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:51:01+00:00",
-      "published_ts": 1795020661,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "AI Hacking Framework CyberStrikeAI Runs 221 Tool Executions Without Human Approval",
-      "summary": "An exposed CyberStrikeAI workspace recorded 221 tool executions in a single session on November 16, 2026. The logs show no human decision at the framework\u2019s tool approval gate, and the saved configuration later showed that the gate had been switched off. A person still directed the AI agent through chat. The difference matters: telling an [\u2026] The post AI Hacking Framework CyberStrikeAI Runs 221 Tool Executions Without Human Approval appeared first on Cyber Security News .",
-      "link": "https://cybersecuritynews.com/cyberstrikeai/",
-      "source": "Cyber Security News (FeedBurner)",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:50:45+00:00",
-      "published_ts": 1795020645,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Lessons learned from the recent critical PHP vulnerabilities",
-      "summary": "Critical vulnerabilities in the PHP programming language recently triggered a global security scramble, forcing organizations to rapidly patch systems or take them offline to prevent potential remote code execution, according to a recent report by IT Pro.",
-      "link": "https://www.scworld.com/brief/lessons-learned-from-the-recent-critical-php-vulnerabilities",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:48:22+00:00",
-      "published_ts": 1795020502,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Identity / Access"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Google addresses false reports of gmail service outage",
-      "summary": "Google confirmed that its Gmail service is operating normally following social media speculation regarding a potential disruption, according to a recent report by TechCrunch.",
-      "link": "https://www.scworld.com/brief/google-addresses-false-reports-of-gmail-service-outage",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:47:03+00:00",
-      "published_ts": 1795020423,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Microsoft agent-framework package compromised to steal credentials",
-      "summary": "Threat actors recently compromised the official Microsoft agent-framework package on the Python Package Index to distribute a credential-stealing payload, with further coverage provided by The Hacker News.",
-      "link": "https://www.scworld.com/brief/microsoft-agent-framework-package-compromised-to-steal-credentials",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:46:49+00:00",
-      "published_ts": 1795020409,
-      "smart_groups": [
-        "Crypto / Web3"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Accelerating DFIR: How agentic AI changes the investigation",
-      "summary": "Here's what agentic AI means for digital forensics and incident response, and why humans still need to be in charge.",
-      "link": "https://www.scworld.com/resource/accelerating-dfir-how-agentic-ai-changes-the-investigation",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:36:18+00:00",
-      "published_ts": 1795019778,
-      "smart_groups": [
-        "Network / OT / ICS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Artex Is Criminals\u2019 New Favorite \u2018Point-and-Shoot\u2019 AI Hacking Tool",
-      "summary": "Artex and similar penetration testing tools allow newbie hackers to scan targeted systems for vulnerabilities and successfully wage attacks using prompts fed to chatbots.",
-      "link": "https://www.wired.com/story/artex-ai-hacking-tools/",
-      "source": "Security News: Cybersecurity, Hacks, Privacy, National Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:35:24+00:00",
-      "published_ts": 1795019724,
-      "smart_groups": [
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Bitcoin, stocks wobble as Fed\u2019s Waller talks of \u2018shock\u2019 50-point rate hike",
-      "summary": "Bitcoin price action dropped below $63,000 after fresh hawkish comments from the Fed as Nvidia earnings optimism faded.",
-      "link": "https://cointelegraph.com/markets/bitcoin-stocks-wobble-waller-talks-shock-50-point-rate-hike?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-18T16:34:20+00:00",
-      "published_ts": 1795019660,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Why did attackers target refrigerators this fall?",
-      "summary": "While authorities tie the refrigerator attacks to Iran, we still don't know the broader end goal.",
-      "link": "https://www.scworld.com/perspective/why-are-attackers-targeting-refrigerators",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-18T16:33:30+00:00",
-      "published_ts": 1795019610,
       "smart_groups": [],
       "curated": false
     },
