@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T00:44:55.463776+00:00",
+  "generated_at": "2026-12-25T09:14:01.122895+00:00",
   "days_back": 30,
-  "total_items": 5267,
+  "total_items": 5245,
   "items": [
     {
       "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
@@ -13,6 +13,237 @@
       "published": "2027-02-09T16:00:00+00:00",
       "published_ts": 1802188800,
       "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
+      "summary": "Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian's stable releases and Ubuntu's LTS releases are not affected. Key takeaways CVE-2026-159651 is a backdoor added to Debian's anacron package in December 2025. It can run one specific payload as root. Google says that payload is unknown. The affected package shipped with Ubuntu 26.10 Desktop when it was released on October 15, 2026, 10 weeks before the backdoor was publicly disclosed. Affected versions also reached Debian testing and Kali Linux. Debian 12 and 13 are not affected, and neither are Ubuntu 24.04 LTS and 26.04 LTS. To use the backdoor, someone has to put that specific payload on an affected system. Google's post does not report any exploitation. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the backdoor that Google Security disclosed in the anacron package on December 24, 2026 (UTC). Current status Question Answer As of Has the backdoor been exploited? Google's post does not report any exploitation. That does not mean it was never used. December 25, 2026 Is there a CVE? Yes, CVE-2026-159651 , with a CVSSv3.1 score of 7.0. December 25, 2026 Is a fix available? Partly. Debian testing and unstable have a fixed package, 2.3-53.1. Kali's rolling index still lists 2.3-53, which is affected. A fix for Ubuntu 26.10 is in progress . December 25, 2026 Which systems should I check? Any system running anacron 2.3-46 through 2.3-53. See the distribution table below. December 25, 2026 How has Tenable Research classified the anacron backdoor in Vulnerability Watch ? Vulnerability Being Monitored (VBM) . December 25, 2026 FAQ What is anacron? Anacron is a job scheduling utility for Linux and Unix-like operating systems. It is designed to run recurring tasks on systems that are not continuously powered on, such as desktops and laptops. Unlike cron, anacron checks when a task last ran and executes it if it is overdue. In a typical system-wide configuration, anacron runs with root privileges. What does the backdoor do? Google Security says the backdoor lets one 4 KB payload run as root. The added code also keeps the backdoor's job out of anacron's log messages. Google says the original payload is unknown and presumes it is a stager, a small program that loads more code. Debian's security team also says the payload is unknown. How difficult is it to exploit this backdoor? The backdoor only acts on a 4 KB payload whose SHA-256 hash matches one built into affected versions. In its test, Google did not use the original payload, which it says is unknown. Instead, it swapped in a hash for a harmless command of its own. That command ran as root, which showed that the backdoor works. So on an unmodified installation, knowing about the backdoor is not enough to use it. An attacker also needs the matching payload and a way to place it on the system. In our assessment, that could be an existing account or a flaw in other software that lets them create files there. Google's disclosure does not describe a direct remote attack vector. If the original payload becomes publicly available, other threat actors who can place files on an affected system could use it. Which distributions are affected? Google lists anacron versions 2.3-46 through 2.3-53 as affected. Its post covers Debian and does not mention other distributions. ForeThreat reported finding part of the encoded string containing the backdoor's SHA-256 hash in the Kali Linux and Ubuntu 26.10 source packages and amd64 programs. Tenable Research confirmed that the full encoded string from Google's disclosure is in the amd64 program in anacron 2.3-50ubuntu1, the version that shipped with Ubuntu 26.10 Desktop. Shmulik Cohen of Apiiro reported finding an affected version in Raspbian testing as well. The status of each distribution below is based on the package version it lists. The table does not cover every distribution based on Debian, so check any that you use. Distribution anacron version Status Kali Linux rolling 2.3-53 Affected. 2.3-53.1 is on Kali's server, but the rolling package index still lists 2.3-53, so a normal update does not offer the fix yet Raspbian testing (forky) 2.3-53 Affected, no fixed package yet SparkyLinux Rolling (June and September 2026 images) 2.3-50 Affected Ubuntu 26.10 2.3-50ubuntu1 Affected. A fix is in progress, but has not been released yet Ubuntu 27.04 (in development) 2.3-50ubuntu1 Affected. 2.3-53.1ubuntu1 is in Ubuntu's proposed repository for testing, but has not reached the main release yet Vanilla OS (repository snapshot used for base image 3.0.3) 2.3-50 Affected package available. We have not confirmed whether it is installed by default Debian testing (forky) 2.3-53.1 Fixed. Systems that have not been updated may still have an affected version Debian unstable (sid) 2.3-53.1 Fixed Devuan testing (freia) 2.3-53.1 Fixed. Systems that have not been updated may still have an affected version Debian 12 (bookworm) 2.3-36 Not affected Debian 13 (trixie) 2.3-43 Not affected Ubuntu 24.04 LTS 2.3-39ubuntu2 Not affected Ubuntu 26.04 LTS 2.3-45ubuntu1 Not affected Is it installed by default? On Ubuntu 26.10 desktops, yes. Ubuntu's published manifests for all five 26.10 desktop images list anacron 2.3-50ubuntu1. The desktop image manifests for all 10 official Ubuntu 26.10 flavors , such as Kubuntu and Xubuntu, list the same version. The server and WSL manifests do not list it, and neither do the cloud image manifests , but other packages can install it. The package lists for all 10 images on SparkyLinux's Rolling download page include anacron 2.3-50. Debian's desktop task recommends anacron, so a Debian testing desktop install is likely to include it. Is there a fix? Debian testing and unstable have anacron 2.3-53.1. Debian's security team says it reverted the code that introduced the backdoor . The table above shows where other distributions stood when we checked. How do I check if my system is affected? Check each Debian-based system: apt-cache policy anacron Read the \"Installed\" line. If it shows a version from 2.3-46 through 2.3-53, including Ubuntu's 2.3-50ubuntu1, the backdoor is present on that system. Debian's 2.3-53.1 is the fixed version. Having an affected version does not mean anyone has used the backdoor. Install the fixed package as soon as your distribution publishes one. Updating removes the backdoor but does not show whether anyone used it. If untrusted users or software could put files on an affected system, consider a compromise review. Has it been exploited? Google's post does not report any exploitation. That does not mean it was never used. The backdoor also hides its job from anacron's own log messages. Is there a CVE? Yes. MITRE published CVE-2026-159651 on December 24, 2026, with a CVSSv3.1 score of 7.0. The record says exploitation generally requires local access. When we checked, we found no security advisory from Debian or Ubuntu. How was it added? In November 2025, a contributor filed a feature request ( Debian bug 1120956 ) asking anacron to detect when a job script has changed. The request did not mention hashes. The same contributor wrote the code, which checks scripts against hashes, and Debian shipped it in anacron 2.3-46 in December 2025. Google says the new code hides the SHA-256 hash of the backdoor's payload inside an error message. The code was added directly to Debian's package. The original anacron project is no longer maintained, according to a March 2024 entry in Debian's changelog , and Debian has kept updating its own version. How was it discovered? Google Security found it while auditing Debian packages and told Debian's security team on December 23, 2026. Charlie Schaezlein published the findings on the oss-security mailing list on behalf of Google Security on December 24, 2026 (UTC). How does this compare with the XZ Utils backdoor? Both backdoors were hidden in changes to open source packages, and neither is known to have reached a Debian stable release. Under certain conditions, the XZ Utils backdoor (CVE-2024-3094) could allow an attacker with the correct private key to execute commands remotely through SSH . Exploiting the anacron backdoor requires an attacker to place a specific payload on an affected system. Are Tenable products affected? At this time, no Tenable products or services are affected by the anacron backdoor. We will update customers and this blog if more information comes to light. As always, please subscribe to tenable.com/security for the latest security advisories on Tenable products. Identifying affected systems A list of Tenable plugins for this vulnerability can be found on the individual CVE page for CVE-2026-159651 as they're released. This link will display all available plugins for this vulnerability, including upcoming plugins in our Plugins Pipeline . Additionally, Plugin ID 22869 , Software Enumeration (SSH), can be used to identify systems with anacron installed. The plugin enumerates installed software on Linux systems and requires a credentialed or agent scan. Customers should compare the Linux distribution and installed anacron package version against the distribution table above. The presence of anacron alone does not indicate that a system contains the backdoor. Get more information Google Security's disclosure on oss-security CVE record for CVE-2026-159651 Debian package tracker: anacron Debian bug 1120956 ForeThreat report on Kali and Ubuntu packages Ubuntu: Bug #2194102, backdoor in anacron for Ubuntu 26.10 and 27.04 Join Tenable's Research Special Operations (RSO) Team on Tenable Connect for further discussions on the latest cyber threats. Learn more about Tenable One , the Exposure Management Platform for the modern attack surface.",
+      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "source": "Tenable Blog",
+      "type": "vendors",
+      "type_label": "Vendors & Product Blogs",
+      "published": "2026-12-25T08:58:32+00:00",
+      "published_ts": 1798189112,
+      "smart_groups": [
+        "Curated",
+        "Ransomware",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC",
+        "Linux / Unix",
+        "Threat Actors / APT",
+        "Malware / Payloads",
+        "Crypto / Web3"
+      ],
+      "curated": true
+    },
+    {
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the",
+      "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "source": "The Hacker News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T06:53:34+00:00",
+      "published_ts": 1798181614,
+      "smart_groups": [
+        "Curated",
+        "Vulnerabilities / CVEs"
+      ],
+      "curated": true
+    },
+    {
+      "title": "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c \u0441\u0430\u043c\u0438: \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u044b\u0439 \u0433\u0430\u0439\u0434 \u0434\u043b\u044f \u0431\u0443\u0434\u0443\u0449\u0435\u0433\u043e \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430",
+      "summary": "\u041f\u043e\u043a\u0443\u043f\u043a\u0430 \u043f\u043e\u0434\u0435\u0440\u0436\u0430\u043d\u043d\u043e\u0433\u043e \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044f \u2014 \u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0448\u0430\u0433. \u041d\u0430\u0448 \u0433\u0430\u0439\u0434 \u043f\u043e\u043c\u043e\u0436\u0435\u0442 \u043f\u0440\u043e\u0432\u0435\u0441\u0442\u0438 \u043f\u043e\u043b\u043d\u043e\u0446\u0435\u043d\u043d\u0443\u044e \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0438\u043b\u0430\u043c\u0438, \u0432\u044b\u044f\u0432\u0438\u0442\u044c \u0441\u043a\u0440\u044b\u0442\u044b\u0435 \u0434\u0435\u0444\u0435\u043a\u0442\u044b \u0438 \u0438\u0437\u0431\u0435\u0436\u0430\u0442\u044c \u0434\u043e\u0440\u043e\u0433\u043e\u0441\u0442\u043e\u044f\u0449\u0438\u0445 \u043e\u0448\u0438\u0431\u043e\u043a.",
+      "link": "https://observationsinsecurity.com/diagnostika-avtomobilya-pered-pokupkoy-chek-list-dlya-samostoyatelnoy/",
+      "source": "https://observationsinsecurity.com/feed/",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T06:10:49+00:00",
+      "published_ts": 1798179049,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI",
+      "link": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "source": "The Hacker News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T06:09:38+00:00",
+      "published_ts": 1798178978,
+      "smart_groups": [
+        "Linux / Unix"
+      ],
+      "curated": false
+    },
+    {
+      "title": "Here\u2019s what happened in crypto today",
+      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph.com News",
+      "type": "crypto",
+      "type_label": "Crypto & Blockchain Security",
+      "published": "2026-12-25T06:00:00+00:00",
+      "published_ts": 1798178400,
+      "smart_groups": [
+        "Crypto / Web3"
+      ],
+      "curated": false
+    },
+    {
+      "title": "Hackers Compromise 300+ Payment Pages Across 8 Countries to Steal Credit Card Data",
+      "summary": "Hackers planted a credit card skimmer on more than 300 payment pages across eight countries, targeting portals people use to pay parking fines, utility bills and property taxes. Guardio Labs named the operation PartyLine and linked it to PaperCut. This November 2026 compromise exposed about 80 US newspaper checkouts through a shared payment form. Researchers [\u2026] The post Hackers Compromise 300+ Payment Pages Across 8 Countries to Steal Credit Card Data appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+      "link": "https://gbhackers.com/hackers-compromise-300-payment-pages/",
+      "source": "GBHackers News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T05:49:18+00:00",
+      "published_ts": 1798177758,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job",
+      "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "source": "The Hacker News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T05:46:28+00:00",
+      "published_ts": 1798177588,
+      "smart_groups": [
+        "Curated",
+        "Linux / Unix",
+        "Malware / Payloads"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Apple AirDrop Flaw Lets Hackers Take Control of iPhones Without User Interaction",
+      "summary": "Security researchers demonstrated that an AirDrop authentication flaw could let an attacker take control of a nearby iPhone without the owner touching it, even with AirDrop set to Contacts Only. Calif researcher Stefan Esser disclosed the findings on December 24, 2026, after testing a five-stage attack on an iPhone 18 Pro running iOS 27.3. Apple [\u2026] The post Apple AirDrop Flaw Lets Hackers Take Control of iPhones Without User Interaction appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+      "link": "https://gbhackers.com/apple-airdrop-flaw/",
+      "source": "GBHackers News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T05:22:21+00:00",
+      "published_ts": 1798176141,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Rsyslog OpenSSL Flaw Allows Attackers to Inject Forged Log Records",
+      "summary": "Rsyslog has patched a vulnerability in its OpenSSL network stream driver that can allow unauthorized peers to submit forged log records to affected collectors. The flaw, tracked as GHSA-cgw2-vc9c-p4g9, affects versions through 8.2612.21 and was fixed in daily stable release 8.2612.22. The project rated the issue medium severity with a CVSS 3.1 score of 5.9 [\u2026] The post Rsyslog OpenSSL Flaw Allows Attackers to Inject Forged Log Records appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+      "link": "https://gbhackers.com/rsyslog-openssl-flaw/",
+      "source": "GBHackers News",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T05:01:59+00:00",
+      "published_ts": 1798174919,
+      "smart_groups": [
+        "Vulnerabilities / CVEs"
+      ],
+      "curated": false
+    },
+    {
+      "title": "Former head of civil service says he is \u2018big into\u2019 power of AI to transform state",
+      "summary": "Technology can help deal with outdated IT systems and raise productivity, says crossbench peer Gus O\u2019Donnell Whitehall needs to embrace the power of AI to transform its outdated computer systems at a time of increasing worry about resilience against cyber-attacks, a former head of the civil service has said. Gus O\u2019Donnell, now a crossbench peer, told the Guardian that there must be a \u201csustained focus\u201d on using AI to deal with outdated IT systems \u201cin the light of growing cyber threats\u201d. Continue reading...",
+      "link": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "source": "The Guardian Cybercrime",
+      "type": "cybercrime",
+      "type_label": "Cybercrime, Darknet & Leaks",
+      "published": "2026-12-25T05:00:45+00:00",
+      "published_ts": 1798174845,
+      "smart_groups": [
+        "Ransomware"
+      ],
+      "curated": false
+    },
+    {
+      "title": "Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities",
+      "summary": "Zero-day vulnerabilities in PaperCut NG/MF are being exploited in targeted attacks on internet-facing servers. Fixes are scheduled for December 28, and PaperCut advises customers to block internet access to these servers until then. Key takeaways PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. It has not published CVE identifiers or technical details. The fixes have not been released yet. Versions 26.0.8 and 25.0.15 are scheduled for Monday, December 28, 2026 at 3 PM PT (23:00 UTC), and PaperCut says it is not feasible to bring the fixes to version 24 and earlier. Block internet access to these servers now and check them for signs of compromise. Servers that are not exposed to the internet will also need the update. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the zero-day vulnerabilities in PaperCut NG/MF, PaperCut's print management software. PaperCut published an advance notice on December 24, 2026 (AEDT) about an upcoming security release. The notice gives the release time as Tuesday, December 29 at 10 AM AEDT, which is 3 PM PT on Monday, December 28. Current status Question Answer As of Have these vulnerabilities been exploited? Yes. PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. December 24, 2026 Have CVEs been published? Not yet. PaperCut says it will publish them with the fixed versions. December 24, 2026 Is a fix available? No. Versions 26.0.8 and 25.0.15 are scheduled for December 28 at 3 PM PT (23:00 UTC). PaperCut says it is not feasible to bring the fixes to version 24 and earlier. December 24, 2026 Which systems should I check? Any PaperCut NG/MF server, including those on 26.0.7 or 25.0.14. Start with internet-facing servers. December 24, 2026 What should I do now? Block internet access to these servers and check them for signs of compromise. Prepare to upgrade on December 28. December 24, 2026 FAQ What is PaperCut NG/MF? PaperCut NG/MF is PaperCut's print management software. Organizations run it on their own servers. What is known about the vulnerabilities? PaperCut has not shared CVE identifiers or technical details. It says the attack combines multiple CVEs and that a security bulletin will follow with the release. The bulletin will also cover additional CVEs from PaperCut's internal security review, and the notice does not say whether those have been exploited. How are the vulnerabilities being exploited? PaperCut has not explained how the attacks work. It says it knows of targeted attacks on internet-facing NG/MF servers. PaperCut says it was warned in confidential briefings that attackers are building AI-generated, multi-step attacks on NG/MF and already using them. PaperCut also says the attack is likely timed for the holidays, when fewer staff are working. Who is behind the attacks? PaperCut says it does not know who the attackers are. Who found the exploit chains? PaperCut credits Anthropic's security research lab and outside security experts with finding the exploit chains. Has PaperCut NG/MF been exploited before? Yes. As of December 24, 2026, CISA's Known Exploited Vulnerabilities (KEV) catalog lists five earlier PaperCut NG/MF flaws. Two of them are known to have been used in ransomware campaigns: CVE Description Added to KEV Ransomware use CVE-2026-82078 Unsafe reflection August 31, 2026 Unknown CVE-2026-81578 Missing authentication for critical function August 31, 2026 Unknown CVE-2023-27351 Improper authentication April 20, 2026 Known CVE-2023-2533 Cross-site request forgery (CSRF) July 28, 2025 Unknown CVE-2023-27350 Improper access control April 21, 2023 Known PaperCut's notice does not say whether the new activity is connected to any of them. Which versions will get fixes? Versions 26.0.8 and 25.0.15 are scheduled for Monday, December 28, 2026 at 3 PM PT (23:00 UTC). Servers on 26.0.7 or 25.0.14 will still need the update. PaperCut says it is not technically feasible to bring the fixes to version 24 and earlier. It recommends moving to version 26 now, then applying the new release. Which PaperCut products are not affected? PaperCut says PaperCut Hive, PaperCut Pocket, Mobility Print and Print Deploy are not affected. What are the signs of compromise? PaperCut recommends that all customers check for: Admin or user accounts nobody recognizes Logs that show accounts being added and then removed, or unexpected changes to administrator privileges Changes to scan actions, Site Servers or settings that nobody on your team can explain Unfamiliar plugin files in [install dir]/server/lib-ext/ A missing, truncated or modified server.log file Service restarts with no explanation Connections from the Application Server to addresses you do not know Security tool alerts that involve the Application Server What do I do if I suspect a compromise? PaperCut recommends securing your current backups, then wiping and rebuilding the Application Server. Restore from a clean backup made before the suspicious activity, and start your incident response process. Does Tenable have product coverage for these vulnerabilities? Not yet. PaperCut has not published CVE identifiers for these vulnerabilities. We will update this blog as Tenable product coverage becomes available. In the meantime, customers can use these plugins to find PaperCut NG/MF in their environment: Plugin IDs 174748 (PaperCut NG) and 176037 (PaperCut MF) check for the web application remotely. Plugin IDs 182807 (PaperCut NG) and 182808 (PaperCut MF) find Windows installations and need a credentialed or agent scan. The local checks cover Windows only. For Linux and macOS servers, use the remote checks. Tenable One Vulnerability Management customers can also use the Software tab in Explore to search for PaperCut installations across their assets. Software inventory data is retained for 30 days, so run credentialed or agent scans regularly to keep it current. These results show where PaperCut is present. They do not show whether a server is vulnerable, exposed to the internet or compromised. Get more information PaperCut: Advance notice of PaperCut NG/MF security update Join Tenable's Research Special Operations (RSO) Team on Tenable Connect for further discussions on the latest cyber threats. Learn more about Tenable One , the Exposure Management Platform for the modern attack surface.",
+      "link": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
+      "source": "Tenable Blog",
+      "type": "vendors",
+      "type_label": "Vendors & Product Blogs",
+      "published": "2026-12-25T04:49:21+00:00",
+      "published_ts": 1798174161,
+      "smart_groups": [
+        "Curated",
+        "Ransomware",
+        "Vulnerabilities / CVEs",
+        "Exploit / PoC",
+        "Windows / Microsoft",
+        "Linux / Unix",
+        "Cloud / SaaS",
+        "Web / API Security"
+      ],
+      "curated": true
+    },
+    {
+      "title": "Zero-Click AirDrop Attack Lets Hackers Take Over iPhones Even With Contacts Only Enabled",
+      "summary": "A zero-click AirDrop attack that took control of an iPhone even though the device was set to Contacts Only. An iPhone 18 Pro running iOS 27.3 received and opened a PDF without anyone touching the screen. The attack was a lab demonstration. Calif did not report finding it in use against iPhone owners. Apple had [\u2026] The post Zero-Click AirDrop Attack Lets Hackers Take Over iPhones Even With Contacts Only Enabled appeared first on Cyber Security News .",
+      "link": "https://cybersecuritynews.com/zero-click-airdrop-attack/",
+      "source": "Cyber Security News (FeedBurner)",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T03:56:08+00:00",
+      "published_ts": 1798170968,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Google Uncovers Year-Old Backdoor in Debian\u2019s Anacron That Executes Hidden Payloads as Root",
+      "summary": "Google Security has uncovered a backdoor in Anacron, a Linux utility that runs scheduled tasks missed while a computer was switched off. The code was introduced in December 2025 and shipped in versions 2.3-46 through 2.3-53. It can execute a specific 4 KB payload as root, the account with full control of the system. Debian [\u2026] The post Google Uncovers Year-Old Backdoor in Debian\u2019s Anacron That Executes Hidden Payloads as Root appeared first on Cyber Security News .",
+      "link": "https://cybersecuritynews.com/debian-anacron-backdoor/",
+      "source": "Cyber Security News (FeedBurner)",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T02:41:25+00:00",
+      "published_ts": 1798166485,
+      "smart_groups": [
+        "Curated",
+        "Linux / Unix",
+        "Malware / Payloads"
+      ],
+      "curated": true
+    },
+    {
+      "title": "6 of the biggest crypto security questions this year",
+      "summary": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders\u2019 minds heading into 2027.",
+      "link": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph.com News",
+      "type": "crypto",
+      "type_label": "Crypto & Blockchain Security",
+      "published": "2026-12-25T01:49:00+00:00",
+      "published_ts": 1798163340,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People",
+      "summary": "Singapore\u2019s NHG Health confirms unauthorized access to personal data of 1.1 million people, but finds no evidence of data exfiltration. NHG Health, one of Singapore\u2019s public healthcare groups, has disclosed unauthorized access to its customer relationship management (CRM) system that affected the personal information of approximately 1.1 million people. The incident involved an external cloud-based [\u2026]",
+      "link": "https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html",
+      "source": "Security Affairs",
+      "type": "general",
+      "type_label": "General Security & Blogs",
+      "published": "2026-12-25T01:45:20+00:00",
+      "published_ts": 1798163120,
+      "smart_groups": [],
+      "curated": false
+    },
+    {
+      "title": "Supr\u00e9 apologises to 32,000 online shoppers after hackers stole credit card details over six weeks",
+      "summary": "Fashion retailer hack discovered on Christmas Eve and website \u2018now operating securely\u2019 amid wave of cyber-attacks in Australia Get our breaking news email , free app or daily news podcast Fashion retailer Supr\u00e9 has apologised to more than 30,000 customers whose credit card information was obtained by hackers who operated a sophisticated scam that went undetected for more than six weeks. The hack was discovered on Christmas Eve and Supr\u00e9 says it has contacted 32,462 online shoppers directly to inform them that data \u2013 including payment card information and personal details \u2013 had been obtained by \u201can unauthorised party\u201d. Continue reading...",
+      "link": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+      "source": "The Guardian Cybercrime",
+      "type": "cybercrime",
+      "type_label": "Cybercrime, Darknet & Leaks",
+      "published": "2026-12-24T22:38:37+00:00",
+      "published_ts": 1798151917,
+      "smart_groups": [
+        "Ransomware"
+      ],
       "curated": false
     },
     {
@@ -769,20 +1000,6 @@
       "published": "2026-12-24T13:30:00+00:00",
       "published_ts": 1798119000,
       "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Here\u2019s what happened in crypto today",
-      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-12-24T13:25:01+00:00",
-      "published_ts": 1798118701,
-      "smart_groups": [
-        "Crypto / Web3"
-      ],
       "curated": false
     },
     {
@@ -73329,509 +73546,6 @@
         "Vulnerabilities / CVEs"
       ],
       "curated": true
-    },
-    {
-      "title": "South Korea\u2019s crypto bill could move stablecoin race beyond token issuance",
-      "summary": "South Korea\u2019s draft bill favors bank-led stablecoin issuance but allows fintech and technology companies to become the largest individual shareholders.",
-      "link": "https://cointelegraph.com/news/south-korea-crypto-bill-stablecoin-race-beyond-issuance?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-25T06:54:59+00:00",
-      "published_ts": 1795589699,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Hackers Compromise 24 Check Point Management Servers in Suspected AI-Driven Attack Campaign",
-      "summary": "An unknown threat actor has been using artificial intelligence (AI)-driven offensive tooling in a campaign targeting Check Point Security Management servers, impacting 22 distinct organizations across the world. The intrusion activity, tracked by GreyNoise under the moniker GreyNoise Threat 13 (GT13), is assessed to have targeted organizations in the financial services, energy, government,",
-      "link": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T06:50:19+00:00",
-      "published_ts": 1795589419,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Com-Affiliated Hackers Hijack Cloud Accounts via Vishing for Data Theft and Extortion",
-      "summary": "Palo Alto Networks Unit 42 has disclosed that it's tracking and has responded to \"numerous waves of vishing attacks\" orchestrated by Com-affiliated threat actors since August 2026 that have led to data theft and extortion attempts. The attacks have targeted financial services, healthcare, and legal services located in the U.S., the U.K., and Australia. Other targets include construction,",
-      "link": "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T06:37:06+00:00",
-      "published_ts": 1795588626,
-      "smart_groups": [
-        "Ransomware",
-        "Phishing / Social Engineering"
-      ],
-      "curated": false
-    },
-    {
-      "title": "WordPress Blocks Six Backdoored WP Connect Plugins Before Malicious Releases Go Live",
-      "summary": "WordPress has removed six WordPress plugins developed by WP Connect after they were backdoored on November 22, 2026, to enable arbitrary code execution on sites that have them installed, following a suspected compromise of the developer's account. The WordPress plugins team has proactively detected and blocked the threat before it could be officially released. Visiting each plugin listing now",
-      "link": "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
-      "source": "The Hacker News",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T06:21:12+00:00",
-      "published_ts": 1795587672,
-      "smart_groups": [
-        "Curated",
-        "Malware / Payloads"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Solana DEX Velocity halts trading over bug just months after relaunch",
-      "summary": "Velocity relaunched in September as a rebuilt version of Drift Protocol, which was attacked by North Korean hackers in April.",
-      "link": "https://cointelegraph.com/news/solana-dex-velocity-halts-transactions-over-bug-coming-2-months-after-relaunch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-25T05:32:55+00:00",
-      "published_ts": 1795584775,
-      "smart_groups": [
-        "Crypto / Web3"
-      ],
-      "curated": false
-    },
-    {
-      "title": "This could mess with Thanksgiving, says VMware as it drops third critical patch bundle in a week",
-      "summary": "Four more critical vulns, including another unauthorized access flaw in vCenter",
-      "link": "https://www.theregister.com/virtualization/2026/11/25/this-could-mess-with-thanksgiving-says-vmware-as-it-drops-third-critical-patch-bundle-in-a-week/5312017",
-      "source": "The Register - Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T05:15:08+00:00",
-      "published_ts": 1795583708,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "ARTEX - Agentic AI-Driven Cyberattacks Are Happening at Scale",
-      "summary": "AI-powered pen testing frameworks like ARTEX are now fueling real-world cyberattacks at unprecedented speed and scale, making the internet actively hostile for organizations of every size. Steve and Leo both examine the chilling reality of automated, always-on adversaries and the constant scramble to keep up. \u2022 An overview of the past several weeks of widespread outages \u2022 The \u201cReverse Engineer Anything\u201d craze hits a road bump. \u2022 Quad9 withdraws its DNS service from France. What\u2019s next? \u2022 California sues OpenAI over Hugging Face and more. \u2022 More critical vulnerabilities in Synology. \u2022 PHP vulnerabilities, round two. \u2022 Google and Anthropic reduce their disclosure windows. \u2022 A listener uses Mythos, discovers unexpected bugs. \u2022 SpinRite boots on 97 different UEFI PCs. \u2022 ARTEX - The inevitable happened, and it's bad. Show Notes - https://www.grc.com/sn/SN-1106-Notes.pdf Hosts: Steve Gibson and Leo Laporte Security Now episode 1106 More Info: https://twit.tv/shows/security-now/episodes/1106 Sponsors: \u2022 http://trustedtech.team/twit \u2022 http://originhq.com/securitynow \u2022 http://guardsquare.com \u2022 http://hoxhunt.com/securitynow \u2022 http://threatlocker.com/twit Download or subscribe to Security Now at https://twit.tv/shows/security-now You can submit a question to Security Now at the GRC Feedback Page. For 16kbps versions, transcripts, and notes (including fixes), visit Steve's site: https://grc.com/ also the home of the best disk maintenance and recovery utility ever written Spinrite 6. Join Club TWiT for Ad-Free Podcasts! Support what you love and get ad-free audio and video feeds, a members-only Discord, and exclusive content. Join today: https://twit.tv/clubtwit Products we recommend: https://www.amazon.com/shop/twitnetcastnetwork TWiT may earn commissions on certain products. Follow us: Website: https://twit.tv/ Bluesky: https://bsky.app/profile/twit.tv Mastodon: https://mastodon.social/@TWiT Facebook: https://www.facebook.com/TWiTNetwork Instagram: https://www.instagram.com/twit.tv/ X (Twitter): https://x.com/TWiT TikTok: https://www.tiktok.com/@twittok Reddit: https://www.reddit.com/r/thisweekintech/ LinkedIn: https://www.linkedin.com/company/twit-llc About us: TWiT.tv is a technology podcasting network located in the San Francisco Bay Area with the #1 ranked technology podcast This Week in Tech hosted by Leo Laporte. Every week we produce dozens of hours of content on a variety of programs including Tech News Weekly, MacBreak Weekly, Windows Weekly, Security Now, Intelligent Machines, and more. #security #cybersecurity #cyberattack",
-      "link": "https://www.youtube.com/watch?v=WdbkkqfLfXQ",
-      "source": "Security Now (YouTube Playlist)",
-      "type": "podcasts",
-      "type_label": "Podcasts & YouTube",
-      "published": "2026-11-25T04:51:49+00:00",
-      "published_ts": 1795582309,
-      "smart_groups": [
-        "Ransomware",
-        "Vulnerabilities / CVEs",
-        "Windows / Microsoft",
-        "Cloud / SaaS",
-        "Malware / Payloads"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Trump willing to pardon Jensen Huang, says it won\u2019t be necessary",
-      "summary": "The president\u2019s remarks come days before Jensen Huang is due to face congressional questioning over national security concerns and US chip export controls.",
-      "link": "https://cointelegraph.com/news/trump-willing-to-pardon-jensen-huang-but-says-it-wont-be-necessary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-25T04:14:42+00:00",
-      "published_ts": 1795580082,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Cisco and OpenAI dispatch AI agents to shield vulnerable systems before permanent patches arrive",
-      "summary": "Autonomous AI agents are rapidly and dramatically transforming the cybersecurity landscape for both defenders and adversaries. In hopes of giving security teams a head start and pitting machine against machine, Cisco and OpenAI have released a new open source project, dubbed Shirudo (Japanese for \u201cshield\u201d). The Shirudo platform launches small, temporary mitigations to help protect systems until patches can be deployed. AI agents can replace flawed code with fixed code, which human teams can test and approve (or not), then deploy, setting boundaries and holding onto the keys, with no need for a hard reset. The project has already been proven to block a Java4Shell exploit attempt against the search and analytics platform Elasticsearch, while the site continued to run as usual. Need to buy time \u201cFor years, we\u2019ve treated security like a coat of paint,\u201d Cisco president and CPO Jeetu Patel wrote in a blog post . \u201cYou first build infrastructure, then wrap security around it.\u201d But, he asserted, this approach is \u201cfundamentally mismatched\u201d to AI. Security should live inside the infrastructure itself. \u201cIf protection sits outside the system, it\u2019s always a step behind,\u201d he said. He noted that AI agents are getting better at discovering security vulnerabilities; for instance, startup Calif used AI to help discover the PHP2Shell flaw and a major Java bug . Dovetailing with this, the agents themselves are both a risk vector and an adversarial actor. Attackers are using swarms of them to exploit discovered flaws; with both PHP2Shell and Java4shell, campaigns were underway \u201cwithin a day of disclosure, if not before,\u201d he pointed out. Flaws unfold over minutes and hours, as opposed to the days and weeks of the past, but permanent fixes take time to build, test, and roll out. \u201cWe need ways to shield systems and buy our teams time to get patches in place,\u201d Patel said. Making the infrastructure secure from the start Shirudo combines Cisco\u2019s infrastructure with OpenAI\u2019s frontier models and AI research. It is built on extended Berkeley Packet Filter (eBPF), which supports the running of small, sandboxed programs inside a Linux kernel without changing source code or loading additional modules. \u201cThis makes it possible to observe suspicious activity and apply targeted security protections to running systems,\u201d OpenAI explained in its blog post announcing the project . Speaking in their own language, guardian agents investigate and detect flaws and build shields, then test whether they stop the attack, all without disrupting the targeted service. The shields are cryptographically signed and only loaded when verified and deemed safe. Linux\u2019s eBPF verifier checks eBPF programs against safety rules, and kernel security controls restrict unauthorized changes. Shirudo also uses a Trusted Platform Module (TPM) to support a verifiable record of protections being added or removed. All this takes place even if attackers have already gained access to a system. Further, self-defending agents can monitor for false positives, performance, and overall system health, and incorporate red-team findings and other feedback as well as signals for continuous improvement. Evidence backing every control travels across the system. The idea, according to Cisco and OpenAI, is to make the infrastructure itself secure by default. \u201cWe want to strengthen the operating system foundations needed to deploy these protections at scale, including hardening the kernel and core services, limiting workload permissions, and making updates and recovery safer,\u201d OpenAI wrote in its post. Shirudo in the wild Shirudo has its roots in Tetragon, an eBPF-based security platform developed and open-sourced by Isovalent, which was acquired by Cisco in 2024 . It is already incorporated into Cisco\u2019s Live Protect capability. But Tetragon has been rewritten for the agentic era; its previous iteration pointed AI to human-oriented consoles, configuration files, and policy languages. In that workflow, the agent thought in machine code, which was then decoded for humans and processed, then translated back again into machine code. With Shirudo, agents interact in their natural language, which is code. \u201cAgents are different,\u201d Isovalent co-founder Thomas Graf and its chief open source officer Liz Rice noted in a blog post : They are very good at generating code, can absorb huge amounts of context quickly, and \u201c[don\u2019t] mind reverse engineering several million lines of assembly code.\u201d In one controlled testing environment, researchers fed information about the Java4Shell vulnerability into Shirudo, which automatically created a shield against exploitation, generating a mitigation in Java bytecode which was injected into any Java app and added validation on the base64 input to guard against exploit attempts by threat actors. Graf and Rice explained that agent loops can either be tasked to actively search for new vulnerabilities on their own, or work off external sources like newly-available security disclosures. Agents can generate mitigation code, reproduce and validate exploits, and determine the most effective patching measures. This step is repeated until the agent identifies a successful path. The shield is then signed and securely rolled out to vulnerable nodes; it retires when a patch is installed. \u201cThis step is continuously monitored and repeated to achieve the highest possible security score while closely monitoring the health of applications,\u201d Graf and Rice explained. It can be designed to be \u201cmore or less autonomous.\u201d Once mitigation shields are deployed, the system employs a \u201chit\u201d count of active exploitation attempts, so that exploits can be investigated on demand. Ultimately, the Shirudo project is only the beginning, Graf and Rice noted, but it already shows \u201ctrue potential\u201d and the hope is it will continue to evolve in the open source ecosystem. \u201cWe believe that building secure infrastructure for the AI era is an industry-scale problem,\u201d they said. Shirudo is licensed under BSD 2-Clause, a permissive open-source software license approved by the Open Source Initiative. This allows anyone to use, modify, and redistribute software, including in proprietary or commercial products, with minimal restrictions. Its BPF programs are dual licensed under GPL and BSD. Developers, security researchers, and infrastructure operators are encouraged to inspect the code, test outcomes, and contribute to the project\u2019s development. This article originally appeared on InfoWorld .",
-      "link": "https://www.csoonline.com/article/4252893/cisco-and-openai-dispatch-ai-agents-to-shield-vulnerable-systems-before-permanent-patches-arrive-2.html",
-      "source": "CSO Online",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T04:04:12+00:00",
-      "published_ts": 1795579452,
-      "smart_groups": [
-        "Curated",
-        "Ransomware",
-        "Vulnerabilities / CVEs",
-        "Exploit / PoC",
-        "Linux / Unix",
-        "Cloud / SaaS",
-        "Network / OT / ICS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "ISC Stormcast For Wednesday, November 25th, 2026 https://isc.sans.edu/podcastdetail/10194, (Wed, Nov 25th)",
-      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-      "link": "https://isc.sans.edu/diary/rss/33554",
-      "source": "SANS Internet Storm Center",
-      "type": "government",
-      "type_label": "Government, CERT & Advisories",
-      "published": "2026-11-25T02:00:03+00:00",
-      "published_ts": 1795572003,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "CleanSpark weighs selling more Bitcoin than it mines to de-risk books",
-      "summary": "The Bitcoin miner sold 2,102 BTC while it produced just 1,708 BTC in the September quarter.",
-      "link": "https://cointelegraph.com/news/cleanspark-weighs-selling-more-bitcoin-than-it-mines-to-de-risk-books?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-25T01:40:59+00:00",
-      "published_ts": 1795570859,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Introducing context-aware rules for AWS Network Firewall",
-      "summary": "AWS Network Firewall now supports context-aware rules, which match traffic by the AWS resources that send and receive it instead of by IP address. A rule can name a virtual private cloud (VPC), a subnet, a security group, or a transit gateway attachment. Rules that match on IP addresses have to keep up with every [\u2026]",
-      "link": "https://aws.amazon.com/blogs/security/introducing-context-aware-rules-for-aws-network-firewall/",
-      "source": "AWS Security Blog",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T01:19:20+00:00",
-      "published_ts": 1795569560,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Introducing AWS Network Firewall Next Generation policy",
-      "summary": "When it comes to inspecting network traffic, many security teams want two things from a firewall. They want to allow only the traffic each application needs, and they want each allowed connection checked for known threats. Today, you can do both with AWS Network Firewall, a stateful, managed network firewall and intrusion detection and prevention [\u2026]",
-      "link": "https://aws.amazon.com/blogs/security/introducing-aws-network-firewall-next-generation-policy/",
-      "source": "AWS Security Blog",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-25T01:11:09+00:00",
-      "published_ts": 1795569069,
-      "smart_groups": [
-        "Cloud / SaaS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Update on a security incident involving 1Password\u2019s backend systems. Customer vaults were not affected and all vault contents remain secure.",
-      "summary": "The short version An attacker gained access to some of our backend systems and copied a limited amount of customer account information from a subset of our customers, including the names and email addresses that customers use to sign into 1Password. Your vault data, the items in them, and the keys that protect them are safe and were not affected. 1Password does not have access to your password or secret keys. We implemented containment measures, restored clean versions of the affected service, and have triggered a rotation of internal credentials. You do not need to update anything in your 1Password account. We recommend being cautious of phishing attempts in the form of unexpected emails about 1Password, such as invitations or account recovery requests that you did not initiate. 1Password apps and services are working normally. What happened On November 19, 2026, 1Password began investigating indications that an attacker gained access to an employee\u2019s corporate GitHub account. The actor used the account to access source code and push malicious code to backend services, which downloaded administrative data pertaining to our customers. This data included customer names and email addresses, in addition to non-secret internal metadata about the account. At no time were customer vault contents accessed by, or available to, the attacker. What information was affected The attacker downloaded account records for a subset of our users. These records include: Names and email addresses Account and user identifiers, and account creation and last sign-in times Public keys (which are public by design, this has no impact to user security) Secure Remote Password protocol parameters (which cannot be used to access your account) Tokens present in certain emailed links for invitations, provisioning and account recovery Other non-secret account metadata relative to our internal architecture (e.g. version numeric identifiers, file numeric identifiers) The attacker also copied source code from private repositories and gained access to our CI/CD system. Our source code is not customer data, and contains no user secrets. CI/CD contains infrastructure related secrets in order for our product to work. We have triggered a rotation of all credentials which may have been exposed, and there is no impact to 1Password\u2019s services, availability, or product security. When we send an email to a customer to accept a provisioning invite to an account, or to accept recovery of their account, it contains a token. A provisioning invite is specifically used for our SCIM Bridge or Hosted Provisioning . During this incident there were a small number of users in this state, who have been specifically notified. This token is used to complete the invitation or recovery process, but only when combined with an SSO sign-in or a six digit code sent to the user's registered email address. The token is not able to get access to the account by itself. In order to reduce the ability for a malicious third party to successfully guess the code, we\u2019ve expanded the code from six numeric digits to ten alphanumeric digits. This makes brute force guessing practically impossible. What was not affected Your vaults and the items in them The keys that protect your vaults 1Password does not store your account password or secret key Account recovery keys 1Password apps and browser extensions What we\u2019ve done Disabled the affected GitHub account, revoked the stolen token, and removed the access the attacker created. Rotated or revoked all internal credentials which may have been exposed. Lengthened the codes used in invitation and recovery emails from six digits to ten characters as a precautionary measure. Tightened internal GitHub, CI/CD, and endpoint controls, and added new detections for this kind of attack. Validated no internal evidence of user account takeovers or compromise using any exposed account provisioning tokens. Brought in independent cybersecurity experts to validate our containment approaches and remediation efforts. What you can do Be cautious about phishing attempts in the form of unexpected emails, texts or calls that mention 1Password, invitations, or account recovery attempts. 1Password will never contact you to ask for your account password or Secret Key. Only enter them in the official 1Password app, or on our official website, and only when you\u2019ve opened the app or typed the address yourself. Your Secret Key is only needed the first time you sign in on a new device or browser. Keep your Secret Key and account password safe. If you see something suspicious, tell us at support@1password.com. Our commitment to you You trust us with some of the most sensitive information you have. 1Password is designed so that a breach of our systems can\u2019t expose your vault contents. Your vault secrets are encrypted with keys that only you hold, so we can\u2019t access them, and neither can an attacker who gets into our servers. We are committed to transparency in the interests of our customers' security and the security of the broader industry, which is why we have published and maintained our Security Whitepaper since 2015. We\u2019ll keep this blog post current, and we\u2019ll update it if we find anything that changes what we\u2019ve said here.",
-      "link": "https://1password.com/blog/update-on-nov-2026-security-incident",
-      "source": "https://blog.1password.com/index.xml",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-25T00:00:00+00:00",
-      "published_ts": 1795564800,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Identity / Access",
-        "Phishing / Social Engineering"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Cooking with purpose: Giving our time to support families",
-      "summary": "Sophos employees in Australia put their time and teamwork into action by volunteering with Ronald McDonald House to prepare comforting meals for families facing incredibly difficult circumstances. It\u2019s a great example of how Sophos\u2019s 40 hours of annual volunteering leave enables employees to make a meaningful difference in their communities.",
-      "link": "https://www.sophos.com/en-us/blog/anz-volunteering",
-      "source": "Sophos News",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-25T00:00:00+00:00",
-      "published_ts": 1795564800,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Making time to make a difference",
-      "summary": "At Sophos, making an impact goes beyond the work we do every day. Through up to 40 hours of annual volunteering leave, employees have dedicated time to support their communities, build stronger connections with colleagues and contribute to something bigger.",
-      "link": "https://www.sophos.com/en-us/blog/wiesbaden-volunteering",
-      "source": "Sophos News",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-25T00:00:00+00:00",
-      "published_ts": 1795564800,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Hackers breach CIA intelligence network in latest US cyberattack",
-      "summary": "The reported breach follows cyber incidents involving the FBI, Department of Homeland Security and Department of Agriculture.",
-      "link": "https://cointelegraph.com/news/hackers-breach-cia-intelligence-network-in-latest-us-cyberattack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-24T23:48:16+00:00",
-      "published_ts": 1795564096,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Jensen Huang\u2019s Return Shows Nvidia Is Too Big to Police",
-      "summary": "Nvidia\u2019s place at the center of the US economy may have outweighed concerns about its CEO\u2019s ties to a suspected Chinese intelligence asset, national security and foreign policy experts say.",
-      "link": "https://www.wired.com/story/jensen-huang-nvidia-us-national-security-risks/",
-      "source": "Security News: Cybersecurity, Hacks, Privacy, National Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T23:39:04+00:00",
-      "published_ts": 1795563544,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "What Chasing the Holy Grail of Hacking Was Like",
-      "summary": "Xint.io's Brian Pak shares how an AI system his team built surfaced a critical, unauthenticated remote-code-execution path in nginx in just 90 minutes \u2014 and why finding it raised bigger questions about the future of vulnerability research.",
-      "link": "https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T23:30:19+00:00",
-      "published_ts": 1795563019,
-      "smart_groups": [
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": false
-    },
-    {
-      "title": "VMware patches critical vCenter authentication bypass and ESX flaws",
-      "summary": "Broadcom patches 23 VMware flaws, including a critical vCenter authentication bypass and three flaws allowing code execution on ESX hosts. Broadcom has released security updates to address 23 vulnerabilities affecting multiple VMware products, including vCenter, ESX, Workstation, Fusion, VMware Tools, and Avi Load Balancer. The security advisory includes four critical-severity flaws, with the most serious [\u2026]",
-      "link": "https://securityaffairs.com/203931/security/vmware-patches-critical-vcenter-authentication-bypass-and-esx-flaws.html",
-      "source": "Security Affairs",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T23:20:02+00:00",
-      "published_ts": 1795562402,
-      "smart_groups": [
-        "Vulnerabilities / CVEs",
-        "Cloud / SaaS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "NGINX HTTP/2 Use-After-Free: CVE-2026-123633",
-      "summary": "Technical analysis of CVE-2026-123633, an NGINX HTTP/2 use-after-free flaw, with details on affected versions, sanitizer tests, and patch guidance. The post NGINX HTTP/2 Use-After-Free: CVE-2026-123633 appeared first on Unit 42 .",
-      "link": "https://unit42.paloaltonetworks.com/cve-2026-123633-nginx-http2-vulnerability/",
-      "source": "https://unit42.paloaltonetworks.com/feed/",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-24T23:00:14+00:00",
-      "published_ts": 1795561214,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says",
-      "summary": "It was not clear what specific information was compromised or who was responsible. The post An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/",
-      "source": "SecurityWeek",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T22:41:58+00:00",
-      "published_ts": 1795560118,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "OpenAI and Anthropic Insiders Fear Their Next AI Models Are Too Dangerous to Release",
-      "summary": "Employees at both AI labs reportedly question whether their strongest models should ever reach the public, as researchers struggle to keep increasingly capable systems under control during training and testing.",
-      "link": "https://decrypt.co/383933/openai-and-anthropic-insiders-fear-next-ai-models-too-dangerous",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-24T22:36:02+00:00",
-      "published_ts": 1795559762,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Satellites Have a Ground-Level Cybersecurity Problem",
-      "summary": "Weaknesses in the ground-based infrastructure supporting satellite services are becoming more consequential as a new space race gathers pace.",
-      "link": "https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T22:05:34+00:00",
-      "published_ts": 1795557934,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Rinoa Poison : The Repoisoning - SWN #636",
-      "summary": "Rinoa Poison returns to Security Weekly News in Part one of our Thanksgiving special. Join all the hosts to talk to one of the most famous scambaiters about a secret confernce for scambaiting, defcon hijinx, and more on this first part of The Security Weekly News. Visit https://www.securityweekly.com/swn for all the latest episodes! Show Notes: https://securityweekly.com/swn-636",
-      "link": "https://www.youtube.com/watch?v=61Ip0EtrgL4",
-      "source": "Security Weekly News (YouTube)",
-      "type": "podcasts",
-      "type_label": "Podcasts & YouTube",
-      "published": "2026-11-24T22:00:23+00:00",
-      "published_ts": 1795557623,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Rinoa Poison : The Repoisoning - SWN #636",
-      "summary": "",
-      "link": "https://www.scworld.com/podcast-segment/15340-rinoa-poison-the-repoisoning-swn-636",
-      "source": "SCM feed for Latest",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T22:00:00+00:00",
-      "published_ts": 1795557600,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Rinoa Poison : The Repoisoning - SWN #636",
-      "summary": "Rinoa Poison returns to Security Weekly News in Part one of our Thanksgiving special. Join all the hosts to talk to one of the most famous scambaiters about a secret confernce for scambaiting, defcon hijinx, and more on this first part of The Security Weekly News. Visit https://www.securityweekly.com/swn for all the latest episodes! Show Notes: https://securityweekly.com/swn-636",
-      "link": "https://podcast.securityweekly.com/rinoa-poison-the-repoisoning-swn-636",
-      "source": "Security Weekly Podcast Network (Audio)",
-      "type": "podcasts",
-      "type_label": "Podcasts & YouTube",
-      "published": "2026-11-24T22:00:00+00:00",
-      "published_ts": 1795557600,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Europol follows $28.5M crypto trail in streaming piracy crackdown",
-      "summary": "Authorities from 11 countries worked with Binance, Coinbase and Chainalysis to trace financial transactions and disrupt illegal streaming services.",
-      "link": "https://cointelegraph.com/news/europol-crypto-trail-streaming-piracy-crackdown?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph.com News",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-24T21:50:25+00:00",
-      "published_ts": 1795557025,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Webworm APT Slithers Into Networks With Customized SoftEther VPN",
-      "summary": "The China-aligned espionage group rebuilt the open source VPN software from source, stripping out the artifacts that would normally expose it to defenders.",
-      "link": "https://www.darkreading.com/perimeter/webworm-slithers-customized-softether-vpn",
-      "source": "darkreading",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:48:06+00:00",
-      "published_ts": 1795556886,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs",
-        "Threat Actors / APT"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Anthropic\u2019s Claude Ship Lets AI Write, Review and Approve Its Own Code",
-      "summary": "Anthropic\u2019s new coding tools can review and repair software changes before approving them for release, leaving development teams to decide when a human still needs to check the AI\u2019s work.",
-      "link": "https://decrypt.co/383929/anthropic-claude-ship-ai-write-review-approve-own-code",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-24T21:46:02+00:00",
-      "published_ts": 1795556762,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Rackspace shuts down Spot cloud platform after security breach",
-      "summary": "Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 to migrate their services and download their data. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
-      "source": "BleepingComputer",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:37:30+00:00",
-      "published_ts": 1795556250,
-      "smart_groups": [
-        "Cloud / SaaS"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Google Warns Autonomous AI Cyberattacks Are Here: Can Enterprise Defenses Keep Up?",
-      "summary": "Google details how attackers are using AI agents to automate parts of cyberattacks and what IT teams can do to patch faster and improve incident response. The post Google Warns Autonomous AI Cyberattacks Are Here: Can Enterprise Defenses Keep Up? appeared first on TechRepublic .",
-      "link": "https://www.techrepublic.com/article/news-google-autonomous-ai-cyberattacks/",
-      "source": "TechRepublic \u2013 Security",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:33:57+00:00",
-      "published_ts": 1795556037,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "AWS Network Firewall introduces automated internet firewall mode (Preview)",
-      "summary": "AWS Network Firewall now offers automated internet firewall mode (Preview). In this mode, Network Firewall applies your centrally defined rules to traffic at the internet gateway of each of your virtual private clouds (VPCs). It also performs built-in network address translation (NAT) for outbound-only connections. A subnet that reaches the internet needs only one route, [\u2026]",
-      "link": "https://aws.amazon.com/blogs/security/aws-network-firewall-introduces-automated-internet-firewall-mode-preview/",
-      "source": "AWS Security Blog",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:30:20+00:00",
-      "published_ts": 1795555820,
-      "smart_groups": [
-        "Cloud / SaaS",
-        "Crypto / Web3"
-      ],
-      "curated": false
-    },
-    {
-      "title": "Maple raises $5.3M to build AI products that protect your data, even from itself",
-      "summary": "The startup's encrypted AI architecture is designed to prevent even the company itself from accessing users' private data.",
-      "link": "https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/",
-      "source": "Security News | TechCrunch",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:19:52+00:00",
-      "published_ts": 1795555192,
-      "smart_groups": [],
-      "curated": false
-    },
-    {
-      "title": "Understanding the Root Cause of CVE\u20112026\u2011119618",
-      "summary": "Investigating CVE\u20112026\u2011119618 Recently, Apache released an advisory for CVE-2026-119618, an improper synchronization vulnerability in mod_http2 that causes heap corruption and, according to Apache, can lead to remote code execution. As soon as it was disclosed, we began analyzing the vulnerability to better understand the root cause and to build scanners and detections to identify vulnerable [\u2026] The post Understanding the Root Cause of CVE\u20112026\u2011119618 appeared first on Praetorian .",
-      "link": "https://www.praetorian.com/blog/cve-2026-119618-2/",
-      "source": "https://www.praetorian.com/feed/",
-      "type": "vendors",
-      "type_label": "Vendors & Product Blogs",
-      "published": "2026-11-24T21:16:56+00:00",
-      "published_ts": 1795555016,
-      "smart_groups": [
-        "Curated",
-        "Vulnerabilities / CVEs"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Coldcard Bitcoin Exploit, Revisited: How a Hidden Flaw Survived Years of Audits",
-      "summary": "Coinkite\u2019s postmortem reveals a software random-number generator shipped in place of the hardware one for over five years, slipping past at least 15 reviews.",
-      "link": "https://decrypt.co/383930/coldcard-bitcoin-exploit-how-hidden-flaw-survived-years-audits",
-      "source": "Decrypt",
-      "type": "crypto",
-      "type_label": "Crypto & Blockchain Security",
-      "published": "2026-11-24T21:16:02+00:00",
-      "published_ts": 1795554962,
-      "smart_groups": [
-        "Curated",
-        "Exploit / PoC"
-      ],
-      "curated": true
-    },
-    {
-      "title": "Dozens of oil and shipping tankers hacked in recent weeks, per report",
-      "summary": "Iran is the chief suspect behind the dozens of cyberattacks targeting oil and chemical shipping vessels.",
-      "link": "https://techcrunch.com/2026/11/24/dozens-of-oil-and-shipping-tankers-hacked-in-recent-weeks-per-report/",
-      "source": "Security News | TechCrunch",
-      "type": "general",
-      "type_label": "General Security & Blogs",
-      "published": "2026-11-24T21:09:04+00:00",
-      "published_ts": 1795554544,
-      "smart_groups": [],
-      "curated": false
     },
     {
       "title": "Talleres Palomares Suffers Alleged Breach According to Dark Web Reports | UpGuard",
